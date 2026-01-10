@@ -8,547 +8,249 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
   <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-      user-select: none;
-    }
-
+    * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
     :root {
-      --bg-dark: #0a0a0a;
-      --bg-panel: #141414;
-      --amber: #ff9500;
-      --amber-glow: #ffb340;
-      --amber-dim: #8b5000;
-      --red: #ff3b30;
-      --green: #30d158;
-      --text-primary: #fafafa;
-      --text-secondary: #666;
-      --groove: #1a1a1a;
+      --bg-dark: #0a0a0a; --bg-panel: #141414; --amber: #ff9500; --amber-glow: #ffb340;
+      --amber-dim: #8b5000; --red: #ff3b30; --green: #30d158; --purple: #bf5af2;
+      --text-primary: #fafafa; --text-secondary: #666; --groove: #1a1a1a;
     }
-
-    html, body {
-      height: 100%;
-      overflow: hidden;
-    }
-
+    html, body { height: 100%; overflow: hidden; }
     body {
-      font-family: 'JetBrains Mono', monospace;
-      background: var(--bg-dark);
-      color: var(--text-primary);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      min-height: 100dvh;
-      background-image: 
-        radial-gradient(ellipse at 50% 0%, rgba(255, 149, 0, 0.08) 0%, transparent 50%),
-        repeating-linear-gradient(
-          0deg,
-          transparent,
-          transparent 2px,
-          rgba(255, 255, 255, 0.01) 2px,
-          rgba(255, 255, 255, 0.01) 4px
-        );
+      font-family: 'JetBrains Mono', monospace; background: var(--bg-dark); color: var(--text-primary);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100dvh;
+      background-image: radial-gradient(ellipse at 50% 0%, rgba(255, 149, 0, 0.08) 0%, transparent 50%),
+        repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(255, 255, 255, 0.01) 2px, rgba(255, 255, 255, 0.01) 4px);
     }
-
-    .game-container {
-      width: 100%;
-      max-width: 420px;
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 24px;
-      height: 100dvh;
-      justify-content: space-between;
-    }
-
-    /* Header */
-    .header {
-      text-align: center;
-      padding-top: 20px;
-    }
-
+    .game-container { width: 100%; max-width: 420px; padding: 20px; display: flex; flex-direction: column; gap: 16px; height: 100dvh; justify-content: space-between; }
+    .header { text-align: center; padding-top: 8px; }
     .logo {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 3rem;
-      letter-spacing: 0.15em;
+      font-family: 'Bebas Neue', sans-serif; font-size: 2.2rem; letter-spacing: 0.15em;
       background: linear-gradient(180deg, var(--amber-glow) 0%, var(--amber) 50%, var(--amber-dim) 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-      text-shadow: 0 0 40px rgba(255, 149, 0, 0.4);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
       animation: logoGlow 2s ease-in-out infinite alternate;
     }
-
-    @keyframes logoGlow {
-      from { filter: drop-shadow(0 0 10px rgba(255, 149, 0, 0.3)); }
-      to { filter: drop-shadow(0 0 20px rgba(255, 149, 0, 0.6)); }
+    @keyframes logoGlow { from { filter: drop-shadow(0 0 10px rgba(255, 149, 0, 0.3)); } to { filter: drop-shadow(0 0 20px rgba(255, 149, 0, 0.6)); } }
+    .header-row { display: flex; justify-content: center; align-items: center; gap: 10px; margin-top: 6px; }
+    .header-btn {
+      background: var(--bg-panel); border: 1px solid #333; border-radius: 8px; padding: 5px 10px;
+      font-family: 'JetBrains Mono', monospace; font-size: 0.55rem; color: var(--text-secondary);
+      cursor: pointer; transition: all 0.15s ease; display: flex; align-items: center; gap: 5px;
     }
-
-    .subtitle {
-      font-size: 0.7rem;
-      color: var(--text-secondary);
-      letter-spacing: 0.3em;
-      margin-top: 4px;
+    .header-btn:active, .header-btn.active { border-color: var(--amber); color: var(--amber); }
+    .header-btn svg { width: 12px; height: 12px; }
+    .mode-selector { display: flex; gap: 6px; background: var(--bg-panel); padding: 5px; border-radius: 10px; border: 1px solid #222; }
+    .mode-btn {
+      flex: 1; padding: 8px 6px; border: none; border-radius: 6px; background: transparent;
+      font-family: 'JetBrains Mono', monospace; font-size: 0.55rem; font-weight: 700;
+      letter-spacing: 0.03em; color: var(--text-secondary); cursor: pointer; transition: all 0.15s ease; text-transform: uppercase;
     }
-
-    /* Display Panel */
+    .mode-btn.active { background: var(--amber); color: #000; }
     .display-panel {
-      background: var(--bg-panel);
-      border-radius: 16px;
-      padding: 24px;
-      border: 1px solid #222;
-      box-shadow: 
-        inset 0 2px 4px rgba(0, 0, 0, 0.5),
-        0 4px 20px rgba(0, 0, 0, 0.4);
+      background: var(--bg-panel); border-radius: 14px; padding: 16px; border: 1px solid #222;
+      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.5), 0 4px 20px rgba(0, 0, 0, 0.4);
     }
-
-    .tempo-display {
-      text-align: center;
-      margin-bottom: 20px;
+    .tempo-display { text-align: center; margin-bottom: 12px; }
+    .tempo-label { font-size: 0.55rem; color: var(--text-secondary); letter-spacing: 0.2em; margin-bottom: 2px; }
+    .tempo-value { font-family: 'Bebas Neue', sans-serif; font-size: 4rem; line-height: 1; color: var(--amber); text-shadow: 0 0 30px rgba(255, 149, 0, 0.5); }
+    .tempo-name { font-size: 0.65rem; color: var(--text-secondary); letter-spacing: 0.1em; margin-top: 2px; }
+    .custom-tempo-input { display: none; align-items: center; justify-content: center; gap: 12px; margin-top: 10px; }
+    .custom-tempo-input.show { display: flex; }
+    .tempo-adjust-btn {
+      width: 40px; height: 40px; border-radius: 50%; border: 2px solid #333; background: var(--bg-dark);
+      color: var(--text-primary); font-size: 1.3rem; cursor: pointer; transition: all 0.15s ease;
+      display: flex; align-items: center; justify-content: center;
     }
-
-    .tempo-label {
-      font-size: 0.65rem;
-      color: var(--text-secondary);
-      letter-spacing: 0.2em;
-      margin-bottom: 8px;
+    .tempo-adjust-btn:active { border-color: var(--amber); color: var(--amber); transform: scale(0.95); }
+    .preset-tempos { display: none; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 10px; }
+    .preset-tempos.show { display: flex; }
+    .preset-btn {
+      padding: 6px 10px; border-radius: 6px; border: 1px solid #333; background: var(--bg-dark);
+      color: var(--text-secondary); font-family: 'JetBrains Mono', monospace; font-size: 0.6rem; cursor: pointer;
     }
-
-    .tempo-value {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 5rem;
-      line-height: 1;
-      color: var(--amber);
-      text-shadow: 0 0 30px rgba(255, 149, 0, 0.5);
-    }
-
-    .tempo-unit {
-      font-size: 0.8rem;
-      color: var(--text-secondary);
-      letter-spacing: 0.1em;
-    }
-
-    /* VU Meter */
-    .vu-meter {
-      display: flex;
-      justify-content: center;
-      gap: 4px;
-      padding: 16px 0;
-    }
-
-    .vu-bar {
-      width: 12px;
-      height: 60px;
-      background: var(--groove);
-      border-radius: 2px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column-reverse;
-    }
-
-    .vu-fill {
-      width: 100%;
-      transition: height 0.1s ease-out;
-      border-radius: 2px;
-    }
-
+    .preset-btn:active, .preset-btn.active { border-color: var(--amber); color: var(--amber); }
+    .vu-meter { display: flex; justify-content: center; gap: 3px; padding: 10px 0; }
+    .vu-bar { width: 9px; height: 45px; background: var(--groove); border-radius: 2px; overflow: hidden; display: flex; flex-direction: column-reverse; }
+    .vu-fill { width: 100%; transition: height 0.1s ease-out; border-radius: 2px; }
     .vu-bar:nth-child(-n+7) .vu-fill { background: var(--green); }
     .vu-bar:nth-child(n+8):nth-child(-n+12) .vu-fill { background: var(--amber); }
     .vu-bar:nth-child(n+13) .vu-fill { background: var(--red); }
-
-    /* Accuracy Display */
-    .accuracy-display {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding-top: 16px;
-      border-top: 1px solid #222;
-    }
-
-    .accuracy-item {
-      text-align: center;
-      flex: 1;
-    }
-
-    .accuracy-label {
-      font-size: 0.6rem;
-      color: var(--text-secondary);
-      letter-spacing: 0.15em;
-      margin-bottom: 4px;
-    }
-
-    .accuracy-value {
-      font-size: 1.4rem;
-      font-weight: 700;
-    }
-
+    .accuracy-display { display: flex; justify-content: space-between; align-items: center; padding-top: 10px; border-top: 1px solid #222; }
+    .accuracy-item { text-align: center; flex: 1; }
+    .accuracy-label { font-size: 0.5rem; color: var(--text-secondary); letter-spacing: 0.1em; margin-bottom: 1px; }
+    .accuracy-value { font-size: 1.1rem; font-weight: 700; }
     .accuracy-value.your-tempo { color: var(--text-primary); }
     .accuracy-value.difference { color: var(--amber); }
     .accuracy-value.score { color: var(--green); }
-
-    /* Tap Zone */
-    .tap-zone-container {
-      flex: 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px 0;
-    }
-
+    .warmup-indicator { display: none; text-align: center; padding: 10px; background: rgba(255, 149, 0, 0.1); border-radius: 8px; margin-top: 10px; }
+    .warmup-indicator.show { display: block; }
+    .warmup-text { font-size: 0.65rem; color: var(--amber); letter-spacing: 0.1em; }
+    .warmup-beats { font-family: 'Bebas Neue', sans-serif; font-size: 1.8rem; color: var(--amber); margin-top: 2px; }
+    .tap-zone-container { flex: 1; display: flex; align-items: center; justify-content: center; padding: 8px 0; min-height: 160px; }
     .tap-zone {
-      width: 200px;
-      height: 200px;
-      border-radius: 50%;
-      background: 
-        radial-gradient(circle at 30% 30%, #2a2a2a 0%, var(--bg-panel) 70%),
-        var(--bg-panel);
-      border: 3px solid #333;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: all 0.1s ease;
-      box-shadow: 
-        0 8px 32px rgba(0, 0, 0, 0.5),
-        inset 0 -4px 12px rgba(0, 0, 0, 0.4),
-        inset 0 4px 8px rgba(255, 255, 255, 0.05);
+      width: 150px; height: 150px; border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #2a2a2a 0%, var(--bg-panel) 70%), var(--bg-panel);
+      border: 3px solid #333; display: flex; align-items: center; justify-content: center; cursor: pointer;
+      transition: all 0.1s ease; box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5), inset 0 -4px 12px rgba(0, 0, 0, 0.4), inset 0 4px 8px rgba(255, 255, 255, 0.05);
       position: relative;
     }
-
-    .tap-zone::before {
-      content: '';
-      position: absolute;
-      width: 180px;
-      height: 180px;
-      border-radius: 50%;
-      border: 1px solid rgba(255, 149, 0, 0.1);
-      transition: all 0.1s ease;
-    }
-
-    .tap-zone:active {
-      transform: scale(0.96);
-      border-color: var(--amber);
-      box-shadow: 
-        0 4px 16px rgba(0, 0, 0, 0.5),
-        inset 0 4px 12px rgba(0, 0, 0, 0.6),
-        0 0 40px rgba(255, 149, 0, 0.3);
-    }
-
-    .tap-zone:active::before {
-      border-color: var(--amber);
-      box-shadow: 0 0 20px rgba(255, 149, 0, 0.4);
-    }
-
-    .tap-zone.pulse {
-      animation: tapPulse 0.2s ease-out;
-    }
-
-    @keyframes tapPulse {
-      0% { box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5), 0 0 0 0 rgba(255, 149, 0, 0.4); }
-      100% { box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5), 0 0 0 30px rgba(255, 149, 0, 0); }
-    }
-
-    .tap-text {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 1.8rem;
-      letter-spacing: 0.2em;
-      color: var(--text-secondary);
-      transition: color 0.1s ease;
-    }
-
-    .tap-zone:active .tap-text {
-      color: var(--amber);
-    }
-
-    /* Feedback Messages */
-    .feedback {
-      text-align: center;
-      height: 40px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .feedback-text {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 1.5rem;
-      letter-spacing: 0.1em;
-      opacity: 0;
-      transform: translateY(10px);
-      transition: all 0.2s ease;
-    }
-
-    .feedback-text.show {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
+    .tap-zone::before { content: ''; position: absolute; width: 130px; height: 130px; border-radius: 50%; border: 1px solid rgba(255, 149, 0, 0.1); transition: all 0.1s ease; }
+    .tap-zone:active { transform: scale(0.96); border-color: var(--amber); box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5), inset 0 4px 12px rgba(0, 0, 0, 0.6), 0 0 40px rgba(255, 149, 0, 0.3); }
+    .tap-zone:active::before { border-color: var(--amber); box-shadow: 0 0 20px rgba(255, 149, 0, 0.4); }
+    .tap-zone.pulse { animation: tapPulse 0.2s ease-out; }
+    .tap-zone.warmup-pulse { animation: warmupPulse 0.15s ease-out; }
+    @keyframes tapPulse { 0% { box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5), 0 0 0 0 rgba(255, 149, 0, 0.4); } 100% { box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5), 0 0 0 25px rgba(255, 149, 0, 0); } }
+    @keyframes warmupPulse { 0% { border-color: var(--amber); box-shadow: 0 0 0 0 rgba(255, 149, 0, 0.6); } 100% { border-color: #333; box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5); } }
+    .tap-text { font-family: 'Bebas Neue', sans-serif; font-size: 1.4rem; letter-spacing: 0.2em; color: var(--text-secondary); transition: color 0.1s ease; }
+    .tap-zone:active .tap-text { color: var(--amber); }
+    .feedback { text-align: center; height: 32px; display: flex; align-items: center; justify-content: center; }
+    .feedback-text { font-family: 'Bebas Neue', sans-serif; font-size: 1.3rem; letter-spacing: 0.1em; opacity: 0; transform: translateY(10px); transition: all 0.2s ease; }
+    .feedback-text.show { opacity: 1; transform: translateY(0); }
     .feedback-text.perfect { color: var(--green); }
     .feedback-text.good { color: var(--amber); }
     .feedback-text.off { color: var(--red); }
-
-    /* Controls */
-    .controls {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      padding-bottom: 20px;
-    }
-
-    .btn-row {
-      display: flex;
-      gap: 12px;
-    }
-
-    .btn {
-      flex: 1;
-      padding: 16px;
-      border: none;
-      border-radius: 12px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.75rem;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      cursor: pointer;
-      transition: all 0.15s ease;
-      text-transform: uppercase;
-    }
-
-    .btn-primary {
-      background: linear-gradient(180deg, var(--amber-glow) 0%, var(--amber) 100%);
-      color: #000;
-      box-shadow: 0 4px 16px rgba(255, 149, 0, 0.3);
-    }
-
-    .btn-primary:active {
-      transform: scale(0.98);
-      box-shadow: 0 2px 8px rgba(255, 149, 0, 0.2);
-    }
-
-    .btn-secondary {
-      background: var(--bg-panel);
-      color: var(--text-primary);
-      border: 1px solid #333;
-    }
-
-    .btn-secondary:active {
-      background: #1a1a1a;
-      transform: scale(0.98);
-    }
-
-    /* Level indicator */
-    .level-indicator {
-      display: flex;
-      justify-content: center;
-      gap: 8px;
-      margin-bottom: 8px;
-    }
-
-    .level-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--groove);
-      transition: all 0.3s ease;
-    }
-
-    .level-dot.active {
-      background: var(--amber);
-      box-shadow: 0 0 10px var(--amber);
-    }
-
-    .level-dot.complete {
-      background: var(--green);
-      box-shadow: 0 0 10px var(--green);
-    }
-
-    /* Game Over Screen */
-    .game-over {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.9);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 24px;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.3s ease;
-      z-index: 100;
-    }
-
-    .game-over.show {
-      opacity: 1;
-      pointer-events: auto;
-    }
-
-    .game-over-title {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 3rem;
-      color: var(--amber);
-      letter-spacing: 0.1em;
-    }
-
-    .final-score {
-      text-align: center;
-    }
-
-    .final-score-label {
-      font-size: 0.7rem;
-      color: var(--text-secondary);
-      letter-spacing: 0.2em;
-    }
-
-    .final-score-value {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 6rem;
-      color: var(--green);
-      line-height: 1;
-    }
-
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 16px;
-      padding: 24px;
-      background: var(--bg-panel);
-      border-radius: 16px;
-      min-width: 280px;
-    }
-
-    .stat-item {
-      text-align: center;
-    }
-
-    .stat-label {
-      font-size: 0.6rem;
-      color: var(--text-secondary);
-      letter-spacing: 0.15em;
-      margin-bottom: 4px;
-    }
-
-    .stat-value {
-      font-size: 1.5rem;
-      font-weight: 700;
-      color: var(--text-primary);
-    }
-
-    /* Instructions */
-    .instructions {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.95);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 40px;
-      z-index: 100;
-      transition: opacity 0.3s ease;
-    }
-
-    .instructions.hide {
-      opacity: 0;
-      pointer-events: none;
-    }
-
-    .instructions-content {
-      max-width: 340px;
-      text-align: center;
-    }
-
-    .instructions h2 {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 2.5rem;
-      color: var(--amber);
-      margin-bottom: 24px;
-      letter-spacing: 0.1em;
-    }
-
-    .instructions p {
-      font-size: 0.9rem;
-      line-height: 1.8;
-      color: var(--text-secondary);
-      margin-bottom: 16px;
-    }
-
-    .instructions .highlight {
-      color: var(--amber);
-      font-weight: 700;
-    }
-
-    .instructions .btn {
-      margin-top: 32px;
-      width: 100%;
-    }
-
-    /* Difficulty badges */
-    .difficulty-badge {
-      display: inline-block;
-      padding: 4px 12px;
-      border-radius: 20px;
-      font-size: 0.65rem;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      margin-bottom: 8px;
-    }
-
+    .streak-indicator { display: none; align-items: center; justify-content: center; gap: 5px; padding: 6px 12px; background: rgba(191, 90, 242, 0.15); border-radius: 16px; }
+    .streak-indicator.show { display: inline-flex; }
+    .streak-text { font-size: 0.65rem; color: var(--purple); font-weight: 700; }
+    .reveal-section { display: none; text-align: center; padding: 14px; background: rgba(48, 209, 88, 0.1); border-radius: 10px; margin-bottom: 10px; }
+    .reveal-section.show { display: block; }
+    .reveal-text { font-size: 0.6rem; color: var(--green); letter-spacing: 0.1em; margin-bottom: 6px; }
+    .reveal-btn { padding: 8px 16px; border-radius: 8px; border: none; background: var(--green); color: #000; font-family: 'JetBrains Mono', monospace; font-size: 0.65rem; font-weight: 700; cursor: pointer; }
+    .reveal-btn.playing { background: var(--red); color: #fff; }
+    .controls { display: flex; flex-direction: column; gap: 8px; padding-bottom: 12px; }
+    .btn-row { display: flex; gap: 8px; }
+    .btn { flex: 1; padding: 12px; border: none; border-radius: 10px; font-family: 'JetBrains Mono', monospace; font-size: 0.65rem; font-weight: 700; letter-spacing: 0.1em; cursor: pointer; transition: all 0.15s ease; text-transform: uppercase; }
+    .btn-primary { background: linear-gradient(180deg, var(--amber-glow) 0%, var(--amber) 100%); color: #000; box-shadow: 0 4px 16px rgba(255, 149, 0, 0.3); }
+    .btn-primary:active { transform: scale(0.98); }
+    .btn-secondary { background: var(--bg-panel); color: var(--text-primary); border: 1px solid #333; }
+    .btn-secondary:active { background: #1a1a1a; transform: scale(0.98); }
+    .level-indicator { display: flex; justify-content: center; gap: 5px; margin-bottom: 6px; }
+    .level-indicator.hide { display: none; }
+    .level-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--groove); transition: all 0.3s ease; }
+    .level-dot.active { background: var(--amber); box-shadow: 0 0 8px var(--amber); }
+    .level-dot.complete { background: var(--green); box-shadow: 0 0 8px var(--green); }
+    .overlay { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.95); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px; z-index: 100; opacity: 0; pointer-events: none; transition: opacity 0.3s ease; overflow-y: auto; }
+    .overlay.show { opacity: 1; pointer-events: auto; }
+    .overlay-content { max-width: 340px; width: 100%; text-align: center; }
+    .overlay h2 { font-family: 'Bebas Neue', sans-serif; font-size: 2rem; color: var(--amber); margin-bottom: 16px; letter-spacing: 0.1em; }
+    .overlay p { font-size: 0.8rem; line-height: 1.6; color: var(--text-secondary); margin-bottom: 12px; }
+    .overlay .highlight { color: var(--amber); font-weight: 700; }
+    .overlay .btn { margin-top: 20px; width: 100%; }
+    .game-over-title { font-family: 'Bebas Neue', sans-serif; font-size: 2.2rem; color: var(--amber); letter-spacing: 0.1em; margin-bottom: 12px; }
+    .final-score { text-align: center; margin-bottom: 16px; }
+    .final-score-label { font-size: 0.6rem; color: var(--text-secondary); letter-spacing: 0.2em; }
+    .final-score-value { font-family: 'Bebas Neue', sans-serif; font-size: 4.5rem; color: var(--green); line-height: 1; }
+    .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; padding: 16px; background: var(--bg-panel); border-radius: 14px; margin-bottom: 12px; }
+    .stat-item { text-align: center; }
+    .stat-label { font-size: 0.5rem; color: var(--text-secondary); letter-spacing: 0.1em; margin-bottom: 1px; }
+    .stat-value { font-size: 1.2rem; font-weight: 700; color: var(--text-primary); }
+    .stats-section { background: var(--bg-panel); border-radius: 14px; padding: 16px; margin-bottom: 12px; width: 100%; }
+    .stats-section h3 { font-family: 'Bebas Neue', sans-serif; font-size: 1.1rem; color: var(--amber); margin-bottom: 12px; letter-spacing: 0.1em; }
+    .stat-row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #222; }
+    .stat-row:last-child { border-bottom: none; }
+    .stat-row-label { font-size: 0.7rem; color: var(--text-secondary); }
+    .stat-row-value { font-size: 0.7rem; font-weight: 700; color: var(--text-primary); }
+    .stat-row-value.highlight { color: var(--amber); }
+    .accuracy-chart { display: flex; align-items: flex-end; justify-content: space-between; height: 80px; padding: 8px 0; gap: 4px; }
+    .chart-bar-container { flex: 1; display: flex; flex-direction: column; align-items: center; height: 100%; }
+    .chart-bar { width: 100%; max-width: 28px; background: var(--amber); border-radius: 3px 3px 0 0; transition: height 0.3s ease; }
+    .chart-label { font-size: 0.45rem; color: var(--text-secondary); margin-top: 3px; }
+    .difficulty-badge { display: inline-block; padding: 3px 10px; border-radius: 16px; font-size: 0.55rem; font-weight: 700; letter-spacing: 0.1em; margin-bottom: 4px; }
     .difficulty-badge.easy { background: var(--green); color: #000; }
     .difficulty-badge.medium { background: var(--amber); color: #000; }
     .difficulty-badge.hard { background: var(--red); color: #fff; }
+    .sound-toggle-row { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 14px 0; }
+    .sound-toggle-label { font-size: 0.7rem; color: var(--text-secondary); }
+    .toggle-switch { width: 46px; height: 26px; background: var(--groove); border-radius: 13px; position: relative; cursor: pointer; transition: background 0.2s ease; }
+    .toggle-switch.on { background: var(--green); }
+    .toggle-switch::after { content: ''; position: absolute; width: 20px; height: 20px; background: #fff; border-radius: 50%; top: 3px; left: 3px; transition: transform 0.2s ease; }
+    .toggle-switch.on::after { transform: translateX(20px); }
+    .close-btn { position: absolute; top: 16px; right: 16px; width: 36px; height: 36px; border-radius: 50%; border: 1px solid #333; background: var(--bg-panel); color: var(--text-secondary); font-size: 1.3rem; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+    .close-btn:active { border-color: var(--amber); color: var(--amber); }
   </style>
 </head>
 <body>
   <!-- Instructions Screen -->
-  <div class="instructions" id="instructions">
-    <div class="instructions-content">
-      <h2>HOW TO PLAY</h2>
-      <p>You'll see a <span class="highlight">target tempo</span> in BPM.</p>
-      <p>Without any metronome, <span class="highlight">tap the circle</span> at what you think is the correct tempo.</p>
-      <p>Complete <span class="highlight">8 taps</span> to see your accuracy. The closer to the target, the higher your score!</p>
-      <p>Progress through <span class="highlight">10 levels</span> with increasing difficulty.</p>
-      <button class="btn btn-primary" onclick="startGame()">START GAME</button>
+  <div class="overlay show" id="instructions">
+    <div class="overlay-content">
+      <h2>TEMPO TAPPER</h2>
+      <p>Train your <span class="highlight">internal metronome</span> by tapping to match target tempos without audio guidance.</p>
+      <p>Choose from <span class="highlight">4 game modes</span>: Challenge (10 levels), Warm-up (hear 4 beats first), Endless, or Custom tempo.</p>
+      <p>Complete <span class="highlight">8 taps</span> per round. The closer to target, the higher your score!</p>
+      <div class="sound-toggle-row">
+        <span class="sound-toggle-label">Sound Effects</span>
+        <div class="toggle-switch on" id="soundToggleMain" onclick="toggleSound()"></div>
+      </div>
+      <button class="btn btn-primary" onclick="closeInstructions()">START PLAYING</button>
+    </div>
+  </div>
+
+  <!-- Stats Screen -->
+  <div class="overlay" id="statsScreen">
+    <button class="close-btn" onclick="closeStats()">×</button>
+    <div class="overlay-content">
+      <h2>YOUR STATISTICS</h2>
+      <div class="stats-section">
+        <h3>ALL TIME</h3>
+        <div class="stat-row"><span class="stat-row-label">Total Rounds</span><span class="stat-row-value" id="statTotalRounds">0</span></div>
+        <div class="stat-row"><span class="stat-row-label">Total Taps</span><span class="stat-row-value" id="statTotalTaps">0</span></div>
+        <div class="stat-row"><span class="stat-row-label">High Score</span><span class="stat-row-value highlight" id="statHighScore">0</span></div>
+        <div class="stat-row"><span class="stat-row-label">Best Accuracy</span><span class="stat-row-value highlight" id="statBestAccuracy">0%</span></div>
+        <div class="stat-row"><span class="stat-row-label">Avg Accuracy</span><span class="stat-row-value" id="statAvgAccuracy">0%</span></div>
+        <div class="stat-row"><span class="stat-row-label">Perfect Rounds</span><span class="stat-row-value" id="statPerfectRounds">0</span></div>
+        <div class="stat-row"><span class="stat-row-label">Current Streak</span><span class="stat-row-value highlight" id="statCurrentStreak">0 days</span></div>
+        <div class="stat-row"><span class="stat-row-label">Best Streak</span><span class="stat-row-value" id="statBestStreak">0 days</span></div>
+      </div>
+      <div class="stats-section">
+        <h3>ACCURACY BY TEMPO</h3>
+        <div class="accuracy-chart" id="accuracyChart"></div>
+      </div>
+      <button class="btn btn-secondary" onclick="resetStats()">RESET STATISTICS</button>
     </div>
   </div>
 
   <!-- Game Over Screen -->
-  <div class="game-over" id="gameOver">
-    <div class="game-over-title">ROUND COMPLETE</div>
-    <div class="final-score">
-      <div class="final-score-label">TOTAL SCORE</div>
-      <div class="final-score-value" id="finalScore">0</div>
+  <div class="overlay" id="gameOver">
+    <div class="overlay-content">
+      <div class="game-over-title">ROUND COMPLETE</div>
+      <div class="final-score">
+        <div class="final-score-label">TOTAL SCORE</div>
+        <div class="final-score-value" id="finalScore">0</div>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-item"><div class="stat-label">LEVELS</div><div class="stat-value" id="goStatLevels">0/10</div></div>
+        <div class="stat-item"><div class="stat-label">BEST</div><div class="stat-value" id="goStatBest">0%</div></div>
+        <div class="stat-item"><div class="stat-label">AVERAGE</div><div class="stat-value" id="goStatAvg">0%</div></div>
+        <div class="stat-item"><div class="stat-label">PERFECT</div><div class="stat-value" id="goStatPerfect">0</div></div>
+      </div>
+      <div class="reveal-section show" id="revealSection">
+        <div class="reveal-text">HEAR THE CORRECT TEMPO</div>
+        <button class="reveal-btn" id="revealBtn" onclick="toggleRevealMetronome()">▶ PLAY 120 BPM</button>
+      </div>
+      <button class="btn btn-primary" onclick="restartGame()">PLAY AGAIN</button>
     </div>
-    <div class="stats-grid">
-      <div class="stat-item">
-        <div class="stat-label">LEVELS</div>
-        <div class="stat-value" id="statLevels">0/10</div>
-      </div>
-      <div class="stat-item">
-        <div class="stat-label">BEST ACCURACY</div>
-        <div class="stat-value" id="statBest">0%</div>
-      </div>
-      <div class="stat-item">
-        <div class="stat-label">AVG ACCURACY</div>
-        <div class="stat-value" id="statAvg">0%</div>
-      </div>
-      <div class="stat-item">
-        <div class="stat-label">PERFECT TAPS</div>
-        <div class="stat-value" id="statPerfect">0</div>
-      </div>
-    </div>
-    <button class="btn btn-primary" onclick="restartGame()" style="width: 280px;">PLAY AGAIN</button>
   </div>
 
   <!-- Main Game -->
   <div class="game-container">
     <div class="header">
       <div class="logo">TEMPO TAPPER</div>
-      <div class="subtitle">MASTER YOUR INTERNAL CLOCK</div>
+      <div class="header-row">
+        <button class="header-btn" id="soundBtn" onclick="toggleSound()">
+          <svg id="soundIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+          <span>ON</span>
+        </button>
+        <button class="header-btn" onclick="showStats()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>
+          <span>STATS</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mode-selector">
+      <button class="mode-btn active" data-mode="challenge" onclick="setMode('challenge')">Challenge</button>
+      <button class="mode-btn" data-mode="warmup" onclick="setMode('warmup')">Warm-up</button>
+      <button class="mode-btn" data-mode="endless" onclick="setMode('endless')">Endless</button>
+      <button class="mode-btn" data-mode="custom" onclick="setMode('custom')">Custom</button>
     </div>
 
     <div class="display-panel">
@@ -557,304 +259,401 @@
         <div class="difficulty-badge" id="difficultyBadge">EASY</div>
         <div class="tempo-label">TARGET TEMPO</div>
         <div class="tempo-value" id="targetTempo">120</div>
-        <div class="tempo-unit">BPM</div>
+        <div class="tempo-name" id="tempoName">Moderato</div>
       </div>
-
+      <div class="custom-tempo-input" id="customTempoInput">
+        <button class="tempo-adjust-btn" onclick="adjustCustomTempo(-5)">−</button>
+        <button class="tempo-adjust-btn" onclick="adjustCustomTempo(5)">+</button>
+      </div>
+      <div class="preset-tempos" id="presetTempos">
+        <button class="preset-btn" onclick="setCustomTempo(60)">60</button>
+        <button class="preset-btn" onclick="setCustomTempo(80)">80</button>
+        <button class="preset-btn" onclick="setCustomTempo(100)">100</button>
+        <button class="preset-btn active" onclick="setCustomTempo(120)">120</button>
+        <button class="preset-btn" onclick="setCustomTempo(140)">140</button>
+        <button class="preset-btn" onclick="setCustomTempo(180)">180</button>
+      </div>
+      <div class="warmup-indicator" id="warmupIndicator">
+        <div class="warmup-text">LISTEN TO THE TEMPO...</div>
+        <div class="warmup-beats" id="warmupBeats">4</div>
+      </div>
       <div class="vu-meter" id="vuMeter"></div>
-
       <div class="accuracy-display">
-        <div class="accuracy-item">
-          <div class="accuracy-label">YOUR TEMPO</div>
-          <div class="accuracy-value your-tempo" id="yourTempo">---</div>
-        </div>
-        <div class="accuracy-item">
-          <div class="accuracy-label">DIFFERENCE</div>
-          <div class="accuracy-value difference" id="difference">---</div>
-        </div>
-        <div class="accuracy-item">
-          <div class="accuracy-label">SCORE</div>
-          <div class="accuracy-value score" id="score">0</div>
-        </div>
+        <div class="accuracy-item"><div class="accuracy-label">YOUR TEMPO</div><div class="accuracy-value your-tempo" id="yourTempo">---</div></div>
+        <div class="accuracy-item"><div class="accuracy-label">DIFFERENCE</div><div class="accuracy-value difference" id="difference">---</div></div>
+        <div class="accuracy-item"><div class="accuracy-label">SCORE</div><div class="accuracy-value score" id="score">0</div></div>
       </div>
     </div>
 
     <div class="tap-zone-container">
-      <div class="tap-zone" id="tapZone">
-        <span class="tap-text" id="tapText">TAP</span>
-      </div>
+      <div class="tap-zone" id="tapZone"><span class="tap-text" id="tapText">TAP</span></div>
     </div>
 
     <div class="feedback">
       <div class="feedback-text" id="feedback"></div>
+      <div class="streak-indicator" id="streakIndicator"><span>🔥</span><span class="streak-text" id="streakText">3 day streak!</span></div>
     </div>
 
     <div class="controls">
       <div class="btn-row">
-        <button class="btn btn-secondary" onclick="skipLevel()">SKIP</button>
-        <button class="btn btn-primary" onclick="nextLevel()">NEXT LEVEL</button>
+        <button class="btn btn-secondary" id="skipBtn" onclick="skipLevel()">SKIP</button>
+        <button class="btn btn-primary" id="nextBtn" onclick="nextLevel()">NEXT</button>
       </div>
     </div>
   </div>
 
   <script>
-    // Game State
-    let gameState = {
-      targetTempo: 120,
-      tapTimes: [],
-      currentTempo: 0,
-      score: 0,
-      totalScore: 0,
-      level: 1,
-      maxLevel: 10,
-      tapsRequired: 8,
-      levelScores: [],
-      perfectTaps: 0,
-      isPlaying: false
-    };
+    let audioCtx = null, soundEnabled = true, revealInterval = null;
 
-    // Tempo ranges by difficulty
-    const difficulties = [
-      { name: 'EASY', class: 'easy', min: 80, max: 100 },
-      { name: 'EASY', class: 'easy', min: 100, max: 120 },
-      { name: 'MEDIUM', class: 'medium', min: 60, max: 80 },
-      { name: 'MEDIUM', class: 'medium', min: 120, max: 140 },
-      { name: 'MEDIUM', class: 'medium', min: 140, max: 160 },
-      { name: 'HARD', class: 'hard', min: 50, max: 70 },
-      { name: 'HARD', class: 'hard', min: 160, max: 180 },
-      { name: 'HARD', class: 'hard', min: 45, max: 55 },
-      { name: 'EXPERT', class: 'hard', min: 180, max: 200 },
-      { name: 'EXPERT', class: 'hard', min: 33, max: 45 }
-    ];
-
-    // DOM Elements
-    const tapZone = document.getElementById('tapZone');
-    const tapText = document.getElementById('tapText');
-    const targetTempoEl = document.getElementById('targetTempo');
-    const yourTempoEl = document.getElementById('yourTempo');
-    const differenceEl = document.getElementById('difference');
-    const scoreEl = document.getElementById('score');
-    const feedbackEl = document.getElementById('feedback');
-    const levelIndicator = document.getElementById('levelIndicator');
-    const difficultyBadge = document.getElementById('difficultyBadge');
-    const vuMeter = document.getElementById('vuMeter');
-    const instructions = document.getElementById('instructions');
-    const gameOver = document.getElementById('gameOver');
-
-    // Initialize VU Meter
-    function initVUMeter() {
-      vuMeter.innerHTML = '';
-      for (let i = 0; i < 15; i++) {
-        const bar = document.createElement('div');
-        bar.className = 'vu-bar';
-        bar.innerHTML = '<div class="vu-fill" style="height: 0%"></div>';
-        vuMeter.appendChild(bar);
-      }
+    function initAudio() {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
     }
 
-    // Update VU Meter based on accuracy
-    function updateVUMeter(accuracy) {
-      const bars = vuMeter.querySelectorAll('.vu-fill');
-      const activeBars = Math.round((accuracy / 100) * 15);
-      
-      bars.forEach((bar, index) => {
+    function playTapSound() {
+      if (!soundEnabled || !audioCtx) return;
+      const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+      osc.connect(gain); gain.connect(audioCtx.destination);
+      osc.frequency.value = 800; osc.type = 'sine';
+      gain.gain.setValueAtTime(0.3, audioCtx.currentTime);
+      gain.gain.setTargetAtTime(0.01, audioCtx.currentTime, 0.05);
+      osc.start(audioCtx.currentTime); osc.stop(audioCtx.currentTime + 0.1);
+    }
+
+    function playMetronomeClick(accent = false) {
+      if (!soundEnabled || !audioCtx) return;
+      const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+      osc.connect(gain); gain.connect(audioCtx.destination);
+      osc.frequency.value = accent ? 1200 : 900; osc.type = 'sine';
+      gain.gain.setValueAtTime(accent ? 0.5 : 0.35, audioCtx.currentTime);
+      gain.gain.setTargetAtTime(0.01, audioCtx.currentTime, 0.03);
+      osc.start(audioCtx.currentTime); osc.stop(audioCtx.currentTime + 0.08);
+    }
+
+    function playSuccessSound() {
+      if (!soundEnabled || !audioCtx) return;
+      [523.25, 659.25, 783.99].forEach((freq, i) => {
         setTimeout(() => {
-          bar.style.height = index < activeBars ? '100%' : '0%';
-        }, index * 30);
+          const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+          osc.connect(gain); gain.connect(audioCtx.destination);
+          osc.frequency.value = freq; osc.type = 'sine';
+          gain.gain.setValueAtTime(0.2, audioCtx.currentTime);
+          gain.gain.setTargetAtTime(0.01, audioCtx.currentTime, 0.15);
+          osc.start(audioCtx.currentTime); osc.stop(audioCtx.currentTime + 0.2);
+        }, i * 100);
       });
     }
 
-    // Initialize level indicator
+    function playFailSound() {
+      if (!soundEnabled || !audioCtx) return;
+      const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+      osc.connect(gain); gain.connect(audioCtx.destination);
+      osc.frequency.value = 200; osc.type = 'sawtooth';
+      gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
+      gain.gain.setTargetAtTime(0.01, audioCtx.currentTime, 0.2);
+      osc.start(audioCtx.currentTime); osc.stop(audioCtx.currentTime + 0.3);
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      updateSoundUI();
+      saveStats();
+    }
+
+    function updateSoundUI() {
+      const btn = document.getElementById('soundBtn'), toggle = document.getElementById('soundToggleMain');
+      if (soundEnabled) {
+        btn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg><span>ON</span>`;
+        if (toggle) toggle.classList.add('on');
+      } else {
+        btn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5L6 9H2v6h4l5 4V5z"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg><span>OFF</span>`;
+        if (toggle) toggle.classList.remove('on');
+      }
+    }
+
+    let gameState = {
+      mode: 'challenge', targetTempo: 120, customTempo: 120, tapTimes: [], score: 0, totalScore: 0,
+      level: 1, maxLevel: 10, tapsRequired: 8, levelScores: [], perfectRounds: 0, isPlaying: false,
+      isWarmingUp: false, endlessRound: 1
+    };
+
+    let stats = {
+      totalRounds: 0, totalTaps: 0, highScore: 0, bestAccuracy: 0, accuracyHistory: [], perfectRounds: 0,
+      currentStreak: 0, bestStreak: 0, lastPlayDate: null, soundEnabled: true,
+      tempoRangeAccuracy: { '40-70': [], '70-100': [], '100-130': [], '130-160': [], '160-200': [] }
+    };
+
+    const tempoNames = { 40: 'Grave', 50: 'Largo', 60: 'Larghetto', 70: 'Adagio', 80: 'Andante', 90: 'Andantino', 100: 'Moderato', 120: 'Allegretto', 140: 'Allegro', 160: 'Vivace', 180: 'Presto', 200: 'Prestissimo' };
+    function getTempoName(bpm) {
+      const keys = Object.keys(tempoNames).map(Number).sort((a, b) => a - b);
+      for (let i = keys.length - 1; i >= 0; i--) if (bpm >= keys[i]) return tempoNames[keys[i]];
+      return 'Grave';
+    }
+
+    const difficulties = [
+      { name: 'EASY', class: 'easy', min: 80, max: 100 }, { name: 'EASY', class: 'easy', min: 100, max: 120 },
+      { name: 'MEDIUM', class: 'medium', min: 60, max: 80 }, { name: 'MEDIUM', class: 'medium', min: 120, max: 140 },
+      { name: 'MEDIUM', class: 'medium', min: 140, max: 160 }, { name: 'HARD', class: 'hard', min: 50, max: 70 },
+      { name: 'HARD', class: 'hard', min: 160, max: 180 }, { name: 'HARD', class: 'hard', min: 45, max: 55 },
+      { name: 'EXPERT', class: 'hard', min: 180, max: 200 }, { name: 'EXPERT', class: 'hard', min: 33, max: 45 }
+    ];
+
+    const tapZone = document.getElementById('tapZone'), tapText = document.getElementById('tapText');
+    const targetTempoEl = document.getElementById('targetTempo'), tempoNameEl = document.getElementById('tempoName');
+    const yourTempoEl = document.getElementById('yourTempo'), differenceEl = document.getElementById('difference');
+    const scoreEl = document.getElementById('score'), feedbackEl = document.getElementById('feedback');
+    const levelIndicator = document.getElementById('levelIndicator'), difficultyBadge = document.getElementById('difficultyBadge');
+    const vuMeter = document.getElementById('vuMeter'), warmupIndicator = document.getElementById('warmupIndicator');
+    const warmupBeatsEl = document.getElementById('warmupBeats');
+
+    function loadStats() {
+      const saved = localStorage.getItem('tempoTapperStats');
+      if (saved) { stats = { ...stats, ...JSON.parse(saved) }; soundEnabled = stats.soundEnabled !== false; updateSoundUI(); checkStreak(); }
+    }
+
+    function saveStats() { stats.soundEnabled = soundEnabled; localStorage.setItem('tempoTapperStats', JSON.stringify(stats)); }
+
+    function checkStreak() {
+      const today = new Date().toDateString(), yesterday = new Date(Date.now() - 86400000).toDateString();
+      if (stats.lastPlayDate === yesterday) { stats.currentStreak++; if (stats.currentStreak > stats.bestStreak) stats.bestStreak = stats.currentStreak; }
+      else if (stats.lastPlayDate !== today) stats.currentStreak = 1;
+      stats.lastPlayDate = today; saveStats(); updateStreakDisplay();
+    }
+
+    function updateStreakDisplay() {
+      const el = document.getElementById('streakIndicator'), txt = document.getElementById('streakText');
+      if (stats.currentStreak >= 2) { el.classList.add('show'); txt.textContent = `${stats.currentStreak} day streak!`; }
+      else el.classList.remove('show');
+    }
+
+    function initVUMeter() {
+      vuMeter.innerHTML = '';
+      for (let i = 0; i < 15; i++) { const bar = document.createElement('div'); bar.className = 'vu-bar'; bar.innerHTML = '<div class="vu-fill" style="height:0%"></div>'; vuMeter.appendChild(bar); }
+    }
+
+    function updateVUMeter(accuracy) {
+      const bars = vuMeter.querySelectorAll('.vu-fill'), active = Math.round((accuracy / 100) * 15);
+      bars.forEach((bar, i) => { setTimeout(() => { bar.style.height = i < active ? '100%' : '0%'; }, i * 30); });
+    }
+
     function initLevelIndicator() {
-      levelIndicator.innerHTML = '';
+      if (gameState.mode !== 'challenge') { levelIndicator.classList.add('hide'); return; }
+      levelIndicator.classList.remove('hide'); levelIndicator.innerHTML = '';
       for (let i = 1; i <= gameState.maxLevel; i++) {
-        const dot = document.createElement('div');
-        dot.className = 'level-dot';
+        const dot = document.createElement('div'); dot.className = 'level-dot';
         if (i < gameState.level) dot.classList.add('complete');
         if (i === gameState.level) dot.classList.add('active');
         levelIndicator.appendChild(dot);
       }
     }
 
-    // Generate random tempo for level
     function generateTempo(level) {
-      const diff = difficulties[level - 1];
+      if (gameState.mode === 'custom') return gameState.customTempo;
+      if (gameState.mode === 'endless') return Math.round(50 + Math.random() * 130);
+      const diff = difficulties[Math.min(level - 1, difficulties.length - 1)];
       return Math.round(Math.random() * (diff.max - diff.min) + diff.min);
     }
 
-    // Calculate BPM from tap times
     function calculateBPM() {
       if (gameState.tapTimes.length < 2) return 0;
-      
       const intervals = [];
-      for (let i = 1; i < gameState.tapTimes.length; i++) {
-        intervals.push(gameState.tapTimes[i] - gameState.tapTimes[i - 1]);
-      }
-      
-      const avgInterval = intervals.reduce((a, b) => a + b, 0) / intervals.length;
-      return Math.round(60000 / avgInterval);
+      for (let i = 1; i < gameState.tapTimes.length; i++) intervals.push(gameState.tapTimes[i] - gameState.tapTimes[i - 1]);
+      return Math.round(60000 / (intervals.reduce((a, b) => a + b, 0) / intervals.length));
     }
 
-    // Calculate accuracy and score
     function calculateScore(userBPM, targetBPM) {
-      const diff = Math.abs(userBPM - targetBPM);
-      const accuracy = Math.max(0, 100 - (diff / targetBPM) * 100);
-      const score = Math.round(accuracy * 10);
-      return { accuracy, score, diff };
+      const diff = Math.abs(userBPM - targetBPM), accuracy = Math.max(0, 100 - (diff / targetBPM) * 100);
+      return { accuracy, score: Math.round(accuracy * 10), diff };
     }
 
-    // Show feedback message
     function showFeedback(type, message) {
-      feedbackEl.className = 'feedback-text ' + type;
-      feedbackEl.textContent = message;
-      feedbackEl.classList.add('show');
-      
-      setTimeout(() => {
-        feedbackEl.classList.remove('show');
-      }, 1500);
+      feedbackEl.className = 'feedback-text ' + type; feedbackEl.textContent = message; feedbackEl.classList.add('show');
+      setTimeout(() => feedbackEl.classList.remove('show'), 1500);
     }
 
-    // Handle tap
+    function recordAccuracy(accuracy, tempo) {
+      stats.accuracyHistory.push(accuracy); if (stats.accuracyHistory.length > 100) stats.accuracyHistory.shift();
+      let range = tempo < 70 ? '40-70' : tempo < 100 ? '70-100' : tempo < 130 ? '100-130' : tempo < 160 ? '130-160' : '160-200';
+      stats.tempoRangeAccuracy[range].push(accuracy); if (stats.tempoRangeAccuracy[range].length > 20) stats.tempoRangeAccuracy[range].shift();
+      if (accuracy > stats.bestAccuracy) stats.bestAccuracy = accuracy;
+      if (accuracy >= 95) stats.perfectRounds++;
+      saveStats();
+    }
+
     function handleTap(e) {
-      e.preventDefault();
-      if (!gameState.isPlaying) return;
-      
-      const now = performance.now();
-      gameState.tapTimes.push(now);
-      
-      // Visual feedback
-      tapZone.classList.remove('pulse');
-      void tapZone.offsetWidth; // Trigger reflow
-      tapZone.classList.add('pulse');
-      
-      // Update tap counter
+      e.preventDefault(); initAudio();
+      if (gameState.isWarmingUp || !gameState.isPlaying) return;
+      const now = performance.now(); gameState.tapTimes.push(now);
+      playTapSound();
+      tapZone.classList.remove('pulse'); void tapZone.offsetWidth; tapZone.classList.add('pulse');
       tapText.textContent = `${gameState.tapTimes.length}/${gameState.tapsRequired}`;
-      
-      // Calculate running BPM
+      stats.totalTaps++;
       if (gameState.tapTimes.length >= 2) {
-        const currentBPM = calculateBPM();
-        yourTempoEl.textContent = currentBPM;
-        
+        const currentBPM = calculateBPM(); yourTempoEl.textContent = currentBPM;
         const result = calculateScore(currentBPM, gameState.targetTempo);
-        differenceEl.textContent = (currentBPM >= gameState.targetTempo ? '+' : '') + 
-          (currentBPM - gameState.targetTempo);
-        
+        differenceEl.textContent = (currentBPM >= gameState.targetTempo ? '+' : '') + (currentBPM - gameState.targetTempo);
         updateVUMeter(result.accuracy);
       }
-      
-      // Check if round complete
-      if (gameState.tapTimes.length >= gameState.tapsRequired) {
-        completeRound();
-      }
+      if (gameState.tapTimes.length >= gameState.tapsRequired) completeRound();
     }
 
-    // Complete round
     function completeRound() {
       gameState.isPlaying = false;
-      
-      const finalBPM = calculateBPM();
-      const result = calculateScore(finalBPM, gameState.targetTempo);
-      
-      gameState.score = result.score;
-      gameState.totalScore += result.score;
-      gameState.levelScores.push(result.accuracy);
-      
-      if (result.accuracy >= 95) {
-        gameState.perfectTaps++;
-        showFeedback('perfect', 'PERFECT! +' + result.score);
-      } else if (result.accuracy >= 80) {
-        showFeedback('good', 'GOOD! +' + result.score);
-      } else if (result.accuracy >= 60) {
-        showFeedback('good', 'OK! +' + result.score);
-      } else {
-        showFeedback('off', 'OFF! +' + result.score);
-      }
-      
-      scoreEl.textContent = gameState.totalScore;
-      tapText.textContent = '✓';
+      const finalBPM = calculateBPM(), result = calculateScore(finalBPM, gameState.targetTempo);
+      gameState.score = result.score; gameState.totalScore += result.score; gameState.levelScores.push(result.accuracy);
+      stats.totalRounds++; recordAccuracy(result.accuracy, gameState.targetTempo);
+      if (result.accuracy >= 95) { gameState.perfectRounds++; playSuccessSound(); showFeedback('perfect', 'PERFECT! +' + result.score); }
+      else if (result.accuracy >= 80) { playSuccessSound(); showFeedback('good', 'GOOD! +' + result.score); }
+      else if (result.accuracy >= 60) { showFeedback('good', 'OK! +' + result.score); }
+      else { playFailSound(); showFeedback('off', 'OFF! +' + result.score); }
+      scoreEl.textContent = gameState.totalScore; tapText.textContent = '✓';
+      if (gameState.mode === 'challenge' && gameState.totalScore > stats.highScore) stats.highScore = gameState.totalScore;
+      saveStats();
     }
 
-    // Next level
-    function nextLevel() {
-      if (gameState.level >= gameState.maxLevel) {
-        showGameOver();
-        return;
+    function setMode(mode) {
+      gameState.mode = mode;
+      document.querySelectorAll('.mode-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.mode === mode));
+      document.getElementById('customTempoInput').classList.toggle('show', mode === 'custom');
+      document.getElementById('presetTempos').classList.toggle('show', mode === 'custom');
+      document.getElementById('skipBtn').textContent = mode === 'endless' ? 'NEW TEMPO' : mode === 'custom' ? 'RESTART' : 'SKIP';
+      resetGameState(); startLevel();
+    }
+
+    function adjustCustomTempo(delta) {
+      gameState.customTempo = Math.max(30, Math.min(220, gameState.customTempo + delta));
+      updateCustomTempoUI();
+      if (!gameState.isPlaying || gameState.tapTimes.length === 0) {
+        gameState.targetTempo = gameState.customTempo;
+        targetTempoEl.textContent = gameState.targetTempo; tempoNameEl.textContent = getTempoName(gameState.targetTempo);
       }
-      
-      gameState.level++;
+    }
+
+    function setCustomTempo(tempo) {
+      gameState.customTempo = tempo; updateCustomTempoUI();
+      gameState.targetTempo = tempo; targetTempoEl.textContent = tempo; tempoNameEl.textContent = getTempoName(tempo);
+      if (gameState.tapTimes.length === 0) startLevel();
+    }
+
+    function updateCustomTempoUI() {
+      document.querySelectorAll('.preset-btn').forEach(btn => btn.classList.toggle('active', parseInt(btn.textContent) === gameState.customTempo));
+    }
+
+    function startWarmup() {
+      gameState.isWarmingUp = true; warmupIndicator.classList.add('show'); warmupBeatsEl.textContent = '4'; tapText.textContent = 'LISTEN';
+      const interval = 60000 / gameState.targetTempo; let beat = 0;
+      const warmupInt = setInterval(() => {
+        if (beat < 4) {
+          playMetronomeClick(beat === 0);
+          tapZone.classList.remove('warmup-pulse'); void tapZone.offsetWidth; tapZone.classList.add('warmup-pulse');
+          beat++; warmupBeatsEl.textContent = 4 - beat;
+        }
+        if (beat >= 4) { clearInterval(warmupInt); gameState.isWarmingUp = false; warmupIndicator.classList.remove('show'); tapText.textContent = 'TAP'; gameState.isPlaying = true; }
+      }, interval);
+    }
+
+    function resetGameState() {
+      gameState.level = 1; gameState.totalScore = 0; gameState.levelScores = []; gameState.perfectRounds = 0; gameState.endlessRound = 1;
+      scoreEl.textContent = '0';
+    }
+
+    function nextLevel() {
+      if (gameState.mode === 'challenge' && gameState.level >= gameState.maxLevel) { showGameOver(); return; }
+      if (gameState.mode === 'challenge') gameState.level++;
+      else if (gameState.mode === 'endless') gameState.endlessRound++;
       startLevel();
     }
 
-    // Skip level
     function skipLevel() {
-      gameState.levelScores.push(0);
+      if (gameState.mode === 'custom') { startLevel(); return; }
+      if (gameState.mode === 'challenge') gameState.levelScores.push(0);
       nextLevel();
     }
 
-    // Start level
     function startLevel() {
-      gameState.tapTimes = [];
-      gameState.targetTempo = generateTempo(gameState.level);
-      gameState.isPlaying = true;
-      
-      const diff = difficulties[gameState.level - 1];
-      difficultyBadge.textContent = diff.name;
-      difficultyBadge.className = 'difficulty-badge ' + diff.class;
-      
-      targetTempoEl.textContent = gameState.targetTempo;
-      yourTempoEl.textContent = '---';
-      differenceEl.textContent = '---';
-      tapText.textContent = 'TAP';
-      
-      initLevelIndicator();
-      updateVUMeter(0);
+      gameState.tapTimes = []; gameState.targetTempo = generateTempo(gameState.level);
+      let diff;
+      if (gameState.mode === 'custom') diff = { name: 'CUSTOM', class: 'medium' };
+      else if (gameState.mode === 'endless') diff = gameState.targetTempo < 70 || gameState.targetTempo > 160 ? { name: 'HARD', class: 'hard' } : gameState.targetTempo < 90 || gameState.targetTempo > 140 ? { name: 'MEDIUM', class: 'medium' } : { name: 'EASY', class: 'easy' };
+      else diff = difficulties[Math.min(gameState.level - 1, difficulties.length - 1)];
+      difficultyBadge.textContent = diff.name; difficultyBadge.className = 'difficulty-badge ' + diff.class;
+      targetTempoEl.textContent = gameState.targetTempo; tempoNameEl.textContent = getTempoName(gameState.targetTempo);
+      yourTempoEl.textContent = '---'; differenceEl.textContent = '---';
+      tapText.textContent = gameState.mode === 'warmup' ? 'LISTEN' : 'TAP';
+      initLevelIndicator(); updateVUMeter(0);
+      if (gameState.mode === 'warmup') startWarmup(); else gameState.isPlaying = true;
     }
 
-    // Start game
-    function startGame() {
-      instructions.classList.add('hide');
-      gameState = {
-        ...gameState,
-        level: 1,
-        totalScore: 0,
-        levelScores: [],
-        perfectTaps: 0
-      };
-      startLevel();
-    }
+    function closeInstructions() { initAudio(); document.getElementById('instructions').classList.remove('show'); checkStreak(); startLevel(); }
 
-    // Show game over
     function showGameOver() {
-      const avgAccuracy = gameState.levelScores.length > 0 
-        ? Math.round(gameState.levelScores.reduce((a, b) => a + b, 0) / gameState.levelScores.length) 
-        : 0;
-      const bestAccuracy = Math.round(Math.max(...gameState.levelScores, 0));
-      
+      stopRevealMetronome();
+      const avg = gameState.levelScores.length > 0 ? Math.round(gameState.levelScores.reduce((a, b) => a + b, 0) / gameState.levelScores.length) : 0;
+      const best = Math.round(Math.max(...gameState.levelScores, 0));
       document.getElementById('finalScore').textContent = gameState.totalScore;
-      document.getElementById('statLevels').textContent = gameState.level + '/' + gameState.maxLevel;
-      document.getElementById('statBest').textContent = bestAccuracy + '%';
-      document.getElementById('statAvg').textContent = avgAccuracy + '%';
-      document.getElementById('statPerfect').textContent = gameState.perfectTaps;
-      
-      gameOver.classList.add('show');
+      document.getElementById('goStatLevels').textContent = gameState.level + '/' + gameState.maxLevel;
+      document.getElementById('goStatBest').textContent = best + '%';
+      document.getElementById('goStatAvg').textContent = avg + '%';
+      document.getElementById('goStatPerfect').textContent = gameState.perfectRounds;
+      document.getElementById('revealBtn').textContent = `▶ PLAY ${gameState.targetTempo} BPM`;
+      document.getElementById('gameOver').classList.add('show');
     }
 
-    // Restart game
-    function restartGame() {
-      gameOver.classList.remove('show');
-      startGame();
+    function toggleRevealMetronome() {
+      const btn = document.getElementById('revealBtn');
+      if (revealInterval) { stopRevealMetronome(); }
+      else {
+        btn.classList.add('playing'); btn.textContent = '■ STOP';
+        const interval = 60000 / gameState.targetTempo; let beat = 0;
+        playMetronomeClick(true); beat++;
+        revealInterval = setInterval(() => { playMetronomeClick(beat % 4 === 0); beat++; }, interval);
+      }
     }
 
-    // Initialize
+    function stopRevealMetronome() {
+      if (revealInterval) { clearInterval(revealInterval); revealInterval = null; }
+      const btn = document.getElementById('revealBtn');
+      btn.classList.remove('playing'); btn.textContent = `▶ PLAY ${gameState.targetTempo} BPM`;
+    }
+
+    function restartGame() { stopRevealMetronome(); document.getElementById('gameOver').classList.remove('show'); resetGameState(); startLevel(); }
+
+    function showStats() {
+      const avg = stats.accuracyHistory.length > 0 ? Math.round(stats.accuracyHistory.reduce((a, b) => a + b, 0) / stats.accuracyHistory.length) : 0;
+      document.getElementById('statTotalRounds').textContent = stats.totalRounds;
+      document.getElementById('statTotalTaps').textContent = stats.totalTaps;
+      document.getElementById('statHighScore').textContent = stats.highScore;
+      document.getElementById('statBestAccuracy').textContent = Math.round(stats.bestAccuracy) + '%';
+      document.getElementById('statAvgAccuracy').textContent = avg + '%';
+      document.getElementById('statPerfectRounds').textContent = stats.perfectRounds;
+      document.getElementById('statCurrentStreak').textContent = stats.currentStreak + ' days';
+      document.getElementById('statBestStreak').textContent = stats.bestStreak + ' days';
+      const chartEl = document.getElementById('accuracyChart'); chartEl.innerHTML = '';
+      ['40-70', '70-100', '100-130', '130-160', '160-200'].forEach(range => {
+        const data = stats.tempoRangeAccuracy[range];
+        const rangeAvg = data.length > 0 ? Math.round(data.reduce((a, b) => a + b, 0) / data.length) : 0;
+        const container = document.createElement('div'); container.className = 'chart-bar-container';
+        const bar = document.createElement('div'); bar.className = 'chart-bar'; bar.style.height = rangeAvg + '%';
+        const label = document.createElement('div'); label.className = 'chart-label'; label.textContent = range;
+        container.appendChild(bar); container.appendChild(label); chartEl.appendChild(container);
+      });
+      document.getElementById('statsScreen').classList.add('show');
+    }
+
+    function closeStats() { document.getElementById('statsScreen').classList.remove('show'); }
+
+    function resetStats() {
+      if (confirm('Reset all statistics?')) {
+        stats = { totalRounds: 0, totalTaps: 0, highScore: 0, bestAccuracy: 0, accuracyHistory: [], perfectRounds: 0, currentStreak: 0, bestStreak: 0, lastPlayDate: null, soundEnabled, tempoRangeAccuracy: { '40-70': [], '70-100': [], '100-130': [], '130-160': [], '160-200': [] } };
+        saveStats(); showStats();
+      }
+    }
+
     function init() {
-      initVUMeter();
-      initLevelIndicator();
-      
-      // Touch/click handlers
+      loadStats(); initVUMeter(); initLevelIndicator();
       tapZone.addEventListener('touchstart', handleTap, { passive: false });
       tapZone.addEventListener('mousedown', handleTap);
-      
-      // Prevent default touch behaviors
-      document.addEventListener('touchmove', (e) => e.preventDefault(), { passive: false });
+      document.addEventListener('touchmove', (e) => { if (!e.target.closest('.overlay')) e.preventDefault(); }, { passive: false });
     }
 
     init();
