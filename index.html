@@ -11,161 +11,150 @@
     * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
     :root {
       --bg-dark: #0a0a0a; --bg-panel: #141414; --amber: #ff9500; --amber-glow: #ffb340;
-      --amber-dim: #8b5000; --red: #ff3b30; --green: #30d158; --purple: #bf5af2;
+      --amber-dim: #8b5000; --red: #ff3b30; --green: #30d158; --purple: #bf5af2; --blue: #007aff;
       --text-primary: #fafafa; --text-secondary: #666; --groove: #1a1a1a;
     }
     html, body { height: 100%; overflow: hidden; }
     body {
       font-family: 'JetBrains Mono', monospace; background: var(--bg-dark); color: var(--text-primary);
       display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100dvh;
-      background-image: radial-gradient(ellipse at 50% 0%, rgba(255, 149, 0, 0.08) 0%, transparent 50%),
-        repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(255, 255, 255, 0.01) 2px, rgba(255, 255, 255, 0.01) 4px);
+      background-image: radial-gradient(ellipse at 50% 0%, rgba(255, 149, 0, 0.08) 0%, transparent 50%);
     }
-    .game-container { width: 100%; max-width: 420px; padding: 20px; display: flex; flex-direction: column; gap: 16px; height: 100dvh; justify-content: space-between; }
-    .header { text-align: center; padding-top: 8px; }
-    .logo {
-      font-family: 'Bebas Neue', sans-serif; font-size: 2.2rem; letter-spacing: 0.15em;
-      background: linear-gradient(180deg, var(--amber-glow) 0%, var(--amber) 50%, var(--amber-dim) 100%);
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
-      animation: logoGlow 2s ease-in-out infinite alternate;
-    }
-    @keyframes logoGlow { from { filter: drop-shadow(0 0 10px rgba(255, 149, 0, 0.3)); } to { filter: drop-shadow(0 0 20px rgba(255, 149, 0, 0.6)); } }
-    .header-row { display: flex; justify-content: center; align-items: center; gap: 10px; margin-top: 6px; }
-    .header-btn {
-      background: var(--bg-panel); border: 1px solid #333; border-radius: 8px; padding: 5px 10px;
-      font-family: 'JetBrains Mono', monospace; font-size: 0.55rem; color: var(--text-secondary);
-      cursor: pointer; transition: all 0.15s ease; display: flex; align-items: center; gap: 5px;
-    }
+    .game-container { width: 100%; max-width: 420px; padding: 16px; display: flex; flex-direction: column; gap: 12px; height: 100dvh; justify-content: space-between; }
+    .header { text-align: center; padding-top: 6px; }
+    .logo { font-family: 'Bebas Neue', sans-serif; font-size: 2rem; letter-spacing: 0.15em; background: linear-gradient(180deg, var(--amber-glow) 0%, var(--amber) 50%, var(--amber-dim) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .header-row { display: flex; justify-content: center; align-items: center; gap: 8px; margin-top: 6px; flex-wrap: wrap; }
+    .header-btn { background: var(--bg-panel); border: 1px solid #333; border-radius: 6px; padding: 4px 8px; font-family: 'JetBrains Mono', monospace; font-size: 0.5rem; color: var(--text-secondary); cursor: pointer; transition: all 0.15s ease; display: flex; align-items: center; gap: 4px; }
     .header-btn:active, .header-btn.active { border-color: var(--amber); color: var(--amber); }
-    .header-btn svg { width: 12px; height: 12px; }
-    .mode-selector { display: flex; gap: 6px; background: var(--bg-panel); padding: 5px; border-radius: 10px; border: 1px solid #222; }
-    .mode-btn {
-      flex: 1; padding: 8px 6px; border: none; border-radius: 6px; background: transparent;
-      font-family: 'JetBrains Mono', monospace; font-size: 0.55rem; font-weight: 700;
-      letter-spacing: 0.03em; color: var(--text-secondary); cursor: pointer; transition: all 0.15s ease; text-transform: uppercase;
-    }
+    .header-btn svg { width: 11px; height: 11px; }
+    .mode-selector { display: flex; gap: 4px; background: var(--bg-panel); padding: 4px; border-radius: 8px; border: 1px solid #222; overflow-x: auto; }
+    .mode-btn { flex: 1; min-width: max-content; padding: 7px 6px; border: none; border-radius: 5px; background: transparent; font-family: 'JetBrains Mono', monospace; font-size: 0.5rem; font-weight: 700; color: var(--text-secondary); cursor: pointer; transition: all 0.15s ease; text-transform: uppercase; white-space: nowrap; }
     .mode-btn.active { background: var(--amber); color: #000; }
-    .display-panel {
-      background: var(--bg-panel); border-radius: 14px; padding: 16px; border: 1px solid #222;
-      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.5), 0 4px 20px rgba(0, 0, 0, 0.4);
-    }
-    .tempo-display { text-align: center; margin-bottom: 12px; }
-    .tempo-label { font-size: 0.55rem; color: var(--text-secondary); letter-spacing: 0.2em; margin-bottom: 2px; }
-    .tempo-value { font-family: 'Bebas Neue', sans-serif; font-size: 4rem; line-height: 1; color: var(--amber); text-shadow: 0 0 30px rgba(255, 149, 0, 0.5); }
-    .tempo-name { font-size: 0.65rem; color: var(--text-secondary); letter-spacing: 0.1em; margin-top: 2px; }
-    .custom-tempo-input { display: none; align-items: center; justify-content: center; gap: 12px; margin-top: 10px; }
+    .display-panel { background: var(--bg-panel); border-radius: 12px; padding: 14px; border: 1px solid #222; }
+    .tempo-display { text-align: center; margin-bottom: 10px; }
+    .tempo-label { font-size: 0.5rem; color: var(--text-secondary); letter-spacing: 0.2em; margin-bottom: 2px; }
+    .tempo-value { font-family: 'Bebas Neue', sans-serif; font-size: 3.5rem; line-height: 1; color: var(--amber); text-shadow: 0 0 30px rgba(255, 149, 0, 0.5); }
+    .tempo-name { font-size: 0.6rem; color: var(--text-secondary); letter-spacing: 0.1em; margin-top: 2px; }
+    .song-example { font-size: 0.55rem; color: var(--purple); margin-top: 4px; font-style: italic; min-height: 1.2em; }
+    .time-sig-display { display: none; align-items: center; justify-content: center; gap: 8px; margin-top: 8px; padding: 8px; background: rgba(0, 122, 255, 0.1); border-radius: 8px; }
+    .time-sig-display.show { display: flex; }
+    .time-sig-value { font-family: 'Bebas Neue', sans-serif; font-size: 1.8rem; color: var(--blue); }
+    .time-sig-label { font-size: 0.55rem; color: var(--blue); }
+    .tempo-change-display { display: none; align-items: center; justify-content: center; gap: 12px; margin-top: 8px; padding: 8px; background: rgba(191, 90, 242, 0.1); border-radius: 8px; }
+    .tempo-change-display.show { display: flex; }
+    .tempo-change-arrow { font-size: 1.2rem; color: var(--purple); }
+    .tempo-change-value { font-family: 'Bebas Neue', sans-serif; font-size: 1.4rem; color: var(--purple); }
+    .custom-tempo-input { display: none; align-items: center; justify-content: center; gap: 10px; margin-top: 8px; }
     .custom-tempo-input.show { display: flex; }
-    .tempo-adjust-btn {
-      width: 40px; height: 40px; border-radius: 50%; border: 2px solid #333; background: var(--bg-dark);
-      color: var(--text-primary); font-size: 1.3rem; cursor: pointer; transition: all 0.15s ease;
-      display: flex; align-items: center; justify-content: center;
-    }
-    .tempo-adjust-btn:active { border-color: var(--amber); color: var(--amber); transform: scale(0.95); }
-    .preset-tempos { display: none; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 10px; }
+    .tempo-adjust-btn { width: 36px; height: 36px; border-radius: 50%; border: 2px solid #333; background: var(--bg-dark); color: var(--text-primary); font-size: 1.2rem; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+    .tempo-adjust-btn:active { border-color: var(--amber); color: var(--amber); }
+    .preset-tempos { display: none; flex-wrap: wrap; gap: 5px; justify-content: center; margin-top: 8px; }
     .preset-tempos.show { display: flex; }
-    .preset-btn {
-      padding: 6px 10px; border-radius: 6px; border: 1px solid #333; background: var(--bg-dark);
-      color: var(--text-secondary); font-family: 'JetBrains Mono', monospace; font-size: 0.6rem; cursor: pointer;
-    }
+    .preset-btn { padding: 5px 8px; border-radius: 5px; border: 1px solid #333; background: var(--bg-dark); color: var(--text-secondary); font-family: 'JetBrains Mono', monospace; font-size: 0.55rem; cursor: pointer; }
     .preset-btn:active, .preset-btn.active { border-color: var(--amber); color: var(--amber); }
-    .vu-meter { display: flex; justify-content: center; gap: 3px; padding: 10px 0; }
-    .vu-bar { width: 9px; height: 45px; background: var(--groove); border-radius: 2px; overflow: hidden; display: flex; flex-direction: column-reverse; }
+    .time-sig-selector { display: none; flex-wrap: wrap; gap: 5px; justify-content: center; margin-top: 8px; }
+    .time-sig-selector.show { display: flex; }
+    .vu-meter { display: flex; justify-content: center; gap: 3px; padding: 8px 0; }
+    .vu-bar { width: 8px; height: 40px; background: var(--groove); border-radius: 2px; overflow: hidden; display: flex; flex-direction: column-reverse; }
     .vu-fill { width: 100%; transition: height 0.1s ease-out; border-radius: 2px; }
     .vu-bar:nth-child(-n+7) .vu-fill { background: var(--green); }
     .vu-bar:nth-child(n+8):nth-child(-n+12) .vu-fill { background: var(--amber); }
     .vu-bar:nth-child(n+13) .vu-fill { background: var(--red); }
-    .accuracy-display { display: flex; justify-content: space-between; align-items: center; padding-top: 10px; border-top: 1px solid #222; }
+    .accuracy-display { display: flex; justify-content: space-between; align-items: center; padding-top: 8px; border-top: 1px solid #222; }
     .accuracy-item { text-align: center; flex: 1; }
-    .accuracy-label { font-size: 0.5rem; color: var(--text-secondary); letter-spacing: 0.1em; margin-bottom: 1px; }
-    .accuracy-value { font-size: 1.1rem; font-weight: 700; }
+    .accuracy-label { font-size: 0.45rem; color: var(--text-secondary); letter-spacing: 0.08em; }
+    .accuracy-value { font-size: 1rem; font-weight: 700; }
     .accuracy-value.your-tempo { color: var(--text-primary); }
     .accuracy-value.difference { color: var(--amber); }
     .accuracy-value.score { color: var(--green); }
-    .warmup-indicator { display: none; text-align: center; padding: 10px; background: rgba(255, 149, 0, 0.1); border-radius: 8px; margin-top: 10px; }
+    .warmup-indicator { display: none; text-align: center; padding: 8px; background: rgba(255, 149, 0, 0.1); border-radius: 6px; margin-top: 8px; }
     .warmup-indicator.show { display: block; }
-    .warmup-text { font-size: 0.65rem; color: var(--amber); letter-spacing: 0.1em; }
-    .warmup-beats { font-family: 'Bebas Neue', sans-serif; font-size: 1.8rem; color: var(--amber); margin-top: 2px; }
-    .tap-zone-container { flex: 1; display: flex; align-items: center; justify-content: center; padding: 8px 0; min-height: 160px; }
-    .tap-zone {
-      width: 150px; height: 150px; border-radius: 50%;
-      background: radial-gradient(circle at 30% 30%, #2a2a2a 0%, var(--bg-panel) 70%), var(--bg-panel);
-      border: 3px solid #333; display: flex; align-items: center; justify-content: center; cursor: pointer;
-      transition: all 0.1s ease; box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5), inset 0 -4px 12px rgba(0, 0, 0, 0.4), inset 0 4px 8px rgba(255, 255, 255, 0.05);
-      position: relative;
-    }
-    .tap-zone::before { content: ''; position: absolute; width: 130px; height: 130px; border-radius: 50%; border: 1px solid rgba(255, 149, 0, 0.1); transition: all 0.1s ease; }
-    .tap-zone:active { transform: scale(0.96); border-color: var(--amber); box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5), inset 0 4px 12px rgba(0, 0, 0, 0.6), 0 0 40px rgba(255, 149, 0, 0.3); }
-    .tap-zone:active::before { border-color: var(--amber); box-shadow: 0 0 20px rgba(255, 149, 0, 0.4); }
+    .warmup-text { font-size: 0.6rem; color: var(--amber); letter-spacing: 0.1em; }
+    .warmup-beats { font-family: 'Bebas Neue', sans-serif; font-size: 1.6rem; color: var(--amber); }
+    .tap-zone-container { flex: 1; display: flex; align-items: center; justify-content: center; padding: 6px 0; min-height: 140px; }
+    .tap-zone { width: 140px; height: 140px; border-radius: 50%; background: radial-gradient(circle at 30% 30%, #2a2a2a 0%, var(--bg-panel) 70%), var(--bg-panel); border: 3px solid #333; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 4px; cursor: pointer; transition: all 0.1s ease; box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5); position: relative; }
+    .tap-zone::before { content: ''; position: absolute; width: 120px; height: 120px; border-radius: 50%; border: 1px solid rgba(255, 149, 0, 0.1); transition: all 0.1s ease; }
+    .tap-zone:active { transform: scale(0.96); border-color: var(--amber); }
     .tap-zone.pulse { animation: tapPulse 0.2s ease-out; }
-    .tap-zone.warmup-pulse { animation: warmupPulse 0.15s ease-out; }
-    @keyframes tapPulse { 0% { box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5), 0 0 0 0 rgba(255, 149, 0, 0.4); } 100% { box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5), 0 0 0 25px rgba(255, 149, 0, 0); } }
-    @keyframes warmupPulse { 0% { border-color: var(--amber); box-shadow: 0 0 0 0 rgba(255, 149, 0, 0.6); } 100% { border-color: #333; box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5); } }
-    .tap-text { font-family: 'Bebas Neue', sans-serif; font-size: 1.4rem; letter-spacing: 0.2em; color: var(--text-secondary); transition: color 0.1s ease; }
+    .tap-zone.visual-beat { animation: visualBeat 0.15s ease-out; }
+    @keyframes tapPulse { 0% { box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5), 0 0 0 0 rgba(255, 149, 0, 0.4); } 100% { box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5), 0 0 0 20px rgba(255, 149, 0, 0); } }
+    @keyframes visualBeat { 0% { border-color: var(--amber); transform: scale(1.03); } 100% { border-color: #333; transform: scale(1); } }
+    .tap-text { font-family: 'Bebas Neue', sans-serif; font-size: 1.3rem; letter-spacing: 0.2em; color: var(--text-secondary); transition: color 0.1s ease; }
+    .tap-subtext { font-size: 0.5rem; color: var(--text-secondary); }
     .tap-zone:active .tap-text { color: var(--amber); }
-    .feedback { text-align: center; height: 32px; display: flex; align-items: center; justify-content: center; }
-    .feedback-text { font-family: 'Bebas Neue', sans-serif; font-size: 1.3rem; letter-spacing: 0.1em; opacity: 0; transform: translateY(10px); transition: all 0.2s ease; }
+    .beat-indicator { display: none; position: absolute; bottom: -24px; left: 50%; transform: translateX(-50%); font-size: 0.55rem; color: var(--blue); }
+    .beat-indicator.show { display: block; }
+    .visual-metronome { display: none; width: 60px; height: 60px; border-radius: 50%; border: 3px solid #333; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); pointer-events: none; }
+    .visual-metronome.show { display: block; }
+    .visual-metronome.flash { background: rgba(255, 149, 0, 0.4); border-color: var(--amber); }
+    .feedback { text-align: center; height: 28px; display: flex; align-items: center; justify-content: center; }
+    .feedback-text { font-family: 'Bebas Neue', sans-serif; font-size: 1.2rem; letter-spacing: 0.1em; opacity: 0; transform: translateY(10px); transition: all 0.2s ease; }
     .feedback-text.show { opacity: 1; transform: translateY(0); }
     .feedback-text.perfect { color: var(--green); }
     .feedback-text.good { color: var(--amber); }
     .feedback-text.off { color: var(--red); }
-    .streak-indicator { display: none; align-items: center; justify-content: center; gap: 5px; padding: 6px 12px; background: rgba(191, 90, 242, 0.15); border-radius: 16px; }
+    .streak-indicator { display: none; align-items: center; gap: 4px; padding: 4px 10px; background: rgba(191, 90, 242, 0.15); border-radius: 12px; }
     .streak-indicator.show { display: inline-flex; }
-    .streak-text { font-size: 0.65rem; color: var(--purple); font-weight: 700; }
-    .reveal-section { display: none; text-align: center; padding: 14px; background: rgba(48, 209, 88, 0.1); border-radius: 10px; margin-bottom: 10px; }
+    .streak-text { font-size: 0.55rem; color: var(--purple); font-weight: 700; }
+    .reveal-section { display: none; text-align: center; padding: 12px; background: rgba(48, 209, 88, 0.1); border-radius: 8px; margin-bottom: 8px; }
     .reveal-section.show { display: block; }
-    .reveal-text { font-size: 0.6rem; color: var(--green); letter-spacing: 0.1em; margin-bottom: 6px; }
-    .reveal-btn { padding: 8px 16px; border-radius: 8px; border: none; background: var(--green); color: #000; font-family: 'JetBrains Mono', monospace; font-size: 0.65rem; font-weight: 700; cursor: pointer; }
+    .reveal-text { font-size: 0.55rem; color: var(--green); letter-spacing: 0.1em; margin-bottom: 6px; }
+    .reveal-btn { padding: 7px 14px; border-radius: 6px; border: none; background: var(--green); color: #000; font-family: 'JetBrains Mono', monospace; font-size: 0.6rem; font-weight: 700; cursor: pointer; }
     .reveal-btn.playing { background: var(--red); color: #fff; }
-    .controls { display: flex; flex-direction: column; gap: 8px; padding-bottom: 12px; }
-    .btn-row { display: flex; gap: 8px; }
-    .btn { flex: 1; padding: 12px; border: none; border-radius: 10px; font-family: 'JetBrains Mono', monospace; font-size: 0.65rem; font-weight: 700; letter-spacing: 0.1em; cursor: pointer; transition: all 0.15s ease; text-transform: uppercase; }
-    .btn-primary { background: linear-gradient(180deg, var(--amber-glow) 0%, var(--amber) 100%); color: #000; box-shadow: 0 4px 16px rgba(255, 149, 0, 0.3); }
+    .controls { display: flex; flex-direction: column; gap: 6px; padding-bottom: 10px; }
+    .btn-row { display: flex; gap: 6px; }
+    .btn { flex: 1; padding: 11px; border: none; border-radius: 8px; font-family: 'JetBrains Mono', monospace; font-size: 0.6rem; font-weight: 700; letter-spacing: 0.08em; cursor: pointer; transition: all 0.15s ease; text-transform: uppercase; }
+    .btn-primary { background: linear-gradient(180deg, var(--amber-glow) 0%, var(--amber) 100%); color: #000; }
     .btn-primary:active { transform: scale(0.98); }
     .btn-secondary { background: var(--bg-panel); color: var(--text-primary); border: 1px solid #333; }
-    .btn-secondary:active { background: #1a1a1a; transform: scale(0.98); }
-    .level-indicator { display: flex; justify-content: center; gap: 5px; margin-bottom: 6px; }
+    .btn-secondary:active { background: #1a1a1a; }
+    .level-indicator { display: flex; justify-content: center; gap: 4px; margin-bottom: 6px; }
     .level-indicator.hide { display: none; }
-    .level-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--groove); transition: all 0.3s ease; }
-    .level-dot.active { background: var(--amber); box-shadow: 0 0 8px var(--amber); }
-    .level-dot.complete { background: var(--green); box-shadow: 0 0 8px var(--green); }
-    .overlay { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.95); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px; z-index: 100; opacity: 0; pointer-events: none; transition: opacity 0.3s ease; overflow-y: auto; }
+    .level-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--groove); }
+    .level-dot.active { background: var(--amber); box-shadow: 0 0 6px var(--amber); }
+    .level-dot.complete { background: var(--green); }
+    .overlay { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.95); display: flex; flex-direction: column; align-items: center; justify-content: flex-start; padding: 20px; z-index: 100; opacity: 0; pointer-events: none; transition: opacity 0.3s ease; overflow-y: auto; }
     .overlay.show { opacity: 1; pointer-events: auto; }
-    .overlay-content { max-width: 340px; width: 100%; text-align: center; }
-    .overlay h2 { font-family: 'Bebas Neue', sans-serif; font-size: 2rem; color: var(--amber); margin-bottom: 16px; letter-spacing: 0.1em; }
-    .overlay p { font-size: 0.8rem; line-height: 1.6; color: var(--text-secondary); margin-bottom: 12px; }
+    .overlay-content { max-width: 340px; width: 100%; text-align: center; padding: 20px 0; }
+    .overlay h2 { font-family: 'Bebas Neue', sans-serif; font-size: 1.8rem; color: var(--amber); margin-bottom: 14px; letter-spacing: 0.1em; }
+    .overlay p { font-size: 0.75rem; line-height: 1.5; color: var(--text-secondary); margin-bottom: 10px; }
     .overlay .highlight { color: var(--amber); font-weight: 700; }
-    .overlay .btn { margin-top: 20px; width: 100%; }
-    .game-over-title { font-family: 'Bebas Neue', sans-serif; font-size: 2.2rem; color: var(--amber); letter-spacing: 0.1em; margin-bottom: 12px; }
-    .final-score { text-align: center; margin-bottom: 16px; }
-    .final-score-label { font-size: 0.6rem; color: var(--text-secondary); letter-spacing: 0.2em; }
-    .final-score-value { font-family: 'Bebas Neue', sans-serif; font-size: 4.5rem; color: var(--green); line-height: 1; }
-    .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; padding: 16px; background: var(--bg-panel); border-radius: 14px; margin-bottom: 12px; }
+    .overlay .btn { margin-top: 16px; width: 100%; }
+    .game-over-title { font-family: 'Bebas Neue', sans-serif; font-size: 2rem; color: var(--amber); margin-bottom: 10px; }
+    .final-score { text-align: center; margin-bottom: 12px; }
+    .final-score-label { font-size: 0.55rem; color: var(--text-secondary); letter-spacing: 0.2em; }
+    .final-score-value { font-family: 'Bebas Neue', sans-serif; font-size: 4rem; color: var(--green); line-height: 1; }
+    .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; padding: 14px; background: var(--bg-panel); border-radius: 12px; margin-bottom: 10px; }
     .stat-item { text-align: center; }
-    .stat-label { font-size: 0.5rem; color: var(--text-secondary); letter-spacing: 0.1em; margin-bottom: 1px; }
-    .stat-value { font-size: 1.2rem; font-weight: 700; color: var(--text-primary); }
-    .stats-section { background: var(--bg-panel); border-radius: 14px; padding: 16px; margin-bottom: 12px; width: 100%; }
-    .stats-section h3 { font-family: 'Bebas Neue', sans-serif; font-size: 1.1rem; color: var(--amber); margin-bottom: 12px; letter-spacing: 0.1em; }
-    .stat-row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #222; }
+    .stat-label { font-size: 0.45rem; color: var(--text-secondary); letter-spacing: 0.08em; }
+    .stat-value { font-size: 1.1rem; font-weight: 700; color: var(--text-primary); }
+    .stats-section { background: var(--bg-panel); border-radius: 12px; padding: 14px; margin-bottom: 10px; width: 100%; }
+    .stats-section h3 { font-family: 'Bebas Neue', sans-serif; font-size: 1rem; color: var(--amber); margin-bottom: 10px; }
+    .stat-row { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid #222; }
     .stat-row:last-child { border-bottom: none; }
-    .stat-row-label { font-size: 0.7rem; color: var(--text-secondary); }
-    .stat-row-value { font-size: 0.7rem; font-weight: 700; color: var(--text-primary); }
+    .stat-row-label { font-size: 0.65rem; color: var(--text-secondary); }
+    .stat-row-value { font-size: 0.65rem; font-weight: 700; color: var(--text-primary); }
     .stat-row-value.highlight { color: var(--amber); }
-    .accuracy-chart { display: flex; align-items: flex-end; justify-content: space-between; height: 80px; padding: 8px 0; gap: 4px; }
+    .accuracy-chart { display: flex; align-items: flex-end; justify-content: space-between; height: 70px; padding: 6px 0; gap: 3px; }
     .chart-bar-container { flex: 1; display: flex; flex-direction: column; align-items: center; height: 100%; }
-    .chart-bar { width: 100%; max-width: 28px; background: var(--amber); border-radius: 3px 3px 0 0; transition: height 0.3s ease; }
-    .chart-label { font-size: 0.45rem; color: var(--text-secondary); margin-top: 3px; }
-    .difficulty-badge { display: inline-block; padding: 3px 10px; border-radius: 16px; font-size: 0.55rem; font-weight: 700; letter-spacing: 0.1em; margin-bottom: 4px; }
+    .chart-bar { width: 100%; max-width: 24px; background: var(--amber); border-radius: 2px 2px 0 0; }
+    .chart-label { font-size: 0.4rem; color: var(--text-secondary); margin-top: 2px; }
+    .difficulty-badge { display: inline-block; padding: 2px 8px; border-radius: 12px; font-size: 0.5rem; font-weight: 700; letter-spacing: 0.08em; margin-bottom: 4px; }
     .difficulty-badge.easy { background: var(--green); color: #000; }
     .difficulty-badge.medium { background: var(--amber); color: #000; }
     .difficulty-badge.hard { background: var(--red); color: #fff; }
-    .sound-toggle-row { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 14px 0; }
-    .sound-toggle-label { font-size: 0.7rem; color: var(--text-secondary); }
-    .toggle-switch { width: 46px; height: 26px; background: var(--groove); border-radius: 13px; position: relative; cursor: pointer; transition: background 0.2s ease; }
+    .difficulty-badge.time-sig { background: var(--blue); color: #fff; }
+    .difficulty-badge.tempo-change { background: var(--purple); color: #fff; }
+    .sound-toggle-row { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 10px 0; }
+    .sound-toggle-label { font-size: 0.65rem; color: var(--text-secondary); }
+    .toggle-switch { width: 40px; height: 22px; background: var(--groove); border-radius: 11px; position: relative; cursor: pointer; }
     .toggle-switch.on { background: var(--green); }
-    .toggle-switch::after { content: ''; position: absolute; width: 20px; height: 20px; background: #fff; border-radius: 50%; top: 3px; left: 3px; transition: transform 0.2s ease; }
-    .toggle-switch.on::after { transform: translateX(20px); }
-    .close-btn { position: absolute; top: 16px; right: 16px; width: 36px; height: 36px; border-radius: 50%; border: 1px solid #333; background: var(--bg-panel); color: var(--text-secondary); font-size: 1.3rem; cursor: pointer; display: flex; align-items: center; justify-content: center; }
-    .close-btn:active { border-color: var(--amber); color: var(--amber); }
+    .toggle-switch::after { content: ''; position: absolute; width: 16px; height: 16px; background: #fff; border-radius: 50%; top: 3px; left: 3px; transition: transform 0.2s ease; }
+    .toggle-switch.on::after { transform: translateX(18px); }
+    .close-btn { position: absolute; top: 12px; right: 12px; width: 32px; height: 32px; border-radius: 50%; border: 1px solid #333; background: var(--bg-panel); color: var(--text-secondary); font-size: 1.2rem; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+    .settings-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 12px 0; }
+    .setting-item { display: flex; align-items: center; justify-content: space-between; padding: 8px 10px; background: var(--bg-panel); border-radius: 8px; }
+    .setting-label { font-size: 0.6rem; color: var(--text-secondary); }
   </style>
 </head>
 <body>
@@ -173,12 +162,21 @@
   <div class="overlay show" id="instructions">
     <div class="overlay-content">
       <h2>TEMPO TAPPER</h2>
-      <p>Train your <span class="highlight">internal metronome</span> by tapping to match target tempos without audio guidance.</p>
-      <p>Choose from <span class="highlight">4 game modes</span>: Challenge (10 levels), Warm-up (hear 4 beats first), Endless, or Custom tempo.</p>
-      <p>Complete <span class="highlight">8 taps</span> per round. The closer to target, the higher your score!</p>
-      <div class="sound-toggle-row">
-        <span class="sound-toggle-label">Sound Effects</span>
-        <div class="toggle-switch on" id="soundToggleMain" onclick="toggleSound()"></div>
+      <p>Train your <span class="highlight">internal metronome</span> by tapping to match target tempos.</p>
+      <p><span class="highlight">7 Game Modes:</span> Challenge, Warm-up, Endless, Custom, Time Signatures, Tempo Changes, and Songs mode with real music examples!</p>
+      <div class="settings-grid">
+        <div class="setting-item">
+          <span class="setting-label">Sound</span>
+          <div class="toggle-switch on" id="soundToggleMain" onclick="toggleSound()"></div>
+        </div>
+        <div class="setting-item">
+          <span class="setting-label">Haptic</span>
+          <div class="toggle-switch on" id="hapticToggleMain" onclick="toggleHaptic()"></div>
+        </div>
+        <div class="setting-item">
+          <span class="setting-label">Visual Beat</span>
+          <div class="toggle-switch on" id="visualToggleMain" onclick="toggleVisual()"></div>
+        </div>
       </div>
       <button class="btn btn-primary" onclick="closeInstructions()">START PLAYING</button>
     </div>
@@ -188,7 +186,7 @@
   <div class="overlay" id="statsScreen">
     <button class="close-btn" onclick="closeStats()">×</button>
     <div class="overlay-content">
-      <h2>YOUR STATISTICS</h2>
+      <h2>STATISTICS</h2>
       <div class="stats-section">
         <h3>ALL TIME</h3>
         <div class="stat-row"><span class="stat-row-label">Total Rounds</span><span class="stat-row-value" id="statTotalRounds">0</span></div>
@@ -198,32 +196,31 @@
         <div class="stat-row"><span class="stat-row-label">Avg Accuracy</span><span class="stat-row-value" id="statAvgAccuracy">0%</span></div>
         <div class="stat-row"><span class="stat-row-label">Perfect Rounds</span><span class="stat-row-value" id="statPerfectRounds">0</span></div>
         <div class="stat-row"><span class="stat-row-label">Current Streak</span><span class="stat-row-value highlight" id="statCurrentStreak">0 days</span></div>
-        <div class="stat-row"><span class="stat-row-label">Best Streak</span><span class="stat-row-value" id="statBestStreak">0 days</span></div>
       </div>
       <div class="stats-section">
-        <h3>ACCURACY BY TEMPO</h3>
+        <h3>BY TEMPO RANGE</h3>
         <div class="accuracy-chart" id="accuracyChart"></div>
       </div>
-      <button class="btn btn-secondary" onclick="resetStats()">RESET STATISTICS</button>
+      <button class="btn btn-secondary" onclick="resetStats()">RESET</button>
     </div>
   </div>
 
   <!-- Game Over Screen -->
   <div class="overlay" id="gameOver">
     <div class="overlay-content">
-      <div class="game-over-title">ROUND COMPLETE</div>
+      <div class="game-over-title">COMPLETE!</div>
       <div class="final-score">
-        <div class="final-score-label">TOTAL SCORE</div>
+        <div class="final-score-label">SCORE</div>
         <div class="final-score-value" id="finalScore">0</div>
       </div>
       <div class="stats-grid">
         <div class="stat-item"><div class="stat-label">LEVELS</div><div class="stat-value" id="goStatLevels">0/10</div></div>
         <div class="stat-item"><div class="stat-label">BEST</div><div class="stat-value" id="goStatBest">0%</div></div>
-        <div class="stat-item"><div class="stat-label">AVERAGE</div><div class="stat-value" id="goStatAvg">0%</div></div>
+        <div class="stat-item"><div class="stat-label">AVG</div><div class="stat-value" id="goStatAvg">0%</div></div>
         <div class="stat-item"><div class="stat-label">PERFECT</div><div class="stat-value" id="goStatPerfect">0</div></div>
       </div>
       <div class="reveal-section show" id="revealSection">
-        <div class="reveal-text">HEAR THE CORRECT TEMPO</div>
+        <div class="reveal-text">HEAR CORRECT TEMPO</div>
         <button class="reveal-btn" id="revealBtn" onclick="toggleRevealMetronome()">▶ PLAY 120 BPM</button>
       </div>
       <button class="btn btn-primary" onclick="restartGame()">PLAY AGAIN</button>
@@ -236,8 +233,16 @@
       <div class="logo">TEMPO TAPPER</div>
       <div class="header-row">
         <button class="header-btn" id="soundBtn" onclick="toggleSound()">
-          <svg id="soundIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
-          <span>ON</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+          <span>SND</span>
+        </button>
+        <button class="header-btn" id="hapticBtn" onclick="toggleHaptic()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5.5 12.5L12 6l6.5 6.5M5.5 17.5L12 11l6.5 6.5"/></svg>
+          <span>VIB</span>
+        </button>
+        <button class="header-btn" id="visualBtn" onclick="toggleVisual()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 5v2M12 17v2M5 12H3M21 12h-2"/></svg>
+          <span>VIS</span>
         </button>
         <button class="header-btn" onclick="showStats()">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>
@@ -249,6 +254,9 @@
     <div class="mode-selector">
       <button class="mode-btn active" data-mode="challenge" onclick="setMode('challenge')">Challenge</button>
       <button class="mode-btn" data-mode="warmup" onclick="setMode('warmup')">Warm-up</button>
+      <button class="mode-btn" data-mode="songs" onclick="setMode('songs')">Songs</button>
+      <button class="mode-btn" data-mode="timesig" onclick="setMode('timesig')">Time Sig</button>
+      <button class="mode-btn" data-mode="tempochange" onclick="setMode('tempochange')">Tempo Δ</button>
       <button class="mode-btn" data-mode="endless" onclick="setMode('endless')">Endless</button>
       <button class="mode-btn" data-mode="custom" onclick="setMode('custom')">Custom</button>
     </div>
@@ -257,10 +265,23 @@
       <div class="level-indicator" id="levelIndicator"></div>
       <div class="tempo-display">
         <div class="difficulty-badge" id="difficultyBadge">EASY</div>
-        <div class="tempo-label">TARGET TEMPO</div>
+        <div class="tempo-label" id="tempoLabel">TARGET TEMPO</div>
         <div class="tempo-value" id="targetTempo">120</div>
         <div class="tempo-name" id="tempoName">Moderato</div>
+        <div class="song-example" id="songExample"></div>
       </div>
+      
+      <div class="time-sig-display" id="timeSigDisplay">
+        <div class="time-sig-value" id="timeSigValue">4/4</div>
+        <div class="time-sig-label">Tap on beats <span id="timeSigBeats">1-2-3-4</span></div>
+      </div>
+      
+      <div class="tempo-change-display" id="tempoChangeDisplay">
+        <div class="tempo-change-value" id="startTempo">100</div>
+        <div class="tempo-change-arrow" id="tempoArrow">→</div>
+        <div class="tempo-change-value" id="endTempo">140</div>
+      </div>
+
       <div class="custom-tempo-input" id="customTempoInput">
         <button class="tempo-adjust-btn" onclick="adjustCustomTempo(-5)">−</button>
         <button class="tempo-adjust-btn" onclick="adjustCustomTempo(5)">+</button>
@@ -273,25 +294,40 @@
         <button class="preset-btn" onclick="setCustomTempo(140)">140</button>
         <button class="preset-btn" onclick="setCustomTempo(180)">180</button>
       </div>
+      
+      <div class="time-sig-selector" id="timeSigSelector">
+        <button class="preset-btn active" onclick="setTimeSig('4/4')">4/4</button>
+        <button class="preset-btn" onclick="setTimeSig('3/4')">3/4</button>
+        <button class="preset-btn" onclick="setTimeSig('6/8')">6/8</button>
+        <button class="preset-btn" onclick="setTimeSig('5/4')">5/4</button>
+        <button class="preset-btn" onclick="setTimeSig('7/8')">7/8</button>
+      </div>
+
       <div class="warmup-indicator" id="warmupIndicator">
-        <div class="warmup-text">LISTEN TO THE TEMPO...</div>
+        <div class="warmup-text">LISTEN...</div>
         <div class="warmup-beats" id="warmupBeats">4</div>
       </div>
+
       <div class="vu-meter" id="vuMeter"></div>
       <div class="accuracy-display">
-        <div class="accuracy-item"><div class="accuracy-label">YOUR TEMPO</div><div class="accuracy-value your-tempo" id="yourTempo">---</div></div>
-        <div class="accuracy-item"><div class="accuracy-label">DIFFERENCE</div><div class="accuracy-value difference" id="difference">---</div></div>
+        <div class="accuracy-item"><div class="accuracy-label">YOUR BPM</div><div class="accuracy-value your-tempo" id="yourTempo">---</div></div>
+        <div class="accuracy-item"><div class="accuracy-label">DIFF</div><div class="accuracy-value difference" id="difference">---</div></div>
         <div class="accuracy-item"><div class="accuracy-label">SCORE</div><div class="accuracy-value score" id="score">0</div></div>
       </div>
     </div>
 
     <div class="tap-zone-container">
-      <div class="tap-zone" id="tapZone"><span class="tap-text" id="tapText">TAP</span></div>
+      <div class="tap-zone" id="tapZone">
+        <div class="visual-metronome" id="visualMetronome"></div>
+        <span class="tap-text" id="tapText">TAP</span>
+        <span class="tap-subtext" id="tapSubtext"></span>
+        <div class="beat-indicator" id="beatIndicator">Beat 1</div>
+      </div>
     </div>
 
     <div class="feedback">
       <div class="feedback-text" id="feedback"></div>
-      <div class="streak-indicator" id="streakIndicator"><span>🔥</span><span class="streak-text" id="streakText">3 day streak!</span></div>
+      <div class="streak-indicator" id="streakIndicator"><span>🔥</span><span class="streak-text" id="streakText"></span></div>
     </div>
 
     <div class="controls">
@@ -303,7 +339,60 @@
   </div>
 
   <script>
-    let audioCtx = null, soundEnabled = true, revealInterval = null;
+    // Audio & Settings
+    let audioCtx = null, soundEnabled = true, hapticEnabled = true, visualEnabled = true, revealInterval = null;
+
+    // Song database with real examples
+    const songDatabase = [
+      { bpm: 60, song: "Imagine", artist: "John Lennon" },
+      { bpm: 63, song: "Nothing Else Matters", artist: "Metallica" },
+      { bpm: 67, song: "Let It Be", artist: "The Beatles" },
+      { bpm: 70, song: "Hotel California", artist: "Eagles" },
+      { bpm: 72, song: "Bohemian Rhapsody", artist: "Queen" },
+      { bpm: 80, song: "No Woman No Cry", artist: "Bob Marley" },
+      { bpm: 82, song: "Sweet Child O' Mine", artist: "Guns N' Roses" },
+      { bpm: 85, song: "Wonderwall", artist: "Oasis" },
+      { bpm: 90, song: "Back in Black", artist: "AC/DC" },
+      { bpm: 94, song: "Smells Like Teen Spirit", artist: "Nirvana" },
+      { bpm: 100, song: "Billie Jean", artist: "Michael Jackson" },
+      { bpm: 103, song: "Stayin' Alive", artist: "Bee Gees" },
+      { bpm: 110, song: "Don't Stop Believin'", artist: "Journey" },
+      { bpm: 112, song: "Livin' on a Prayer", artist: "Bon Jovi" },
+      { bpm: 116, song: "Take On Me", artist: "a-ha" },
+      { bpm: 120, song: "Beat It", artist: "Michael Jackson" },
+      { bpm: 122, song: "Dancing Queen", artist: "ABBA" },
+      { bpm: 125, song: "Uptown Funk", artist: "Bruno Mars" },
+      { bpm: 128, song: "Blinding Lights", artist: "The Weeknd" },
+      { bpm: 130, song: "I Gotta Feeling", artist: "Black Eyed Peas" },
+      { bpm: 132, song: "Firework", artist: "Katy Perry" },
+      { bpm: 136, song: "Can't Stop the Feeling", artist: "Justin Timberlake" },
+      { bpm: 140, song: "Mr. Brightside", artist: "The Killers" },
+      { bpm: 145, song: "Shake It Off", artist: "Taylor Swift" },
+      { bpm: 150, song: "Eye of the Tiger", artist: "Survivor" },
+      { bpm: 160, song: "Thunderstruck", artist: "AC/DC" },
+      { bpm: 168, song: "Seven Nation Army", artist: "White Stripes" },
+      { bpm: 175, song: "Basket Case", artist: "Green Day" },
+      { bpm: 180, song: "Blitzkrieg Bop", artist: "Ramones" },
+    ];
+
+    // Time signatures config
+    const timeSignatures = {
+      '4/4': { beats: 4, subdivision: 4, pattern: [1,2,3,4], name: 'Common Time' },
+      '3/4': { beats: 3, subdivision: 4, pattern: [1,2,3], name: 'Waltz' },
+      '6/8': { beats: 6, subdivision: 8, pattern: [1,2,3,4,5,6], name: 'Compound Duple' },
+      '5/4': { beats: 5, subdivision: 4, pattern: [1,2,3,4,5], name: 'Odd Meter' },
+      '7/8': { beats: 7, subdivision: 8, pattern: [1,2,3,4,5,6,7], name: 'Irregular' }
+    };
+
+    // Tempo change challenges
+    const tempoChanges = [
+      { type: 'accel', start: 80, end: 120, name: 'Accelerando', icon: '↗' },
+      { type: 'accel', start: 100, end: 150, name: 'Accelerando', icon: '↗' },
+      { type: 'rit', start: 140, end: 100, name: 'Ritardando', icon: '↘' },
+      { type: 'rit', start: 120, end: 80, name: 'Ritardando', icon: '↘' },
+      { type: 'sudden', start: 100, end: 160, name: 'Sudden Shift', icon: '⚡' },
+      { type: 'sudden', start: 150, end: 90, name: 'Sudden Shift', icon: '⚡' },
+    ];
 
     function initAudio() {
       if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
@@ -315,19 +404,19 @@
       const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
       osc.connect(gain); gain.connect(audioCtx.destination);
       osc.frequency.value = 800; osc.type = 'sine';
-      gain.gain.setValueAtTime(0.3, audioCtx.currentTime);
-      gain.gain.setTargetAtTime(0.01, audioCtx.currentTime, 0.05);
-      osc.start(audioCtx.currentTime); osc.stop(audioCtx.currentTime + 0.1);
+      gain.gain.setValueAtTime(0.25, audioCtx.currentTime);
+      gain.gain.setTargetAtTime(0.01, audioCtx.currentTime, 0.04);
+      osc.start(audioCtx.currentTime); osc.stop(audioCtx.currentTime + 0.08);
     }
 
     function playMetronomeClick(accent = false) {
       if (!soundEnabled || !audioCtx) return;
       const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
       osc.connect(gain); gain.connect(audioCtx.destination);
-      osc.frequency.value = accent ? 1200 : 900; osc.type = 'sine';
-      gain.gain.setValueAtTime(accent ? 0.5 : 0.35, audioCtx.currentTime);
-      gain.gain.setTargetAtTime(0.01, audioCtx.currentTime, 0.03);
-      osc.start(audioCtx.currentTime); osc.stop(audioCtx.currentTime + 0.08);
+      osc.frequency.value = accent ? 1200 : 880; osc.type = 'sine';
+      gain.gain.setValueAtTime(accent ? 0.4 : 0.3, audioCtx.currentTime);
+      gain.gain.setTargetAtTime(0.01, audioCtx.currentTime, 0.025);
+      osc.start(audioCtx.currentTime); osc.stop(audioCtx.currentTime + 0.06);
     }
 
     function playSuccessSound() {
@@ -337,10 +426,10 @@
           const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
           osc.connect(gain); gain.connect(audioCtx.destination);
           osc.frequency.value = freq; osc.type = 'sine';
-          gain.gain.setValueAtTime(0.2, audioCtx.currentTime);
-          gain.gain.setTargetAtTime(0.01, audioCtx.currentTime, 0.15);
-          osc.start(audioCtx.currentTime); osc.stop(audioCtx.currentTime + 0.2);
-        }, i * 100);
+          gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
+          gain.gain.setTargetAtTime(0.01, audioCtx.currentTime, 0.12);
+          osc.start(audioCtx.currentTime); osc.stop(audioCtx.currentTime + 0.15);
+        }, i * 80);
       });
     }
 
@@ -348,54 +437,78 @@
       if (!soundEnabled || !audioCtx) return;
       const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
       osc.connect(gain); gain.connect(audioCtx.destination);
-      osc.frequency.value = 200; osc.type = 'sawtooth';
-      gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
-      gain.gain.setTargetAtTime(0.01, audioCtx.currentTime, 0.2);
-      osc.start(audioCtx.currentTime); osc.stop(audioCtx.currentTime + 0.3);
+      osc.frequency.value = 180; osc.type = 'sawtooth';
+      gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
+      gain.gain.setTargetAtTime(0.01, audioCtx.currentTime, 0.15);
+      osc.start(audioCtx.currentTime); osc.stop(audioCtx.currentTime + 0.2);
     }
 
-    function toggleSound() {
-      soundEnabled = !soundEnabled;
-      updateSoundUI();
-      saveStats();
+    function triggerHaptic(style = 'light') {
+      if (!hapticEnabled || !navigator.vibrate) return;
+      if (style === 'light') navigator.vibrate(10);
+      else if (style === 'medium') navigator.vibrate(25);
+      else if (style === 'heavy') navigator.vibrate([30, 20, 30]);
+      else if (style === 'success') navigator.vibrate([20, 40, 20, 40, 50]);
+      else if (style === 'fail') navigator.vibrate([100]);
     }
 
-    function updateSoundUI() {
-      const btn = document.getElementById('soundBtn'), toggle = document.getElementById('soundToggleMain');
-      if (soundEnabled) {
-        btn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg><span>ON</span>`;
-        if (toggle) toggle.classList.add('on');
-      } else {
-        btn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5L6 9H2v6h4l5 4V5z"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg><span>OFF</span>`;
-        if (toggle) toggle.classList.remove('on');
-      }
+    function flashVisualMetronome() {
+      if (!visualEnabled) return;
+      const el = document.getElementById('visualMetronome');
+      el.classList.add('show', 'flash');
+      setTimeout(() => el.classList.remove('flash'), 100);
     }
 
+    function toggleSound() { soundEnabled = !soundEnabled; updateToggles(); saveStats(); }
+    function toggleHaptic() { hapticEnabled = !hapticEnabled; updateToggles(); saveStats(); }
+    function toggleVisual() { visualEnabled = !visualEnabled; updateToggles(); saveStats(); document.getElementById('visualMetronome').classList.toggle('show', visualEnabled && (gameState.mode === 'warmup' || gameState.isWarmingUp)); }
+
+    function updateToggles() {
+      document.getElementById('soundBtn').classList.toggle('active', soundEnabled);
+      document.getElementById('hapticBtn').classList.toggle('active', hapticEnabled);
+      document.getElementById('visualBtn').classList.toggle('active', visualEnabled);
+      const st = document.getElementById('soundToggleMain'), ht = document.getElementById('hapticToggleMain'), vt = document.getElementById('visualToggleMain');
+      if (st) st.classList.toggle('on', soundEnabled);
+      if (ht) ht.classList.toggle('on', hapticEnabled);
+      if (vt) vt.classList.toggle('on', visualEnabled);
+    }
+
+    // Game State
     let gameState = {
       mode: 'challenge', targetTempo: 120, customTempo: 120, tapTimes: [], score: 0, totalScore: 0,
       level: 1, maxLevel: 10, tapsRequired: 8, levelScores: [], perfectRounds: 0, isPlaying: false,
-      isWarmingUp: false, endlessRound: 1
+      isWarmingUp: false, currentSong: null, timeSig: '4/4', currentBeat: 0, tempoChange: null,
+      tempoChangePhase: 1, currentTempo: 120
     };
 
     let stats = {
       totalRounds: 0, totalTaps: 0, highScore: 0, bestAccuracy: 0, accuracyHistory: [], perfectRounds: 0,
-      currentStreak: 0, bestStreak: 0, lastPlayDate: null, soundEnabled: true,
+      currentStreak: 0, bestStreak: 0, lastPlayDate: null, soundEnabled: true, hapticEnabled: true, visualEnabled: true,
       tempoRangeAccuracy: { '40-70': [], '70-100': [], '100-130': [], '130-160': [], '160-200': [] }
     };
 
-    const tempoNames = { 40: 'Grave', 50: 'Largo', 60: 'Larghetto', 70: 'Adagio', 80: 'Andante', 90: 'Andantino', 100: 'Moderato', 120: 'Allegretto', 140: 'Allegro', 160: 'Vivace', 180: 'Presto', 200: 'Prestissimo' };
+    const tempoNames = { 40: 'Grave', 55: 'Largo', 66: 'Adagio', 76: 'Andante', 108: 'Moderato', 120: 'Allegretto', 140: 'Allegro', 168: 'Vivace', 180: 'Presto', 200: 'Prestissimo' };
     function getTempoName(bpm) {
       const keys = Object.keys(tempoNames).map(Number).sort((a, b) => a - b);
       for (let i = keys.length - 1; i >= 0; i--) if (bpm >= keys[i]) return tempoNames[keys[i]];
       return 'Grave';
     }
 
+    function getSongForTempo(bpm) {
+      let closest = songDatabase[0], minDiff = Math.abs(bpm - songDatabase[0].bpm);
+      for (const song of songDatabase) {
+        const diff = Math.abs(bpm - song.bpm);
+        if (diff < minDiff) { minDiff = diff; closest = song; }
+      }
+      return closest;
+    }
+
     const difficulties = [
-      { name: 'EASY', class: 'easy', min: 80, max: 100 }, { name: 'EASY', class: 'easy', min: 100, max: 120 },
-      { name: 'MEDIUM', class: 'medium', min: 60, max: 80 }, { name: 'MEDIUM', class: 'medium', min: 120, max: 140 },
-      { name: 'MEDIUM', class: 'medium', min: 140, max: 160 }, { name: 'HARD', class: 'hard', min: 50, max: 70 },
-      { name: 'HARD', class: 'hard', min: 160, max: 180 }, { name: 'HARD', class: 'hard', min: 45, max: 55 },
-      { name: 'EXPERT', class: 'hard', min: 180, max: 200 }, { name: 'EXPERT', class: 'hard', min: 33, max: 45 }
+      { name: 'EASY', class: 'easy', min: 90, max: 110 }, { name: 'EASY', class: 'easy', min: 110, max: 130 },
+      { name: 'MEDIUM', class: 'medium', min: 70, max: 90 }, { name: 'MEDIUM', class: 'medium', min: 130, max: 150 },
+      { name: 'MEDIUM', class: 'medium', min: 60, max: 80 }, { name: 'HARD', class: 'hard', min: 150, max: 175 },
+      { name: 'HARD', class: 'hard', min: 50, max: 65 }, { name: 'HARD', class: 'hard', min: 175, max: 200 },
+      { name: 'EXPERT', class: 'hard', min: 40, max: 55 }, { name: 'EXPERT', class: 'hard', min: 190, max: 220 }
     ];
 
     const tapZone = document.getElementById('tapZone'), tapText = document.getElementById('tapText');
@@ -403,24 +516,30 @@
     const yourTempoEl = document.getElementById('yourTempo'), differenceEl = document.getElementById('difference');
     const scoreEl = document.getElementById('score'), feedbackEl = document.getElementById('feedback');
     const levelIndicator = document.getElementById('levelIndicator'), difficultyBadge = document.getElementById('difficultyBadge');
-    const vuMeter = document.getElementById('vuMeter'), warmupIndicator = document.getElementById('warmupIndicator');
-    const warmupBeatsEl = document.getElementById('warmupBeats');
+    const vuMeter = document.getElementById('vuMeter'), songExampleEl = document.getElementById('songExample');
 
     function loadStats() {
-      const saved = localStorage.getItem('tempoTapperStats');
-      if (saved) { stats = { ...stats, ...JSON.parse(saved) }; soundEnabled = stats.soundEnabled !== false; updateSoundUI(); checkStreak(); }
+      const saved = localStorage.getItem('tempoTapperStats2');
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        stats = { ...stats, ...parsed };
+        soundEnabled = stats.soundEnabled !== false;
+        hapticEnabled = stats.hapticEnabled !== false;
+        visualEnabled = stats.visualEnabled !== false;
+        updateToggles(); checkStreak();
+      }
     }
 
-    function saveStats() { stats.soundEnabled = soundEnabled; localStorage.setItem('tempoTapperStats', JSON.stringify(stats)); }
+    function saveStats() {
+      stats.soundEnabled = soundEnabled; stats.hapticEnabled = hapticEnabled; stats.visualEnabled = visualEnabled;
+      localStorage.setItem('tempoTapperStats2', JSON.stringify(stats));
+    }
 
     function checkStreak() {
       const today = new Date().toDateString(), yesterday = new Date(Date.now() - 86400000).toDateString();
       if (stats.lastPlayDate === yesterday) { stats.currentStreak++; if (stats.currentStreak > stats.bestStreak) stats.bestStreak = stats.currentStreak; }
       else if (stats.lastPlayDate !== today) stats.currentStreak = 1;
-      stats.lastPlayDate = today; saveStats(); updateStreakDisplay();
-    }
-
-    function updateStreakDisplay() {
+      stats.lastPlayDate = today; saveStats();
       const el = document.getElementById('streakIndicator'), txt = document.getElementById('streakText');
       if (stats.currentStreak >= 2) { el.classList.add('show'); txt.textContent = `${stats.currentStreak} day streak!`; }
       else el.classList.remove('show');
@@ -433,13 +552,14 @@
 
     function updateVUMeter(accuracy) {
       const bars = vuMeter.querySelectorAll('.vu-fill'), active = Math.round((accuracy / 100) * 15);
-      bars.forEach((bar, i) => { setTimeout(() => { bar.style.height = i < active ? '100%' : '0%'; }, i * 30); });
+      bars.forEach((bar, i) => { setTimeout(() => { bar.style.height = i < active ? '100%' : '0%'; }, i * 25); });
     }
 
     function initLevelIndicator() {
-      if (gameState.mode !== 'challenge') { levelIndicator.classList.add('hide'); return; }
+      if (!['challenge', 'songs'].includes(gameState.mode)) { levelIndicator.classList.add('hide'); return; }
       levelIndicator.classList.remove('hide'); levelIndicator.innerHTML = '';
-      for (let i = 1; i <= gameState.maxLevel; i++) {
+      const max = gameState.mode === 'songs' ? 10 : gameState.maxLevel;
+      for (let i = 1; i <= max; i++) {
         const dot = document.createElement('div'); dot.className = 'level-dot';
         if (i < gameState.level) dot.classList.add('complete');
         if (i === gameState.level) dot.classList.add('active');
@@ -449,7 +569,19 @@
 
     function generateTempo(level) {
       if (gameState.mode === 'custom') return gameState.customTempo;
-      if (gameState.mode === 'endless') return Math.round(50 + Math.random() * 130);
+      if (gameState.mode === 'endless') return Math.round(50 + Math.random() * 150);
+      if (gameState.mode === 'songs') {
+        const song = songDatabase[Math.floor(Math.random() * songDatabase.length)];
+        gameState.currentSong = song;
+        return song.bpm;
+      }
+      if (gameState.mode === 'timesig') return Math.round(80 + Math.random() * 60);
+      if (gameState.mode === 'tempochange') {
+        const tc = tempoChanges[Math.floor(Math.random() * tempoChanges.length)];
+        gameState.tempoChange = tc;
+        gameState.tempoChangePhase = 1;
+        return tc.start;
+      }
       const diff = difficulties[Math.min(level - 1, difficulties.length - 1)];
       return Math.round(Math.random() * (diff.max - diff.min) + diff.min);
     }
@@ -468,7 +600,7 @@
 
     function showFeedback(type, message) {
       feedbackEl.className = 'feedback-text ' + type; feedbackEl.textContent = message; feedbackEl.classList.add('show');
-      setTimeout(() => feedbackEl.classList.remove('show'), 1500);
+      setTimeout(() => feedbackEl.classList.remove('show'), 1200);
     }
 
     function recordAccuracy(accuracy, tempo) {
@@ -484,101 +616,215 @@
       e.preventDefault(); initAudio();
       if (gameState.isWarmingUp || !gameState.isPlaying) return;
       const now = performance.now(); gameState.tapTimes.push(now);
-      playTapSound();
+      playTapSound(); triggerHaptic('light');
       tapZone.classList.remove('pulse'); void tapZone.offsetWidth; tapZone.classList.add('pulse');
-      tapText.textContent = `${gameState.tapTimes.length}/${gameState.tapsRequired}`;
+
+      // Update beat counter for time sig mode
+      if (gameState.mode === 'timesig') {
+        const ts = timeSignatures[gameState.timeSig];
+        gameState.currentBeat = (gameState.currentBeat % ts.beats) + 1;
+        document.getElementById('beatIndicator').textContent = `Beat ${gameState.currentBeat}`;
+      }
+
+      const tapsNeeded = gameState.mode === 'tempochange' ? 16 : gameState.tapsRequired;
+      tapText.textContent = `${gameState.tapTimes.length}/${tapsNeeded}`;
       stats.totalTaps++;
+
+      // Handle tempo change phases
+      if (gameState.mode === 'tempochange' && gameState.tapTimes.length === 8) {
+        gameState.tempoChangePhase = 2;
+        gameState.currentTempo = gameState.tempoChange.end;
+        document.getElementById('tapSubtext').textContent = `Now: ${gameState.tempoChange.end} BPM`;
+      }
+
       if (gameState.tapTimes.length >= 2) {
         const currentBPM = calculateBPM(); yourTempoEl.textContent = currentBPM;
-        const result = calculateScore(currentBPM, gameState.targetTempo);
-        differenceEl.textContent = (currentBPM >= gameState.targetTempo ? '+' : '') + (currentBPM - gameState.targetTempo);
+        const target = gameState.mode === 'tempochange' ? 
+          (gameState.tempoChangePhase === 1 ? gameState.tempoChange.start : gameState.tempoChange.end) : 
+          gameState.targetTempo;
+        const result = calculateScore(currentBPM, target);
+        differenceEl.textContent = (currentBPM >= target ? '+' : '') + (currentBPM - target);
         updateVUMeter(result.accuracy);
       }
-      if (gameState.tapTimes.length >= gameState.tapsRequired) completeRound();
+
+      if (gameState.tapTimes.length >= tapsNeeded) completeRound();
     }
 
     function completeRound() {
       gameState.isPlaying = false;
-      const finalBPM = calculateBPM(), result = calculateScore(finalBPM, gameState.targetTempo);
+      let finalBPM, result;
+      
+      if (gameState.mode === 'tempochange') {
+        // Score both phases
+        const phase1Times = gameState.tapTimes.slice(0, 8);
+        const phase2Times = gameState.tapTimes.slice(7);
+        const phase1Intervals = [], phase2Intervals = [];
+        for (let i = 1; i < phase1Times.length; i++) phase1Intervals.push(phase1Times[i] - phase1Times[i-1]);
+        for (let i = 1; i < phase2Times.length; i++) phase2Intervals.push(phase2Times[i] - phase2Times[i-1]);
+        const phase1BPM = Math.round(60000 / (phase1Intervals.reduce((a,b) => a+b, 0) / phase1Intervals.length));
+        const phase2BPM = Math.round(60000 / (phase2Intervals.reduce((a,b) => a+b, 0) / phase2Intervals.length));
+        const r1 = calculateScore(phase1BPM, gameState.tempoChange.start);
+        const r2 = calculateScore(phase2BPM, gameState.tempoChange.end);
+        result = { accuracy: (r1.accuracy + r2.accuracy) / 2, score: Math.round((r1.score + r2.score) / 2) };
+        finalBPM = phase2BPM;
+      } else {
+        finalBPM = calculateBPM();
+        result = calculateScore(finalBPM, gameState.targetTempo);
+      }
+
       gameState.score = result.score; gameState.totalScore += result.score; gameState.levelScores.push(result.accuracy);
       stats.totalRounds++; recordAccuracy(result.accuracy, gameState.targetTempo);
-      if (result.accuracy >= 95) { gameState.perfectRounds++; playSuccessSound(); showFeedback('perfect', 'PERFECT! +' + result.score); }
-      else if (result.accuracy >= 80) { playSuccessSound(); showFeedback('good', 'GOOD! +' + result.score); }
-      else if (result.accuracy >= 60) { showFeedback('good', 'OK! +' + result.score); }
-      else { playFailSound(); showFeedback('off', 'OFF! +' + result.score); }
+
+      if (result.accuracy >= 95) { gameState.perfectRounds++; playSuccessSound(); triggerHaptic('success'); showFeedback('perfect', 'PERFECT! +' + result.score); }
+      else if (result.accuracy >= 80) { playSuccessSound(); triggerHaptic('medium'); showFeedback('good', 'GOOD! +' + result.score); }
+      else if (result.accuracy >= 60) { triggerHaptic('light'); showFeedback('good', 'OK! +' + result.score); }
+      else { playFailSound(); triggerHaptic('fail'); showFeedback('off', 'OFF! +' + result.score); }
+
       scoreEl.textContent = gameState.totalScore; tapText.textContent = '✓';
-      if (gameState.mode === 'challenge' && gameState.totalScore > stats.highScore) stats.highScore = gameState.totalScore;
+      document.getElementById('tapSubtext').textContent = '';
+      if (['challenge', 'songs'].includes(gameState.mode) && gameState.totalScore > stats.highScore) stats.highScore = gameState.totalScore;
       saveStats();
     }
 
     function setMode(mode) {
       gameState.mode = mode;
       document.querySelectorAll('.mode-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.mode === mode));
+      
+      // Show/hide relevant UI
       document.getElementById('customTempoInput').classList.toggle('show', mode === 'custom');
       document.getElementById('presetTempos').classList.toggle('show', mode === 'custom');
-      document.getElementById('skipBtn').textContent = mode === 'endless' ? 'NEW TEMPO' : mode === 'custom' ? 'RESTART' : 'SKIP';
+      document.getElementById('timeSigSelector').classList.toggle('show', mode === 'timesig');
+      document.getElementById('timeSigDisplay').classList.toggle('show', mode === 'timesig');
+      document.getElementById('tempoChangeDisplay').classList.toggle('show', mode === 'tempochange');
+      document.getElementById('beatIndicator').classList.toggle('show', mode === 'timesig');
+      
+      const skipBtn = document.getElementById('skipBtn');
+      skipBtn.textContent = mode === 'endless' ? 'NEW' : mode === 'custom' ? 'RESET' : 'SKIP';
+      
       resetGameState(); startLevel();
+    }
+
+    function setTimeSig(sig) {
+      gameState.timeSig = sig;
+      document.querySelectorAll('#timeSigSelector .preset-btn').forEach(btn => btn.classList.toggle('active', btn.textContent === sig));
+      const ts = timeSignatures[sig];
+      document.getElementById('timeSigValue').textContent = sig;
+      document.getElementById('timeSigBeats').textContent = ts.pattern.join('-');
+      gameState.tapsRequired = ts.beats * 2;
+      if (gameState.tapTimes.length === 0) startLevel();
     }
 
     function adjustCustomTempo(delta) {
       gameState.customTempo = Math.max(30, Math.min(220, gameState.customTempo + delta));
-      updateCustomTempoUI();
+      document.querySelectorAll('#presetTempos .preset-btn').forEach(btn => btn.classList.toggle('active', parseInt(btn.textContent) === gameState.customTempo));
       if (!gameState.isPlaying || gameState.tapTimes.length === 0) {
         gameState.targetTempo = gameState.customTempo;
-        targetTempoEl.textContent = gameState.targetTempo; tempoNameEl.textContent = getTempoName(gameState.targetTempo);
+        targetTempoEl.textContent = gameState.targetTempo;
+        tempoNameEl.textContent = getTempoName(gameState.targetTempo);
+        updateSongExample();
       }
     }
 
     function setCustomTempo(tempo) {
-      gameState.customTempo = tempo; updateCustomTempoUI();
+      gameState.customTempo = tempo;
+      document.querySelectorAll('#presetTempos .preset-btn').forEach(btn => btn.classList.toggle('active', parseInt(btn.textContent) === tempo));
       gameState.targetTempo = tempo; targetTempoEl.textContent = tempo; tempoNameEl.textContent = getTempoName(tempo);
+      updateSongExample();
       if (gameState.tapTimes.length === 0) startLevel();
     }
 
-    function updateCustomTempoUI() {
-      document.querySelectorAll('.preset-btn').forEach(btn => btn.classList.toggle('active', parseInt(btn.textContent) === gameState.customTempo));
+    function updateSongExample() {
+      if (['songs', 'custom', 'challenge', 'warmup', 'endless'].includes(gameState.mode)) {
+        const song = gameState.mode === 'songs' && gameState.currentSong ? gameState.currentSong : getSongForTempo(gameState.targetTempo);
+        songExampleEl.textContent = `♪ Like "${song.song}" - ${song.artist}`;
+      } else {
+        songExampleEl.textContent = '';
+      }
     }
 
     function startWarmup() {
-      gameState.isWarmingUp = true; warmupIndicator.classList.add('show'); warmupBeatsEl.textContent = '4'; tapText.textContent = 'LISTEN';
+      gameState.isWarmingUp = true;
+      const warmupEl = document.getElementById('warmupIndicator');
+      warmupEl.classList.add('show');
+      document.getElementById('warmupBeats').textContent = '4';
+      tapText.textContent = 'LISTEN';
+      
+      if (visualEnabled) document.getElementById('visualMetronome').classList.add('show');
+
       const interval = 60000 / gameState.targetTempo; let beat = 0;
       const warmupInt = setInterval(() => {
         if (beat < 4) {
-          playMetronomeClick(beat === 0);
-          tapZone.classList.remove('warmup-pulse'); void tapZone.offsetWidth; tapZone.classList.add('warmup-pulse');
-          beat++; warmupBeatsEl.textContent = 4 - beat;
+          playMetronomeClick(beat === 0); triggerHaptic('medium'); flashVisualMetronome();
+          tapZone.classList.remove('visual-beat'); void tapZone.offsetWidth; tapZone.classList.add('visual-beat');
+          beat++; document.getElementById('warmupBeats').textContent = 4 - beat;
         }
-        if (beat >= 4) { clearInterval(warmupInt); gameState.isWarmingUp = false; warmupIndicator.classList.remove('show'); tapText.textContent = 'TAP'; gameState.isPlaying = true; }
+        if (beat >= 4) {
+          clearInterval(warmupInt); gameState.isWarmingUp = false;
+          warmupEl.classList.remove('show');
+          document.getElementById('visualMetronome').classList.remove('show');
+          tapText.textContent = 'TAP'; gameState.isPlaying = true;
+        }
       }, interval);
     }
 
     function resetGameState() {
-      gameState.level = 1; gameState.totalScore = 0; gameState.levelScores = []; gameState.perfectRounds = 0; gameState.endlessRound = 1;
+      gameState.level = 1; gameState.totalScore = 0; gameState.levelScores = []; gameState.perfectRounds = 0;
+      gameState.currentBeat = 0; gameState.tempoChangePhase = 1;
       scoreEl.textContent = '0';
     }
 
     function nextLevel() {
-      if (gameState.mode === 'challenge' && gameState.level >= gameState.maxLevel) { showGameOver(); return; }
-      if (gameState.mode === 'challenge') gameState.level++;
-      else if (gameState.mode === 'endless') gameState.endlessRound++;
+      const maxLevels = ['challenge', 'songs'].includes(gameState.mode) ? 10 : Infinity;
+      if (gameState.level >= maxLevels) { showGameOver(); return; }
+      if (['challenge', 'songs', 'timesig', 'tempochange'].includes(gameState.mode)) gameState.level++;
       startLevel();
     }
 
     function skipLevel() {
       if (gameState.mode === 'custom') { startLevel(); return; }
-      if (gameState.mode === 'challenge') gameState.levelScores.push(0);
+      if (['challenge', 'songs'].includes(gameState.mode)) gameState.levelScores.push(0);
       nextLevel();
     }
 
     function startLevel() {
-      gameState.tapTimes = []; gameState.targetTempo = generateTempo(gameState.level);
+      gameState.tapTimes = []; gameState.currentBeat = 0; gameState.tempoChangePhase = 1;
+      gameState.targetTempo = generateTempo(gameState.level);
+      
+      // Determine difficulty badge
       let diff;
       if (gameState.mode === 'custom') diff = { name: 'CUSTOM', class: 'medium' };
-      else if (gameState.mode === 'endless') diff = gameState.targetTempo < 70 || gameState.targetTempo > 160 ? { name: 'HARD', class: 'hard' } : gameState.targetTempo < 90 || gameState.targetTempo > 140 ? { name: 'MEDIUM', class: 'medium' } : { name: 'EASY', class: 'easy' };
-      else diff = difficulties[Math.min(gameState.level - 1, difficulties.length - 1)];
+      else if (gameState.mode === 'songs') diff = { name: 'SONGS', class: 'easy' };
+      else if (gameState.mode === 'timesig') diff = { name: gameState.timeSig, class: 'time-sig' };
+      else if (gameState.mode === 'tempochange') diff = { name: gameState.tempoChange?.name || 'TEMPO Δ', class: 'tempo-change' };
+      else if (gameState.mode === 'endless') {
+        diff = gameState.targetTempo < 70 || gameState.targetTempo > 160 ? { name: 'HARD', class: 'hard' } : 
+               gameState.targetTempo < 90 || gameState.targetTempo > 140 ? { name: 'MEDIUM', class: 'medium' } : { name: 'EASY', class: 'easy' };
+      } else {
+        diff = difficulties[Math.min(gameState.level - 1, difficulties.length - 1)];
+      }
+
       difficultyBadge.textContent = diff.name; difficultyBadge.className = 'difficulty-badge ' + diff.class;
-      targetTempoEl.textContent = gameState.targetTempo; tempoNameEl.textContent = getTempoName(gameState.targetTempo);
+      targetTempoEl.textContent = gameState.targetTempo;
+      tempoNameEl.textContent = getTempoName(gameState.targetTempo);
       yourTempoEl.textContent = '---'; differenceEl.textContent = '---';
+
+      // Mode-specific setup
+      if (gameState.mode === 'tempochange' && gameState.tempoChange) {
+        document.getElementById('startTempo').textContent = gameState.tempoChange.start;
+        document.getElementById('endTempo').textContent = gameState.tempoChange.end;
+        document.getElementById('tempoArrow').textContent = gameState.tempoChange.icon;
+        document.getElementById('tapSubtext').textContent = `Start: ${gameState.tempoChange.start} BPM`;
+        gameState.tapsRequired = 16;
+      } else if (gameState.mode === 'timesig') {
+        const ts = timeSignatures[gameState.timeSig];
+        gameState.tapsRequired = ts.beats * 2;
+        document.getElementById('beatIndicator').textContent = 'Beat 1';
+      } else {
+        document.getElementById('tapSubtext').textContent = '';
+        gameState.tapsRequired = 8;
+      }
+
+      updateSongExample();
       tapText.textContent = gameState.mode === 'warmup' ? 'LISTEN' : 'TAP';
       initLevelIndicator(); updateVUMeter(0);
       if (gameState.mode === 'warmup') startWarmup(); else gameState.isPlaying = true;
@@ -591,7 +837,7 @@
       const avg = gameState.levelScores.length > 0 ? Math.round(gameState.levelScores.reduce((a, b) => a + b, 0) / gameState.levelScores.length) : 0;
       const best = Math.round(Math.max(...gameState.levelScores, 0));
       document.getElementById('finalScore').textContent = gameState.totalScore;
-      document.getElementById('goStatLevels').textContent = gameState.level + '/' + gameState.maxLevel;
+      document.getElementById('goStatLevels').textContent = gameState.level + '/10';
       document.getElementById('goStatBest').textContent = best + '%';
       document.getElementById('goStatAvg').textContent = avg + '%';
       document.getElementById('goStatPerfect').textContent = gameState.perfectRounds;
@@ -605,15 +851,15 @@
       else {
         btn.classList.add('playing'); btn.textContent = '■ STOP';
         const interval = 60000 / gameState.targetTempo; let beat = 0;
-        playMetronomeClick(true); beat++;
-        revealInterval = setInterval(() => { playMetronomeClick(beat % 4 === 0); beat++; }, interval);
+        playMetronomeClick(true); triggerHaptic('medium'); beat++;
+        revealInterval = setInterval(() => { playMetronomeClick(beat % 4 === 0); triggerHaptic('light'); beat++; }, interval);
       }
     }
 
     function stopRevealMetronome() {
       if (revealInterval) { clearInterval(revealInterval); revealInterval = null; }
-      const btn = document.getElementById('revealBtn');
-      btn.classList.remove('playing'); btn.textContent = `▶ PLAY ${gameState.targetTempo} BPM`;
+      document.getElementById('revealBtn').classList.remove('playing');
+      document.getElementById('revealBtn').textContent = `▶ PLAY ${gameState.targetTempo} BPM`;
     }
 
     function restartGame() { stopRevealMetronome(); document.getElementById('gameOver').classList.remove('show'); resetGameState(); startLevel(); }
@@ -627,7 +873,6 @@
       document.getElementById('statAvgAccuracy').textContent = avg + '%';
       document.getElementById('statPerfectRounds').textContent = stats.perfectRounds;
       document.getElementById('statCurrentStreak').textContent = stats.currentStreak + ' days';
-      document.getElementById('statBestStreak').textContent = stats.bestStreak + ' days';
       const chartEl = document.getElementById('accuracyChart'); chartEl.innerHTML = '';
       ['40-70', '70-100', '100-130', '130-160', '160-200'].forEach(range => {
         const data = stats.tempoRangeAccuracy[range];
@@ -644,13 +889,13 @@
 
     function resetStats() {
       if (confirm('Reset all statistics?')) {
-        stats = { totalRounds: 0, totalTaps: 0, highScore: 0, bestAccuracy: 0, accuracyHistory: [], perfectRounds: 0, currentStreak: 0, bestStreak: 0, lastPlayDate: null, soundEnabled, tempoRangeAccuracy: { '40-70': [], '70-100': [], '100-130': [], '130-160': [], '160-200': [] } };
+        stats = { totalRounds: 0, totalTaps: 0, highScore: 0, bestAccuracy: 0, accuracyHistory: [], perfectRounds: 0, currentStreak: 0, bestStreak: 0, lastPlayDate: null, soundEnabled, hapticEnabled, visualEnabled, tempoRangeAccuracy: { '40-70': [], '70-100': [], '100-130': [], '130-160': [], '160-200': [] } };
         saveStats(); showStats();
       }
     }
 
     function init() {
-      loadStats(); initVUMeter(); initLevelIndicator();
+      loadStats(); initVUMeter(); initLevelIndicator(); updateToggles();
       tapZone.addEventListener('touchstart', handleTap, { passive: false });
       tapZone.addEventListener('mousedown', handleTap);
       document.addEventListener('touchmove', (e) => { if (!e.target.closest('.overlay')) e.preventDefault(); }, { passive: false });
