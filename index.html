@@ -13,901 +13,705 @@
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
     :root {
-      --bg: #000000;
-      --surface: #1c1c1e;
-      --surface-elevated: #2c2c2e;
-      --amber: #ff9f0a;
-      --green: #30d158;
-      --red: #ff453a;
-      --blue: #0a84ff;
-      --purple: #bf5af2;
-      --text: #ffffff;
-      --text-secondary: #98989f;
-      --text-tertiary: #48484a;
+      --bg: #000000; --surface: #1c1c1e; --surface-elevated: #2c2c2e;
+      --amber: #ff9f0a; --green: #30d158; --red: #ff453a; --blue: #0a84ff;
+      --purple: #bf5af2; --cyan: #64d2ff; --pink: #ff375f;
+      --text: #ffffff; --text-secondary: #98989f; --text-tertiary: #48484a;
     }
     html, body { height: 100%; overflow: hidden; background: var(--bg); }
-    body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      color: var(--text);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 100dvh;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    .app {
-      width: 100%;
-      max-width: 400px;
-      height: 100dvh;
-      display: flex;
-      flex-direction: column;
-      padding: 16px;
-      padding-top: env(safe-area-inset-top, 16px);
-      padding-bottom: env(safe-area-inset-bottom, 16px);
-    }
-
-    /* Top Bar */
-    .top-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 8px 0;
-    }
-    .mode-label {
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: var(--text-secondary);
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
-    .icon-btn {
-      width: 44px;
-      height: 44px;
-      border-radius: 22px;
-      border: none;
-      background: var(--surface);
-      color: var(--text-secondary);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-    }
+    body { font-family: 'Inter', -apple-system, sans-serif; color: var(--text); display: flex; align-items: center; justify-content: center; min-height: 100dvh; -webkit-font-smoothing: antialiased; }
+    .app { width: 100%; max-width: 400px; height: 100dvh; display: flex; flex-direction: column; padding: 16px; padding-top: env(safe-area-inset-top, 16px); padding-bottom: env(safe-area-inset-bottom, 16px); }
+    .top-bar { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; }
+    .mode-label { font-size: 0.85rem; font-weight: 600; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.05em; }
+    .icon-btn { width: 44px; height: 44px; border-radius: 22px; border: none; background: var(--surface); color: var(--text-secondary); display: flex; align-items: center; justify-content: center; cursor: pointer; }
     .icon-btn:active { background: var(--surface-elevated); transform: scale(0.95); }
     .icon-btn.active { color: var(--amber); }
     .icon-btn svg { width: 22px; height: 22px; }
     .top-icons { display: flex; gap: 8px; }
-
-    /* Main Display */
-    .main-display {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 16px 0;
-    }
-
-    .tempo-badge {
-      font-size: 0.75rem;
-      font-weight: 700;
-      padding: 6px 14px;
-      border-radius: 20px;
-      letter-spacing: 0.03em;
-    }
+    .main-display { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 8px 0; }
+    .tempo-badge { font-size: 0.75rem; font-weight: 700; padding: 6px 14px; border-radius: 20px; letter-spacing: 0.03em; }
     .tempo-badge.easy { background: rgba(48, 209, 88, 0.2); color: var(--green); }
     .tempo-badge.medium { background: rgba(255, 159, 10, 0.2); color: var(--amber); }
     .tempo-badge.hard { background: rgba(255, 69, 58, 0.2); color: var(--red); }
-
-    .tempo-number {
-      font-size: 6.5rem;
-      font-weight: 800;
-      line-height: 1;
-      color: var(--text);
-      letter-spacing: -0.03em;
-    }
-
-    .tempo-context {
-      font-size: 1.1rem;
-      color: var(--text-secondary);
-      font-weight: 500;
-    }
-
-    .song-hint {
-      font-size: 0.95rem;
-      color: var(--purple);
-      font-weight: 500;
-      margin-top: 4px;
-      text-align: center;
-      padding: 0 16px;
-    }
-
-    /* Tempo Adjuster */
-    .tempo-adjuster {
-      display: none;
-      align-items: center;
-      justify-content: center;
-      gap: 24px;
-      margin: 12px 0;
-    }
+    .tempo-badge.cyan { background: rgba(100, 210, 255, 0.2); color: var(--cyan); }
+    .tempo-badge.purple { background: rgba(191, 90, 242, 0.2); color: var(--purple); }
+    .tempo-badge.pink { background: rgba(255, 55, 95, 0.2); color: var(--pink); }
+    .tempo-badge.blue { background: rgba(10, 132, 255, 0.2); color: var(--blue); }
+    .tempo-number { font-size: 6rem; font-weight: 800; line-height: 1; color: var(--text); letter-spacing: -0.03em; transition: color 0.3s; }
+    .tempo-number.changing { color: var(--purple); }
+    .tempo-context { font-size: 1.1rem; color: var(--text-secondary); font-weight: 500; }
+    .song-hint { font-size: 0.9rem; color: var(--purple); font-weight: 500; margin-top: 4px; text-align: center; }
+    .beat-indicator { display: none; gap: 8px; margin: 10px 0; justify-content: center; }
+    .beat-indicator.show { display: flex; }
+    .beat-dot { width: 18px; height: 18px; border-radius: 50%; background: var(--surface); transition: all 0.1s; }
+    .beat-dot.active { background: var(--amber); transform: scale(1.3); }
+    .beat-dot.downbeat { background: var(--pink); }
+    .poly-display { display: none; flex-direction: column; gap: 6px; margin: 8px 0; }
+    .poly-display.show { display: flex; }
+    .poly-row { display: flex; align-items: center; gap: 8px; justify-content: center; }
+    .poly-label { font-size: 0.8rem; font-weight: 600; color: var(--text-secondary); width: 40px; text-align: right; }
+    .poly-beats { display: flex; gap: 5px; }
+    .poly-beat { width: 26px; height: 26px; border-radius: 50%; background: var(--surface); display: flex; align-items: center; justify-content: center; font-size: 0.7rem; font-weight: 700; color: var(--text-tertiary); transition: all 0.1s; }
+    .poly-beat.active { transform: scale(1.25); }
+    .poly-row.top .poly-beat.active { background: var(--cyan); color: #000; }
+    .poly-row.bottom .poly-beat.active { background: var(--purple); color: #fff; }
+    .selector-row { display: none; gap: 6px; justify-content: center; margin: 6px 0; flex-wrap: wrap; }
+    .selector-row.show { display: flex; }
+    .sel-btn { padding: 8px 12px; border-radius: 10px; border: 2px solid var(--surface-elevated); background: var(--surface); color: var(--text-secondary); font-size: 0.75rem; font-weight: 600; cursor: pointer; }
+    .sel-btn.active { border-color: var(--amber); color: var(--amber); background: rgba(255, 159, 10, 0.1); }
+    .sel-btn.cyan.active { border-color: var(--cyan); color: var(--cyan); background: rgba(100, 210, 255, 0.1); }
+    .sel-btn.purple.active { border-color: var(--purple); color: var(--purple); background: rgba(191, 90, 242, 0.1); }
+    .sel-btn.pink.active { border-color: var(--pink); color: var(--pink); background: rgba(255, 55, 95, 0.1); }
+    .sel-btn.blue.active { border-color: var(--blue); color: var(--blue); background: rgba(10, 132, 255, 0.1); }
+    .tempo-adjuster { display: none; align-items: center; justify-content: center; gap: 24px; margin: 10px 0; }
     .tempo-adjuster.show { display: flex; }
-    .adj-btn {
-      width: 56px;
-      height: 56px;
-      border-radius: 28px;
-      border: 2px solid var(--surface-elevated);
-      background: var(--surface);
-      color: var(--text);
-      font-size: 2rem;
-      font-weight: 300;
-      cursor: pointer;
-    }
+    .adj-btn { width: 50px; height: 50px; border-radius: 25px; border: 2px solid var(--surface-elevated); background: var(--surface); color: var(--text); font-size: 1.8rem; font-weight: 300; cursor: pointer; }
     .adj-btn:active { background: var(--amber); border-color: var(--amber); color: #000; }
-
-    /* Progress Ring / Tap Zone */
-    .tap-area {
-      position: relative;
-      width: 200px;
-      height: 200px;
-      margin: 20px 0;
-    }
-
-    .progress-ring {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      transform: rotate(-90deg);
-    }
+    .tap-area { position: relative; width: 180px; height: 180px; margin: 16px 0; }
+    .progress-ring { position: absolute; top: 0; left: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
     .progress-ring-bg { fill: none; stroke: var(--surface); stroke-width: 6; }
-    .progress-ring-fill {
-      fill: none;
-      stroke: var(--amber);
-      stroke-width: 6;
-      stroke-linecap: round;
-      stroke-dasharray: 565.48;
-      stroke-dashoffset: 565.48;
-      transition: stroke-dashoffset 0.15s ease;
-    }
-
-    .tap-button {
-      position: absolute;
-      top: 10px; left: 10px; right: 10px; bottom: 10px;
-      border-radius: 50%;
-      background: var(--surface);
-      border: none;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 2px;
-      cursor: pointer;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
-    }
+    .progress-ring-fill { fill: none; stroke: var(--amber); stroke-width: 6; stroke-linecap: round; stroke-dasharray: 502.65; stroke-dashoffset: 502.65; transition: stroke-dashoffset 0.15s; }
+    .tap-button { position: absolute; top: 10px; left: 10px; right: 10px; bottom: 10px; border-radius: 50%; background: var(--surface); border: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; cursor: pointer; box-shadow: 0 4px 20px rgba(0,0,0,0.4); }
     .tap-button:active { transform: scale(0.96); background: var(--surface-elevated); }
     .tap-button.pulse { animation: tapPulse 0.25s ease-out; }
-    @keyframes tapPulse {
-      0% { box-shadow: 0 4px 20px rgba(0,0,0,0.4), 0 0 0 0 rgba(255,159,10,0.4); }
-      100% { box-shadow: 0 4px 20px rgba(0,0,0,0.4), 0 0 0 30px rgba(255,159,10,0); }
-    }
-
-    .tap-label {
-      font-size: 1.2rem;
-      font-weight: 700;
-      color: var(--text-secondary);
-      letter-spacing: 0.08em;
-    }
-    .tap-button:active .tap-label { color: var(--amber); }
-    .tap-count {
-      font-size: 1.8rem;
-      font-weight: 800;
-      color: var(--text);
-    }
-
-    /* Live Stats */
-    .live-stats {
-      display: flex;
-      justify-content: center;
-      gap: 40px;
-      padding: 16px 0;
-    }
-    .stat { text-align: center; }
-    .stat-value {
-      font-size: 1.6rem;
-      font-weight: 700;
-      color: var(--text);
-    }
-    .stat-value.amber { color: var(--amber); }
-    .stat-value.green { color: var(--green); }
-    .stat-label {
-      font-size: 0.7rem;
-      font-weight: 600;
-      color: var(--text-tertiary);
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      margin-top: 2px;
-    }
-
-    /* Feedback Toast */
-    .feedback-toast {
-      position: fixed;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%) scale(0.8);
-      padding: 16px 32px;
-      border-radius: 16px;
-      font-size: 1.3rem;
-      font-weight: 800;
-      opacity: 0;
-      pointer-events: none;
-      transition: all 0.2s ease;
-      z-index: 50;
-    }
+    @keyframes tapPulse { 0% { box-shadow: 0 4px 20px rgba(0,0,0,0.4), 0 0 0 0 rgba(255,159,10,0.4); } 100% { box-shadow: 0 4px 20px rgba(0,0,0,0.4), 0 0 0 25px rgba(255,159,10,0); } }
+    .tap-label { font-size: 1.1rem; font-weight: 700; color: var(--text-secondary); letter-spacing: 0.08em; }
+    .tap-count { font-size: 0.85rem; color: var(--text-tertiary); font-weight: 500; }
+    .subdiv-indicator { font-size: 0.7rem; color: var(--cyan); font-weight: 600; margin-top: 2px; }
+    .level-dots { display: flex; gap: 6px; margin: 10px 0; }
+    .level-dots.hide { display: none; }
+    .level-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--surface); }
+    .level-dot.complete { background: var(--green); }
+    .level-dot.current { background: var(--amber); transform: scale(1.3); }
+    .live-stats { display: flex; justify-content: space-around; width: 100%; padding: 10px 0; border-top: 1px solid var(--surface); }
+    .live-stat { text-align: center; }
+    .live-stat-value { font-size: 1.3rem; font-weight: 700; color: var(--text); }
+    .live-stat-label { font-size: 0.65rem; color: var(--text-tertiary); text-transform: uppercase; letter-spacing: 0.05em; }
+    .controls { display: flex; gap: 12px; padding: 10px 0; }
+    .btn { flex: 1; padding: 14px; border-radius: 14px; border: none; font-size: 1rem; font-weight: 600; cursor: pointer; }
+    .btn-primary { background: var(--amber); color: #000; }
+    .btn-primary:active { background: #e68f09; }
+    .btn-secondary { background: var(--surface); color: var(--text); }
+    .btn-secondary:active { background: var(--surface-elevated); }
+    .mode-selector { display: flex; gap: 8px; padding: 6px 0; overflow-x: auto; scrollbar-width: none; }
+    .mode-selector::-webkit-scrollbar { display: none; }
+    .mode-option { padding: 8px 14px; border-radius: 18px; border: none; background: var(--surface); color: var(--text-secondary); font-size: 0.8rem; font-weight: 600; white-space: nowrap; cursor: pointer; }
+    .mode-option.active { background: var(--amber); color: #000; }
+    .musical-tabs { display: flex; gap: 6px; padding: 4px 0; overflow-x: auto; scrollbar-width: none; }
+    .musical-tabs::-webkit-scrollbar { display: none; }
+    .musical-tab { padding: 6px 10px; border-radius: 14px; border: 1px solid var(--surface-elevated); background: transparent; color: var(--text-secondary); font-size: 0.7rem; font-weight: 600; white-space: nowrap; cursor: pointer; }
+    .musical-tab.active { border-color: var(--amber); color: var(--amber); }
+    .musical-tab[data-m="subdiv"].active { border-color: var(--cyan); color: var(--cyan); }
+    .musical-tab[data-m="tempo"].active { border-color: var(--purple); color: var(--purple); }
+    .musical-tab[data-m="timesig"].active { border-color: var(--pink); color: var(--pink); }
+    .musical-tab[data-m="poly"].active { border-color: var(--blue); color: var(--blue); }
+    .overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.95); display: flex; align-items: center; justify-content: center; padding: 24px; opacity: 0; pointer-events: none; transition: opacity 0.3s; z-index: 100; overflow-y: auto; }
+    .overlay.show { opacity: 1; pointer-events: auto; }
+    .overlay-content { width: 100%; max-width: 360px; text-align: center; }
+    .overlay-title { font-size: 1.8rem; font-weight: 800; margin-bottom: 8px; }
+    .overlay-subtitle { font-size: 1rem; color: var(--text-secondary); margin-bottom: 20px; }
+    .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 16px 0; }
+    .stat-card { background: var(--surface); padding: 14px; border-radius: 14px; }
+    .stat-card-value { font-size: 1.6rem; font-weight: 700; }
+    .stat-card-label { font-size: 0.7rem; color: var(--text-secondary); margin-top: 4px; }
+    .toggle-row { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--surface); }
+    .toggle-label { font-size: 1rem; color: var(--text); }
+    .toggle { width: 50px; height: 30px; background: var(--surface); border-radius: 15px; position: relative; cursor: pointer; }
+    .toggle::after { content: ''; position: absolute; width: 24px; height: 24px; border-radius: 12px; background: var(--text-secondary); top: 3px; left: 3px; transition: all 0.2s; }
+    .toggle.on { background: var(--green); }
+    .toggle.on::after { left: 23px; background: #fff; }
+    .feedback-toast { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%) scale(0.8); padding: 14px 28px; border-radius: 14px; font-size: 1.1rem; font-weight: 700; opacity: 0; pointer-events: none; transition: all 0.2s; z-index: 200; }
     .feedback-toast.show { opacity: 1; transform: translate(-50%, -50%) scale(1); }
     .feedback-toast.perfect { background: var(--green); color: #000; }
     .feedback-toast.good { background: var(--amber); color: #000; }
     .feedback-toast.off { background: var(--red); color: #fff; }
-
-    /* Level Dots */
-    .level-dots {
-      display: flex;
-      justify-content: center;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-    .level-dots.hide { display: none; }
-    .level-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--surface-elevated);
-    }
-    .level-dot.complete { background: var(--green); }
-    .level-dot.current { background: var(--amber); box-shadow: 0 0 8px var(--amber); }
-
-    /* Bottom Controls */
-    .bottom-controls {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .mode-picker {
-      display: flex;
-      background: var(--surface);
-      border-radius: 12px;
-      padding: 4px;
-    }
-    .mode-option {
-      flex: 1;
-      padding: 14px 8px;
-      border: none;
-      border-radius: 8px;
-      background: transparent;
-      font-family: inherit;
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: var(--text-secondary);
-      cursor: pointer;
-    }
-    .mode-option.active { background: var(--amber); color: #000; }
-
-    .action-row {
-      display: flex;
-      gap: 12px;
-    }
-    .action-btn {
-      flex: 1;
-      padding: 18px;
-      border: none;
-      border-radius: 14px;
-      font-family: inherit;
-      font-size: 1rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .action-btn:active { transform: scale(0.98); }
-    .action-btn.primary { background: var(--amber); color: #000; }
-    .action-btn.secondary { background: var(--surface); color: var(--text); }
-
-    /* Overlays */
-    .overlay {
-      position: fixed;
-      inset: 0;
-      background: var(--bg);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
-      z-index: 100;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.3s ease;
-      overflow-y: auto;
-    }
-    .overlay.show { opacity: 1; pointer-events: auto; }
-
-    .overlay-content { max-width: 340px; width: 100%; text-align: center; }
-    .overlay-title { font-size: 2rem; font-weight: 800; margin-bottom: 16px; }
-    .overlay-title.amber { color: var(--amber); }
-    .overlay-subtitle {
-      font-size: 1.05rem;
-      color: var(--text-secondary);
-      line-height: 1.6;
-      margin-bottom: 24px;
-    }
-
-    .score-display { margin: 24px 0; }
-    .score-label {
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--text-tertiary);
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-    }
-    .score-value { font-size: 5rem; font-weight: 800; color: var(--green); line-height: 1; }
-
-    .stats-row {
-      display: flex;
-      justify-content: center;
-      gap: 28px;
-      margin: 24px 0;
-    }
-    .end-stat { text-align: center; }
-    .end-stat-value { font-size: 1.5rem; font-weight: 700; }
-    .end-stat-label { font-size: 0.7rem; color: var(--text-tertiary); margin-top: 4px; }
-
-    .reveal-area {
-      background: var(--surface);
-      border-radius: 16px;
-      padding: 20px;
-      margin: 20px 0;
-    }
-    .reveal-label { font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 12px; }
-    .reveal-btn {
-      padding: 14px 28px;
-      border: none;
-      border-radius: 10px;
-      background: var(--green);
-      color: #000;
-      font-family: inherit;
-      font-size: 0.95rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .reveal-btn.playing { background: var(--red); color: #fff; }
-
-    .settings-section {
-      background: var(--surface);
-      border-radius: 16px;
-      padding: 16px;
-      margin: 16px 0;
-    }
-    .setting-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 14px 0;
-      border-bottom: 1px solid var(--surface-elevated);
-    }
-    .setting-row:last-child { border-bottom: none; }
-    .setting-label { font-size: 1rem; }
-    .setting-value { font-size: 0.95rem; color: var(--text-secondary); }
-    .setting-value.amber { color: var(--amber); }
-
-    .toggle {
-      width: 52px;
-      height: 32px;
-      border-radius: 16px;
-      background: var(--surface-elevated);
-      position: relative;
-      cursor: pointer;
-    }
-    .toggle.on { background: var(--green); }
-    .toggle::after {
-      content: '';
-      position: absolute;
-      width: 26px;
-      height: 26px;
-      border-radius: 13px;
-      background: #fff;
-      top: 3px;
-      left: 3px;
-      transition: transform 0.2s ease;
-    }
-    .toggle.on::after { transform: translateX(20px); }
-
-    .close-btn {
-      position: absolute;
-      top: 16px;
-      right: 16px;
-      width: 44px;
-      height: 44px;
-      border-radius: 22px;
-      border: none;
-      background: var(--surface);
-      color: var(--text-secondary);
-      font-size: 1.5rem;
-      cursor: pointer;
-    }
-
-    /* Visual flash */
-    .visual-flash {
-      position: fixed;
-      inset: 0;
-      background: rgba(255, 159, 10, 0.12);
-      pointer-events: none;
-      opacity: 0;
-      z-index: 40;
-    }
-    .visual-flash.show { animation: flashBeat 0.1s ease-out; }
-    @keyframes flashBeat { 0% { opacity: 1; } 100% { opacity: 0; } }
+    .visual-flash { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: var(--amber); opacity: 0; pointer-events: none; z-index: 50; }
+    .instructions { background: var(--surface); border-radius: 12px; padding: 12px; margin: 12px 0; font-size: 0.8rem; color: var(--text-secondary); line-height: 1.5; text-align: left; }
+    .instructions strong { color: var(--text); }
   </style>
 </head>
 <body>
-  <div class="visual-flash" id="visualFlash"></div>
-  <div class="feedback-toast" id="feedbackToast"></div>
-
-  <!-- Welcome -->
-  <div class="overlay show" id="welcomeOverlay">
-    <div class="overlay-content">
-      <div class="overlay-title amber">Tempo Tapper</div>
-      <div class="overlay-subtitle">
-        Train your internal metronome.<br>
-        Tap to match the tempo — no clicks, just you.
-      </div>
-      <div class="settings-section">
-        <div class="setting-row">
-          <span class="setting-label">Sound Effects</span>
-          <div class="toggle on" id="soundToggle" onclick="toggleSound()"></div>
-        </div>
-        <div class="setting-row">
-          <span class="setting-label">Visual Flash</span>
-          <div class="toggle on" id="visualToggle" onclick="toggleVisual()"></div>
-        </div>
-      </div>
-      <button class="action-btn primary" style="width:100%" onclick="startGame()">Start</button>
-    </div>
-  </div>
-
-  <!-- Stats -->
-  <div class="overlay" id="statsOverlay">
-    <button class="close-btn" onclick="closeStats()">×</button>
-    <div class="overlay-content">
-      <div class="overlay-title">Statistics</div>
-      <div class="settings-section">
-        <div class="setting-row"><span class="setting-label">Rounds Played</span><span class="setting-value" id="statRounds">0</span></div>
-        <div class="setting-row"><span class="setting-label">Total Taps</span><span class="setting-value" id="statTaps">0</span></div>
-        <div class="setting-row"><span class="setting-label">High Score</span><span class="setting-value amber" id="statHigh">0</span></div>
-        <div class="setting-row"><span class="setting-label">Best Accuracy</span><span class="setting-value amber" id="statBest">0%</span></div>
-        <div class="setting-row"><span class="setting-label">Avg Accuracy</span><span class="setting-value" id="statAvg">0%</span></div>
-        <div class="setting-row"><span class="setting-label">Perfect Rounds</span><span class="setting-value" id="statPerfect">0</span></div>
-        <div class="setting-row"><span class="setting-label">Day Streak</span><span class="setting-value amber" id="statStreak">0</span></div>
-      </div>
-      <button class="action-btn secondary" style="width:100%" onclick="resetStats()">Reset Stats</button>
-    </div>
-  </div>
-
-  <!-- Game Over -->
-  <div class="overlay" id="gameOverOverlay">
-    <div class="overlay-content">
-      <div class="overlay-title amber">Complete!</div>
-      <div class="score-display">
-        <div class="score-label">Total Score</div>
-        <div class="score-value" id="finalScore">0</div>
-      </div>
-      <div class="stats-row">
-        <div class="end-stat"><div class="end-stat-value" id="endLevels">10/10</div><div class="end-stat-label">Levels</div></div>
-        <div class="end-stat"><div class="end-stat-value" id="endBest">95%</div><div class="end-stat-label">Best</div></div>
-        <div class="end-stat"><div class="end-stat-value" id="endPerfect">3</div><div class="end-stat-label">Perfect</div></div>
-      </div>
-      <div class="reveal-area">
-        <div class="reveal-label">Hear the correct tempo</div>
-        <button class="reveal-btn" id="revealBtn" onclick="toggleReveal()">▶ Play 120 BPM</button>
-      </div>
-      <button class="action-btn primary" style="width:100%" onclick="restartGame()">Play Again</button>
-    </div>
-  </div>
-
-  <!-- Main Game -->
-  <div class="app" id="gameScreen">
+  <div class="app">
     <div class="top-bar">
       <span class="mode-label" id="modeLabel">Challenge</span>
       <div class="top-icons">
-        <button class="icon-btn active" id="soundBtn" onclick="toggleSound()">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+        <button class="icon-btn" id="soundBtn" onclick="toggleSound()">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
         </button>
         <button class="icon-btn" onclick="showStats()">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
         </button>
       </div>
     </div>
 
+    <div class="musical-tabs">
+      <button class="musical-tab active" data-m="none" onclick="setMusicalMode('none')">Standard</button>
+      <button class="musical-tab" data-m="subdiv" onclick="setMusicalMode('subdiv')">Subdivisions</button>
+      <button class="musical-tab" data-m="tempo" onclick="setMusicalMode('tempo')">Tempo Change</button>
+      <button class="musical-tab" data-m="timesig" onclick="setMusicalMode('timesig')">Time Sig</button>
+      <button class="musical-tab" data-m="poly" onclick="setMusicalMode('poly')">Polyrhythm</button>
+    </div>
+
+    <div class="mode-selector">
+      <button class="mode-option active" data-mode="challenge" onclick="setMode('challenge')">Challenge</button>
+      <button class="mode-option" data-mode="warmup" onclick="setMode('warmup')">Warmup</button>
+      <button class="mode-option" data-mode="custom" onclick="setMode('custom')">Custom</button>
+      <button class="mode-option" data-mode="random" onclick="setMode('random')">Random</button>
+    </div>
+
+    <div class="selector-row" id="subdivSel">
+      <button class="sel-btn cyan active" data-v="1" onclick="setSubdiv(1)">Quarter</button>
+      <button class="sel-btn cyan" data-v="2" onclick="setSubdiv(2)">Eighth</button>
+      <button class="sel-btn cyan" data-v="3" onclick="setSubdiv(3)">Triplet</button>
+      <button class="sel-btn cyan" data-v="4" onclick="setSubdiv(4)">16th</button>
+    </div>
+
+    <div class="selector-row" id="tempoSel">
+      <button class="sel-btn purple active" data-v="accel" onclick="setTempoDir('accel')">Accel</button>
+      <button class="sel-btn purple" data-v="rit" onclick="setTempoDir('rit')">Rit</button>
+      <button class="sel-btn purple" data-v="random" onclick="setTempoDir('random')">Random</button>
+    </div>
+
+    <div class="selector-row" id="timesigSel">
+      <button class="sel-btn pink" data-v="3" onclick="setTimeSig(3)">3/4</button>
+      <button class="sel-btn pink active" data-v="4" onclick="setTimeSig(4)">4/4</button>
+      <button class="sel-btn pink" data-v="5" onclick="setTimeSig(5)">5/4</button>
+      <button class="sel-btn pink" data-v="6" onclick="setTimeSig(6)">6/8</button>
+      <button class="sel-btn pink" data-v="7" onclick="setTimeSig(7)">7/8</button>
+    </div>
+
+    <div class="selector-row" id="polySel">
+      <button class="sel-btn blue active" data-v="3:2" onclick="setPoly('3:2')">3:2</button>
+      <button class="sel-btn blue" data-v="4:3" onclick="setPoly('4:3')">4:3</button>
+      <button class="sel-btn blue" data-v="5:3" onclick="setPoly('5:3')">5:3</button>
+      <button class="sel-btn blue" data-v="5:4" onclick="setPoly('5:4')">5:4</button>
+    </div>
+
     <div class="main-display">
-      <div class="level-dots" id="levelDots"></div>
-      <div class="tempo-badge easy" id="tempoBadge">EASY</div>
+      <span class="tempo-badge easy" id="tempoBadge">EASY</span>
       <div class="tempo-number" id="tempoNumber">120</div>
-      <div class="tempo-context" id="tempoContext">BPM</div>
+      <span class="tempo-context" id="tempoContext">BPM</span>
       <div class="song-hint" id="songHint"></div>
 
+      <div class="beat-indicator" id="beatIndicator"></div>
+      <div class="poly-display" id="polyDisplay">
+        <div class="poly-row top"><span class="poly-label" id="polyTopL">3</span><div class="poly-beats" id="polyTopB"></div></div>
+        <div class="poly-row bottom"><span class="poly-label" id="polyBotL">2</span><div class="poly-beats" id="polyBotB"></div></div>
+      </div>
+
       <div class="tempo-adjuster" id="tempoAdjuster">
-        <button class="adj-btn" onclick="adjustTempo(-5)">−</button>
+        <button class="adj-btn" onclick="adjustTempo(-5)">-</button>
         <button class="adj-btn" onclick="adjustTempo(5)">+</button>
       </div>
 
+      <div class="level-dots" id="levelDots"></div>
+
       <div class="tap-area">
-        <svg class="progress-ring" viewBox="0 0 200 200">
-          <circle class="progress-ring-bg" cx="100" cy="100" r="90"/>
-          <circle class="progress-ring-fill" id="progressRing" cx="100" cy="100" r="90"/>
+        <svg class="progress-ring" viewBox="0 0 180 180">
+          <circle class="progress-ring-bg" cx="90" cy="90" r="80"/>
+          <circle class="progress-ring-fill" id="progressRing" cx="90" cy="90" r="80"/>
         </svg>
         <button class="tap-button" id="tapButton">
           <span class="tap-label" id="tapLabel">TAP</span>
           <span class="tap-count" id="tapCount"></span>
+          <span class="subdiv-indicator" id="subdivInd"></span>
         </button>
-      </div>
-
-      <div class="live-stats">
-        <div class="stat">
-          <div class="stat-value" id="liveYourBpm">—</div>
-          <div class="stat-label">Your BPM</div>
-        </div>
-        <div class="stat">
-          <div class="stat-value amber" id="liveDiff">—</div>
-          <div class="stat-label">Diff</div>
-        </div>
-        <div class="stat">
-          <div class="stat-value green" id="liveScore">0</div>
-          <div class="stat-label">Score</div>
-        </div>
       </div>
     </div>
 
-    <div class="bottom-controls">
-      <div class="mode-picker">
-        <button class="mode-option active" data-mode="challenge" onclick="setMode('challenge')">Challenge</button>
-        <button class="mode-option" data-mode="songs" onclick="setMode('songs')">Random</button>
-        <button class="mode-option" data-mode="warmup" onclick="setMode('warmup')">Practice</button>
-        <button class="mode-option" data-mode="custom" onclick="setMode('custom')">Custom</button>
-      </div>
-      <div class="action-row">
-        <button class="action-btn secondary" id="skipBtn" onclick="skip()">Skip</button>
-        <button class="action-btn primary" id="nextBtn" onclick="next()">Next</button>
-      </div>
+    <div class="live-stats">
+      <div class="live-stat"><div class="live-stat-value" id="liveYourBpm">-</div><div class="live-stat-label">Your BPM</div></div>
+      <div class="live-stat"><div class="live-stat-value" id="liveDiff">-</div><div class="live-stat-label">Difference</div></div>
+      <div class="live-stat"><div class="live-stat-value" id="liveScore">0</div><div class="live-stat-label">Score</div></div>
+    </div>
+
+    <div class="controls">
+      <button class="btn btn-secondary" id="skipBtn" onclick="skip()">Skip</button>
+      <button class="btn btn-primary" onclick="next()">Next</button>
     </div>
   </div>
 
-  <script>
-    let soundEnabled = true, visualEnabled = true, audioCtx = null, revealInterval = null;
+  <div class="visual-flash" id="visualFlash"></div>
+  <div class="feedback-toast" id="feedbackToast"></div>
 
-    const tempoNames = [
-      { min: 40, max: 60, name: "Largo" },
-      { min: 60, max: 80, name: "Adagio" },
-      { min: 80, max: 100, name: "Andante" },
-      { min: 100, max: 120, name: "Moderato" },
-      { min: 120, max: 140, name: "Allegro" },
-      { min: 140, max: 170, name: "Vivace" },
-      { min: 170, max: 220, name: "Presto" },
-    ];
+  <div class="overlay show" id="welcomeOverlay">
+    <div class="overlay-content">
+      <div class="overlay-title">Tempo Tapper</div>
+      <div class="overlay-subtitle">Master your internal metronome</div>
+      <div class="instructions">
+        <strong>Standard:</strong> Match the target BPM<br>
+        <strong>Subdivisions:</strong> Tap quarters, eighths, triplets, or 16ths<br>
+        <strong>Tempo Change:</strong> Speed up or slow down mid-exercise<br>
+        <strong>Time Sig:</strong> Accent the downbeat every N beats<br>
+        <strong>Polyrhythm:</strong> Feel two rhythms simultaneously
+      </div>
+      <div class="toggle-row"><span class="toggle-label">Sound</span><div class="toggle on" id="soundToggle" onclick="toggleSound()"></div></div>
+      <div class="toggle-row"><span class="toggle-label">Visual Flash</span><div class="toggle on" id="visualToggle" onclick="toggleVisual()"></div></div>
+      <button class="btn btn-primary" style="width:100%; margin-top: 20px;" onclick="startGame()">Start Tapping</button>
+    </div>
+  </div>
 
-    const difficulties = [
-      { min: 95, max: 105, name: 'EASY', class: 'easy' },
-      { min: 105, max: 120, name: 'EASY', class: 'easy' },
-      { min: 80, max: 95, name: 'MEDIUM', class: 'medium' },
-      { min: 120, max: 140, name: 'MEDIUM', class: 'medium' },
-      { min: 65, max: 80, name: 'MEDIUM', class: 'medium' },
-      { min: 140, max: 165, name: 'HARD', class: 'hard' },
-      { min: 50, max: 65, name: 'HARD', class: 'hard' },
-      { min: 165, max: 190, name: 'HARD', class: 'hard' },
-      { min: 40, max: 55, name: 'EXPERT', class: 'hard' },
-      { min: 185, max: 210, name: 'EXPERT', class: 'hard' },
-    ];
+  <div class="overlay" id="statsOverlay">
+    <div class="overlay-content">
+      <div class="overlay-title">Statistics</div>
+      <div class="stats-grid">
+        <div class="stat-card"><div class="stat-card-value" id="statRounds">0</div><div class="stat-card-label">Rounds</div></div>
+        <div class="stat-card"><div class="stat-card-value" id="statTaps">0</div><div class="stat-card-label">Total Taps</div></div>
+        <div class="stat-card"><div class="stat-card-value" id="statHigh">0</div><div class="stat-card-label">High Score</div></div>
+        <div class="stat-card"><div class="stat-card-value" id="statBest">0%</div><div class="stat-card-label">Best Accuracy</div></div>
+        <div class="stat-card"><div class="stat-card-value" id="statAvg">0%</div><div class="stat-card-label">Avg Accuracy</div></div>
+        <div class="stat-card"><div class="stat-card-value" id="statPerfect">0</div><div class="stat-card-label">Perfect Rounds</div></div>
+      </div>
+      <button class="btn btn-primary" style="width:100%;" onclick="closeStats()">Done</button>
+      <button class="btn btn-secondary" style="width:100%; margin-top: 10px;" onclick="resetStats()">Reset</button>
+    </div>
+  </div>
 
-    let state = {
-      mode: 'challenge', level: 1, targetBpm: 120, customBpm: 120,
-      taps: [], totalScore: 0, levelScores: [], perfectCount: 0,
-      isPlaying: false, isWarmingUp: false, tapsRequired: 8, currentSong: null
-    };
+  <div class="overlay" id="gameOverOverlay">
+    <div class="overlay-content">
+      <div class="overlay-title">Challenge Complete!</div>
+      <div style="font-size: 3.5rem; font-weight: 800; color: var(--amber); margin: 14px 0;" id="finalScore">0</div>
+      <div class="stats-grid">
+        <div class="stat-card"><div class="stat-card-value" id="endLevels">0/10</div><div class="stat-card-label">Levels</div></div>
+        <div class="stat-card"><div class="stat-card-value" id="endBest">0%</div><div class="stat-card-label">Best Round</div></div>
+        <div class="stat-card" style="grid-column: span 2;"><div class="stat-card-value" id="endPerfect">0</div><div class="stat-card-label">Perfect Rounds</div></div>
+      </div>
+      <button class="btn btn-secondary" style="width:100%; margin-bottom: 10px;" id="revealBtn" onclick="toggleReveal()">Play Target</button>
+      <button class="btn btn-primary" style="width:100%;" onclick="restartGame()">Play Again</button>
+    </div>
+  </div>
 
-    let stats = {
-      rounds: 0, taps: 0, highScore: 0, bestAccuracy: 0,
-      accuracyHistory: [], perfectRounds: 0, streak: 0, lastDate: null
-    };
+<script>
+const $ = id => document.getElementById(id);
+const circumference = 2 * Math.PI * 80;
+let audioCtx = null, soundEnabled = true, visualEnabled = true;
+let revealInterval = null, metronomeTimeout = null;
 
-    const $ = id => document.getElementById(id);
-    const tapButton = $('tapButton');
-    const progressRing = $('progressRing');
-    const circumference = 2 * Math.PI * 90;
+const difficulties = [
+  {min:90,max:110},{min:80,max:120},{min:70,max:130},{min:60,max:140},{min:55,max:155},
+  {min:50,max:170},{min:45,max:180},{min:40,max:190},{min:38,max:200},{min:35,max:210}
+];
 
-    function initAudio() {
-      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      if (audioCtx.state === 'suspended') audioCtx.resume();
+let state = {
+  mode: 'challenge', musicalMode: 'none', level: 1,
+  targetBpm: 100, currentBpm: 100, taps: [], tapsRequired: 8,
+  isPlaying: false, isWarmingUp: false,
+  totalScore: 0, levelScores: [], perfectCount: 0, customBpm: 100,
+  subdiv: 1, tempoDir: 'accel', startBpm: 100, endBpm: 120,
+  timeSig: 4, currentBeat: 0,
+  polyTop: 3, polyBot: 2, polyPhase: 0
+};
+
+let stats = { rounds:0, taps:0, highScore:0, bestAccuracy:0, accuracyHistory:[], perfectRounds:0, streak:0, lastDate:null };
+
+function initAudio() {
+  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  if (audioCtx.state === 'suspended') audioCtx.resume();
+}
+
+function playClick(freq=1000, vol=0.3) {
+  if (!soundEnabled || !audioCtx) return;
+  const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+  osc.connect(gain); gain.connect(audioCtx.destination);
+  osc.frequency.value = freq; osc.type = 'sine';
+  gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+  gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.05);
+  osc.start(); osc.stop(audioCtx.currentTime + 0.05);
+}
+
+function playSuccess() { [660,880,1100].forEach((f,i) => setTimeout(() => playClick(f,0.2), i*60)); }
+function playFail() { playClick(150, 0.15); }
+
+function flashVisual(color) {
+  if (!visualEnabled) return;
+  const el = $('visualFlash');
+  el.style.background = color || 'var(--amber)';
+  el.style.opacity = '0.15';
+  setTimeout(() => el.style.opacity = '0', 80);
+}
+
+function toggleSound() {
+  soundEnabled = !soundEnabled;
+  $('soundToggle')?.classList.toggle('on', soundEnabled);
+  $('soundBtn')?.classList.toggle('active', soundEnabled);
+  saveStats();
+}
+
+function toggleVisual() {
+  visualEnabled = !visualEnabled;
+  $('visualToggle')?.classList.toggle('on', visualEnabled);
+  saveStats();
+}
+
+function loadStats() {
+  const saved = localStorage.getItem('tempoTapper7');
+  if (saved) { stats = {...stats, ...JSON.parse(saved)}; soundEnabled = stats.soundEnabled !== false; visualEnabled = stats.visualEnabled !== false; }
+  $('soundToggle')?.classList.toggle('on', soundEnabled);
+  $('visualToggle')?.classList.toggle('on', visualEnabled);
+  $('soundBtn')?.classList.toggle('active', soundEnabled);
+}
+
+function saveStats() {
+  stats.soundEnabled = soundEnabled; stats.visualEnabled = visualEnabled;
+  localStorage.setItem('tempoTapper7', JSON.stringify(stats));
+}
+
+function showStats() {
+  const avg = stats.accuracyHistory.length ? Math.round(stats.accuracyHistory.reduce((a,b)=>a+b,0)/stats.accuracyHistory.length) : 0;
+  $('statRounds').textContent = stats.rounds;
+  $('statTaps').textContent = stats.taps;
+  $('statHigh').textContent = stats.highScore;
+  $('statBest').textContent = Math.round(stats.bestAccuracy) + '%';
+  $('statAvg').textContent = avg + '%';
+  $('statPerfect').textContent = stats.perfectRounds;
+  $('statsOverlay').classList.add('show');
+}
+function closeStats() { $('statsOverlay').classList.remove('show'); }
+function resetStats() { if(confirm('Reset all?')) { stats = {rounds:0,taps:0,highScore:0,bestAccuracy:0,accuracyHistory:[],perfectRounds:0,streak:0,lastDate:null,soundEnabled,visualEnabled}; saveStats(); showStats(); } }
+
+function setMusicalMode(m) {
+  state.musicalMode = m;
+  document.querySelectorAll('.musical-tab').forEach(t => t.classList.toggle('active', t.dataset.m === m));
+  $('subdivSel').classList.toggle('show', m === 'subdiv');
+  $('tempoSel').classList.toggle('show', m === 'tempo');
+  $('timesigSel').classList.toggle('show', m === 'timesig');
+  $('polySel').classList.toggle('show', m === 'poly');
+  $('beatIndicator').classList.toggle('show', m === 'timesig');
+  $('polyDisplay').classList.toggle('show', m === 'poly');
+  resetGame(); startLevel();
+}
+
+function setSubdiv(v) {
+  state.subdiv = v;
+  document.querySelectorAll('#subdivSel .sel-btn').forEach(b => b.classList.toggle('active', parseInt(b.dataset.v) === v));
+  updateDisplay();
+}
+
+function setTempoDir(v) {
+  state.tempoDir = v;
+  document.querySelectorAll('#tempoSel .sel-btn').forEach(b => b.classList.toggle('active', b.dataset.v === v));
+}
+
+function setTimeSig(v) {
+  state.timeSig = v;
+  document.querySelectorAll('#timesigSel .sel-btn').forEach(b => b.classList.toggle('active', parseInt(b.dataset.v) === v));
+  updateBeatIndicator();
+}
+
+function setPoly(v) {
+  const [t,b] = v.split(':').map(Number);
+  state.polyTop = t; state.polyBot = b;
+  document.querySelectorAll('#polySel .sel-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.v === v));
+  updatePolyDisplay();
+}
+
+function setMode(mode) {
+  state.mode = mode;
+  document.querySelectorAll('.mode-option').forEach(b => b.classList.toggle('active', b.dataset.mode === mode));
+  $('modeLabel').textContent = mode.charAt(0).toUpperCase() + mode.slice(1);
+  $('tempoAdjuster').classList.toggle('show', mode === 'custom');
+  $('skipBtn').textContent = mode === 'custom' ? 'Reset' : 'Skip';
+  resetGame(); startLevel();
+}
+
+function adjustTempo(d) {
+  state.customBpm = Math.max(30, Math.min(220, state.customBpm + d));
+  if (state.taps.length === 0) { state.targetBpm = state.customBpm; updateDisplay(); }
+}
+
+function updateBeatIndicator() {
+  const c = $('beatIndicator'); c.innerHTML = '';
+  for (let i = 0; i < state.timeSig; i++) {
+    const d = document.createElement('div');
+    d.className = 'beat-dot' + (i === 0 ? ' downbeat' : '');
+    c.appendChild(d);
+  }
+}
+
+function updatePolyDisplay() {
+  $('polyTopL').textContent = state.polyTop;
+  $('polyBotL').textContent = state.polyBot;
+  const tb = $('polyTopB'), bb = $('polyBotB');
+  tb.innerHTML = ''; bb.innerHTML = '';
+  for (let i = 0; i < state.polyTop; i++) { const d = document.createElement('div'); d.className = 'poly-beat'; d.textContent = i+1; tb.appendChild(d); }
+  for (let i = 0; i < state.polyBot; i++) { const d = document.createElement('div'); d.className = 'poly-beat'; d.textContent = i+1; bb.appendChild(d); }
+}
+
+function generateTempo() {
+  if (state.mode === 'custom') return state.customBpm;
+  if (state.mode === 'random') return Math.round(60 + Math.random() * 120);
+  const diff = difficulties[Math.min(state.level - 1, difficulties.length - 1)];
+  return Math.round(Math.random() * (diff.max - diff.min) + diff.min);
+}
+
+function updateDisplay() {
+  const bpm = state.musicalMode === 'tempo' ? state.currentBpm : state.targetBpm;
+  $('tempoNumber').textContent = bpm;
+  $('tempoNumber').classList.toggle('changing', state.musicalMode === 'tempo');
+  
+  let badge = {name:'EASY', cls:'easy'};
+  if (state.musicalMode === 'subdiv') badge = {name:['Quarter','Eighth','Triplet','16th'][state.subdiv-1].toUpperCase(), cls:'cyan'};
+  else if (state.musicalMode === 'tempo') badge = {name: state.tempoDir === 'accel' ? 'ACCEL' : state.tempoDir === 'rit' ? 'RIT' : 'CHANGE', cls:'purple'};
+  else if (state.musicalMode === 'timesig') badge = {name: state.timeSig + '/4', cls:'pink'};
+  else if (state.musicalMode === 'poly') badge = {name: state.polyTop + ':' + state.polyBot, cls:'blue'};
+  else if (bpm <= 80) badge = {name:'HARD', cls:'hard'};
+  else if (bpm <= 130) badge = {name:'EASY', cls:'easy'};
+  else if (bpm <= 160) badge = {name:'MEDIUM', cls:'medium'};
+  else badge = {name:'HARD', cls:'hard'};
+  
+  $('tempoBadge').textContent = badge.name;
+  $('tempoBadge').className = 'tempo-badge ' + badge.cls;
+  
+  let hint = '';
+  if (state.musicalMode === 'subdiv') hint = ['Quarter notes','Eighth notes','Triplets','Sixteenths'][state.subdiv-1];
+  else if (state.musicalMode === 'tempo') hint = state.startBpm + ' -> ' + state.endBpm + ' BPM';
+  else if (state.musicalMode === 'timesig') hint = 'Accent beat 1 of ' + state.timeSig;
+  else if (state.musicalMode === 'poly') hint = 'Feel ' + state.polyTop + ' against ' + state.polyBot;
+  $('songHint').textContent = hint;
+  
+  $('subdivInd').textContent = state.musicalMode === 'subdiv' ? ['Q','8','3','16'][state.subdiv-1] : '';
+  
+  // Level dots
+  const ld = $('levelDots');
+  if (state.mode !== 'challenge') { ld.classList.add('hide'); }
+  else { ld.classList.remove('hide'); ld.innerHTML = ''; for(let i=1;i<=10;i++){ const d=document.createElement('div'); d.className='level-dot'+(i<state.level?' complete':'')+(i===state.level?' current':''); ld.appendChild(d); } }
+}
+
+function updateProgress() {
+  const pct = state.taps.length / state.tapsRequired;
+  $('progressRing').style.strokeDashoffset = circumference * (1 - pct);
+}
+
+function calculateBpm() {
+  if (state.taps.length < 2) return 0;
+  let sum = 0;
+  for (let i = 1; i < state.taps.length; i++) sum += state.taps[i] - state.taps[i-1];
+  let raw = Math.round(60000 / (sum / (state.taps.length - 1)));
+  if (state.musicalMode === 'subdiv') raw = Math.round(raw / state.subdiv);
+  return raw;
+}
+
+function handleTap(e) {
+  e.preventDefault(); initAudio();
+  if (state.isWarmingUp || !state.isPlaying) return;
+  
+  state.taps.push(performance.now()); stats.taps++;
+  playClick();
+  
+  const btn = $('tapButton');
+  btn.classList.remove('pulse'); void btn.offsetWidth; btn.classList.add('pulse');
+  $('tapCount').textContent = state.taps.length + '/' + state.tapsRequired;
+  updateProgress();
+  
+  // Musical mode specifics
+  if (state.musicalMode === 'timesig') {
+    state.currentBeat = (state.currentBeat % state.timeSig) + 1;
+    const dots = $('beatIndicator').children;
+    for (let i = 0; i < dots.length; i++) dots[i].classList.toggle('active', i === state.currentBeat - 1);
+  }
+  
+  if (state.musicalMode === 'tempo') {
+    const prog = state.taps.length / state.tapsRequired;
+    state.currentBpm = Math.round(state.startBpm + (state.endBpm - state.startBpm) * prog);
+    updateDisplay();
+  }
+  
+  if (state.musicalMode === 'poly') {
+    state.polyPhase++;
+    const topB = $('polyTopB').children, botB = $('polyBotB').children;
+    for (let b of topB) b.classList.remove('active');
+    for (let b of botB) b.classList.remove('active');
+    const ti = state.polyPhase % state.polyTop, bi = state.polyPhase % state.polyBot;
+    if (topB[ti]) topB[ti].classList.add('active');
+    if (botB[bi]) botB[bi].classList.add('active');
+  }
+  
+  if (state.taps.length >= 2) {
+    const bpm = calculateBpm();
+    $('liveYourBpm').textContent = bpm;
+    const target = state.musicalMode === 'tempo' ? state.currentBpm : state.targetBpm;
+    const diff = bpm - target;
+    $('liveDiff').textContent = (diff >= 0 ? '+' : '') + diff;
+  }
+  
+  if (state.taps.length >= state.tapsRequired) completeRound();
+}
+
+function completeRound() {
+  state.isPlaying = false; stopMetronome();
+  
+  const userBpm = calculateBpm();
+  let target = state.targetBpm;
+  if (state.musicalMode === 'tempo') target = Math.round((state.startBpm + state.endBpm) / 2);
+  
+  const diff = Math.abs(userBpm - target);
+  const accuracy = Math.max(0, 100 - (diff / target) * 100);
+  const score = Math.round(accuracy * 10);
+  
+  state.totalScore += score; state.levelScores.push(accuracy); stats.rounds++;
+  stats.accuracyHistory.push(accuracy);
+  if (stats.accuracyHistory.length > 100) stats.accuracyHistory.shift();
+  if (accuracy > stats.bestAccuracy) stats.bestAccuracy = accuracy;
+  if (accuracy >= 95) { state.perfectCount++; stats.perfectRounds++; }
+  if (state.mode === 'challenge' && state.totalScore > stats.highScore) stats.highScore = state.totalScore;
+  saveStats();
+  
+  const toast = $('feedbackToast');
+  if (accuracy >= 95) { toast.className = 'feedback-toast perfect'; toast.textContent = 'PERFECT! +' + score; playSuccess(); }
+  else if (accuracy >= 75) { toast.className = 'feedback-toast good'; toast.textContent = 'GOOD +' + score; playSuccess(); }
+  else { toast.className = 'feedback-toast off'; toast.textContent = 'OFF +' + score; playFail(); }
+  toast.classList.add('show'); setTimeout(() => toast.classList.remove('show'), 1200);
+  
+  $('liveScore').textContent = state.totalScore;
+  $('tapLabel').textContent = 'OK'; $('tapCount').textContent = '';
+}
+
+function stopMetronome() { if (metronomeTimeout) { clearTimeout(metronomeTimeout); metronomeTimeout = null; } }
+
+function startWarmup() {
+  state.isWarmingUp = true;
+  $('tapLabel').textContent = 'LISTEN'; $('tapCount').textContent = ''; $('tempoContext').textContent = 'Listen...';
+  
+  let beat = 0;
+  const maxBeats = state.musicalMode === 'tempo' ? 8 : 4;
+  
+  const tick = () => {
+    let bpm = state.targetBpm;
+    if (state.musicalMode === 'tempo') {
+      const prog = beat / maxBeats;
+      bpm = Math.round(state.startBpm + (state.endBpm - state.startBpm) * prog);
+      state.currentBpm = bpm;
+      updateDisplay();
     }
-
-    function playClick(freq = 1000, vol = 0.3) {
-      if (!soundEnabled || !audioCtx) return;
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.connect(gain); gain.connect(audioCtx.destination);
-      osc.frequency.value = freq; osc.type = 'sine';
-      gain.gain.setValueAtTime(vol, audioCtx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.05);
-      osc.start(audioCtx.currentTime); osc.stop(audioCtx.currentTime + 0.05);
-    }
-
-    function playSuccess() { if (soundEnabled) [660, 880, 1100].forEach((f, i) => setTimeout(() => playClick(f, 0.2), i * 60)); }
-    function playFail() { if (soundEnabled) playClick(150, 0.15); }
-
-    function toggleSound() {
-      soundEnabled = !soundEnabled;
-      $('soundToggle')?.classList.toggle('on', soundEnabled);
-      $('soundBtn').classList.toggle('active', soundEnabled);
-      saveStats();
-    }
-
-    function toggleVisual() {
-      visualEnabled = !visualEnabled;
-      $('visualToggle')?.classList.toggle('on', visualEnabled);
-      saveStats();
-    }
-
-    function flashVisual() {
-      if (!visualEnabled) return;
-      const el = $('visualFlash');
-      el.classList.remove('show'); void el.offsetWidth; el.classList.add('show');
-    }
-
-    function loadStats() {
-      const saved = localStorage.getItem('tempoTapper5');
-      if (saved) {
-        stats = { ...stats, ...JSON.parse(saved) };
-        soundEnabled = stats.soundEnabled !== false;
-        visualEnabled = stats.visualEnabled !== false;
+    
+    const interval = 60000 / bpm;
+    
+    if (state.musicalMode === 'subdiv') {
+      const subInt = interval / state.subdiv;
+      for (let i = 0; i < state.subdiv; i++) {
+        setTimeout(() => {
+          if (state.isWarmingUp) { playClick(i === 0 ? 1400 : 900, i === 0 ? 0.4 : 0.2); flashVisual(i === 0 ? 'var(--amber)' : 'var(--cyan)'); }
+        }, i * subInt);
       }
-      checkStreak(); updateToggles();
+    } else if (state.musicalMode === 'timesig') {
+      const isDown = beat % state.timeSig === 0;
+      playClick(isDown ? 1400 : 1000, isDown ? 0.5 : 0.3);
+      flashVisual(isDown ? 'var(--pink)' : 'var(--amber)');
+      const dots = $('beatIndicator').children;
+      for (let i = 0; i < dots.length; i++) dots[i].classList.toggle('active', i === beat % state.timeSig);
+    } else if (state.musicalMode === 'poly') {
+      playClick(1200, 0.35); flashVisual();
+    } else {
+      const isFirst = beat % 4 === 0;
+      playClick(isFirst ? 1400 : 1000, isFirst ? 0.4 : 0.3); flashVisual();
     }
-
-    function saveStats() {
-      stats.soundEnabled = soundEnabled;
-      stats.visualEnabled = visualEnabled;
-      localStorage.setItem('tempoTapper5', JSON.stringify(stats));
+    
+    beat++;
+    if (beat < maxBeats) {
+      const nextInt = 60000 / (state.musicalMode === 'tempo' ? Math.round(state.startBpm + (state.endBpm - state.startBpm) * (beat / maxBeats)) : state.targetBpm);
+      metronomeTimeout = setTimeout(tick, nextInt);
+    } else {
+      state.isWarmingUp = false; state.isPlaying = true;
+      state.currentBeat = 0; state.polyPhase = 0;
+      $('tapLabel').textContent = 'TAP'; $('tapCount').textContent = ''; $('tempoContext').textContent = 'BPM';
+      if (state.musicalMode === 'timesig') { const dots = $('beatIndicator').children; for (let d of dots) d.classList.remove('active'); }
+      if (state.musicalMode === 'poly') { for (let b of $('polyTopB').children) b.classList.remove('active'); for (let b of $('polyBotB').children) b.classList.remove('active'); }
     }
+  };
+  tick();
+}
 
-    function checkStreak() {
-      const today = new Date().toDateString();
-      const yesterday = new Date(Date.now() - 86400000).toDateString();
-      if (stats.lastDate === yesterday) stats.streak++;
-      else if (stats.lastDate !== today) stats.streak = 1;
-      stats.lastDate = today;
-      saveStats();
-    }
+function startLevel() {
+  stopMetronome();
+  state.taps = []; state.targetBpm = generateTempo(); state.currentBpm = state.targetBpm;
+  state.currentBeat = 0; state.polyPhase = 0;
+  
+  if (state.musicalMode === 'tempo') {
+    const range = 30 + Math.random() * 20;
+    let dir = state.tempoDir;
+    if (dir === 'random') dir = Math.random() > 0.5 ? 'accel' : 'rit';
+    if (dir === 'accel') { state.startBpm = state.targetBpm; state.endBpm = Math.min(200, state.targetBpm + range); }
+    else { state.startBpm = state.targetBpm; state.endBpm = Math.max(40, state.targetBpm - range); }
+    state.currentBpm = state.startBpm;
+    state.tapsRequired = 12;
+  } else if (state.musicalMode === 'timesig') {
+    state.tapsRequired = state.timeSig * 2;
+  } else if (state.musicalMode === 'poly') {
+    state.tapsRequired = state.polyTop * 2;
+  } else {
+    state.tapsRequired = 8;
+  }
+  
+  updateDisplay(); updateProgress(); updateBeatIndicator(); updatePolyDisplay();
+  $('liveYourBpm').textContent = '-'; $('liveDiff').textContent = '-';
+  $('tapLabel').textContent = 'TAP'; $('tapCount').textContent = ''; $('tempoContext').textContent = 'BPM';
+  
+  if (state.mode === 'warmup' || state.musicalMode !== 'none') startWarmup();
+  else state.isPlaying = true;
+}
 
-    function updateToggles() {
-      $('soundToggle')?.classList.toggle('on', soundEnabled);
-      $('visualToggle')?.classList.toggle('on', visualEnabled);
-      $('soundBtn')?.classList.toggle('active', soundEnabled);
-    }
+function next() {
+  stopMetronome();
+  if (state.mode === 'challenge' && state.level >= 10) { showGameOver(); return; }
+  if (state.mode === 'challenge') state.level++;
+  startLevel();
+}
 
-    function showStats() {
-      const avg = stats.accuracyHistory.length ? Math.round(stats.accuracyHistory.reduce((a,b)=>a+b,0)/stats.accuracyHistory.length) : 0;
-      $('statRounds').textContent = stats.rounds;
-      $('statTaps').textContent = stats.taps;
-      $('statHigh').textContent = stats.highScore;
-      $('statBest').textContent = Math.round(stats.bestAccuracy) + '%';
-      $('statAvg').textContent = avg + '%';
-      $('statPerfect').textContent = stats.perfectRounds;
-      $('statStreak').textContent = stats.streak + ' days';
-      $('statsOverlay').classList.add('show');
-    }
+function skip() {
+  stopMetronome();
+  if (state.mode === 'custom') { startLevel(); return; }
+  if (state.mode === 'challenge') state.levelScores.push(0);
+  next();
+}
 
-    function closeStats() { $('statsOverlay').classList.remove('show'); }
+function resetGame() {
+  stopMetronome();
+  state.level = 1; state.totalScore = 0; state.levelScores = []; state.perfectCount = 0;
+  $('liveScore').textContent = '0';
+}
 
-    function resetStats() {
-      if (confirm('Reset all statistics?')) {
-        stats = { rounds:0, taps:0, highScore:0, bestAccuracy:0, accuracyHistory:[], perfectRounds:0, streak:0, lastDate:null, soundEnabled, visualEnabled };
-        saveStats(); showStats();
-      }
-    }
+function showGameOver() {
+  stopReveal();
+  const best = Math.round(Math.max(...state.levelScores, 0));
+  $('finalScore').textContent = state.totalScore;
+  $('endLevels').textContent = state.level + '/10';
+  $('endBest').textContent = best + '%';
+  $('endPerfect').textContent = state.perfectCount;
+  $('revealBtn').textContent = 'Play ' + state.targetBpm + ' BPM';
+  $('gameOverOverlay').classList.add('show');
+}
 
-    function getTempoName(bpm) {
-      for (const t of tempoNames) { if (bpm >= t.min && bpm < t.max) return t.name; }
-      return bpm >= 170 ? "Presto" : "Largo";
-    }
+function toggleReveal() {
+  const btn = $('revealBtn');
+  if (revealInterval) { stopReveal(); }
+  else {
+    btn.textContent = 'Stop';
+    const interval = 60000 / state.targetBpm; let beat = 0;
+    playClick(1400, 0.4); beat++;
+    revealInterval = setInterval(() => { playClick(beat % 4 === 0 ? 1400 : 1000, 0.35); beat++; }, interval);
+  }
+}
 
-    function generateTempo() {
-      if (state.mode === 'custom') return state.customBpm;
-      if (state.mode === 'songs') { return Math.round(60 + Math.random() * 120); }
-      const diff = difficulties[Math.min(state.level - 1, difficulties.length - 1)];
-      return Math.round(Math.random() * (diff.max - diff.min) + diff.min);
-    }
+function stopReveal() {
+  if (revealInterval) { clearInterval(revealInterval); revealInterval = null; }
+  $('revealBtn').textContent = 'Play ' + state.targetBpm + ' BPM';
+}
 
-    function setMode(mode) {
-      state.mode = mode;
-      document.querySelectorAll('.mode-option').forEach(b => b.classList.toggle('active', b.dataset.mode === mode));
-      $('modeLabel').textContent = mode.charAt(0).toUpperCase() + mode.slice(1);
-      $('tempoAdjuster').classList.toggle('show', mode === 'custom');
-      $('skipBtn').textContent = mode === 'custom' ? 'Reset' : 'Skip';
-      resetGame(); startLevel();
-    }
+function restartGame() { stopReveal(); $('gameOverOverlay').classList.remove('show'); resetGame(); startLevel(); }
 
-    function adjustTempo(delta) {
-      state.customBpm = Math.max(30, Math.min(220, state.customBpm + delta));
-      if (state.taps.length === 0) { state.targetBpm = state.customBpm; updateDisplay(); }
-    }
+function startGame() { initAudio(); $('welcomeOverlay').classList.remove('show'); startLevel(); }
 
-    function updateDisplay() {
-      $('tempoNumber').textContent = state.targetBpm;
-      let badge = { name: 'CUSTOM', class: 'medium' };
-      if (state.mode !== 'custom') {
-        if (state.targetBpm <= 80) badge = { name: 'HARD', class: 'hard' };
-        else if (state.targetBpm <= 130) badge = { name: 'EASY', class: 'easy' };
-        else if (state.targetBpm <= 160) badge = { name: 'MEDIUM', class: 'medium' };
-        else badge = { name: 'HARD', class: 'hard' };
-      }
-      if (state.mode === 'songs') badge = { name: 'SONGS', class: 'easy' };
-      $('tempoBadge').textContent = badge.name;
-      $('tempoBadge').className = 'tempo-badge ' + badge.class;
-      const tempoName = getTempoName(state.targetBpm);
-      $('songHint').textContent = tempoName;
-      updateLevelDots();
-    }
+function init() {
+  loadStats();
+  $('progressRing').style.strokeDasharray = circumference;
+  $('progressRing').style.strokeDashoffset = circumference;
+  $('tapButton').addEventListener('touchstart', handleTap, {passive: false});
+  $('tapButton').addEventListener('mousedown', handleTap);
+  document.addEventListener('touchmove', e => { if (!e.target.closest('.overlay')) e.preventDefault(); }, {passive: false});
+  updateBeatIndicator(); updatePolyDisplay();
+}
 
-    function updateLevelDots() {
-      const c = $('levelDots');
-      if (state.mode !== 'challenge') { c.classList.add('hide'); return; }
-      c.classList.remove('hide'); c.innerHTML = '';
-      for (let i = 1; i <= 10; i++) {
-        const d = document.createElement('div'); d.className = 'level-dot';
-        if (i < state.level) d.classList.add('complete');
-        if (i === state.level) d.classList.add('current');
-        c.appendChild(d);
-      }
-    }
-
-    function updateProgress() {
-      const pct = state.taps.length / state.tapsRequired;
-      progressRing.style.strokeDashoffset = circumference * (1 - pct);
-    }
-
-    function calculateBpm() {
-      if (state.taps.length < 2) return 0;
-      let sum = 0;
-      for (let i = 1; i < state.taps.length; i++) sum += state.taps[i] - state.taps[i-1];
-      return Math.round(60000 / (sum / (state.taps.length - 1)));
-    }
-
-    function handleTap(e) {
-      e.preventDefault(); initAudio();
-      if (state.isWarmingUp || !state.isPlaying) return;
-      state.taps.push(performance.now()); stats.taps++;
-      playClick();
-      tapButton.classList.remove('pulse'); void tapButton.offsetWidth; tapButton.classList.add('pulse');
-      $('tapCount').textContent = `${state.taps.length}/${state.tapsRequired}`;
-      updateProgress();
-      if (state.taps.length >= 2) {
-        const bpm = calculateBpm();
-        $('liveYourBpm').textContent = bpm;
-        const diff = bpm - state.targetBpm;
-        $('liveDiff').textContent = (diff >= 0 ? '+' : '') + diff;
-      }
-      if (state.taps.length >= state.tapsRequired) completeRound();
-    }
-
-    function completeRound() {
-      state.isPlaying = false;
-      const userBpm = calculateBpm();
-      const diff = Math.abs(userBpm - state.targetBpm);
-      const accuracy = Math.max(0, 100 - (diff / state.targetBpm) * 100);
-      const score = Math.round(accuracy * 10);
-      state.totalScore += score; state.levelScores.push(accuracy); stats.rounds++;
-      stats.accuracyHistory.push(accuracy);
-      if (stats.accuracyHistory.length > 100) stats.accuracyHistory.shift();
-      if (accuracy > stats.bestAccuracy) stats.bestAccuracy = accuracy;
-      if (accuracy >= 95) { state.perfectCount++; stats.perfectRounds++; }
-      if (state.mode === 'challenge' && state.totalScore > stats.highScore) stats.highScore = state.totalScore;
-      saveStats();
-      const toast = $('feedbackToast');
-      if (accuracy >= 95) { toast.className = 'feedback-toast perfect'; toast.textContent = 'PERFECT! +' + score; playSuccess(); }
-      else if (accuracy >= 75) { toast.className = 'feedback-toast good'; toast.textContent = 'GOOD +' + score; playSuccess(); }
-      else { toast.className = 'feedback-toast off'; toast.textContent = 'OFF +' + score; playFail(); }
-      toast.classList.add('show');
-      setTimeout(() => toast.classList.remove('show'), 1200);
-      $('liveScore').textContent = state.totalScore;
-      $('tapLabel').textContent = '✓'; $('tapCount').textContent = '';
-    }
-
-    function startWarmup() {
-      state.isWarmingUp = true;
-      $('tapLabel').textContent = 'LISTEN'; $('tapCount').textContent = '';
-      $('tempoContext').textContent = 'Listen...';
-      const interval = 60000 / state.targetBpm; let count = 0;
-      const warmupInt = setInterval(() => {
-        if (count < 4) { playClick(count === 0 ? 1400 : 1000, 0.4); flashVisual(); count++; $('tapCount').textContent = 4 - count; }
-        if (count >= 4) {
-          clearInterval(warmupInt); state.isWarmingUp = false;
-          $('tapLabel').textContent = 'TAP'; $('tapCount').textContent = '';
-          $('tempoContext').textContent = 'BPM'; state.isPlaying = true;
-        }
-      }, interval);
-    }
-
-    function startLevel() {
-      state.taps = []; state.targetBpm = generateTempo(); state.tapsRequired = 8;
-      updateDisplay(); updateProgress();
-      $('liveYourBpm').textContent = '—'; $('liveDiff').textContent = '—';
-      $('tapLabel').textContent = state.mode === 'warmup' ? 'LISTEN' : 'TAP';
-      $('tapCount').textContent = ''; $('tempoContext').textContent = 'BPM';
-      if (state.mode === 'warmup') startWarmup(); else state.isPlaying = true;
-    }
-
-    function next() {
-      if (state.mode === 'challenge' && state.level >= 10) { showGameOver(); return; }
-      if (state.mode === 'challenge') state.level++;
-      startLevel();
-    }
-
-    function skip() {
-      if (state.mode === 'custom') { startLevel(); return; }
-      if (state.mode === 'challenge') state.levelScores.push(0);
-      next();
-    }
-
-    function resetGame() {
-      state.level = 1; state.totalScore = 0; state.levelScores = []; state.perfectCount = 0;
-      $('liveScore').textContent = '0';
-    }
-
-    function showGameOver() {
-      stopReveal();
-      const avg = state.levelScores.length ? Math.round(state.levelScores.reduce((a,b)=>a+b,0)/state.levelScores.length) : 0;
-      const best = Math.round(Math.max(...state.levelScores, 0));
-      $('finalScore').textContent = state.totalScore;
-      $('endLevels').textContent = state.level + '/10';
-      $('endBest').textContent = best + '%';
-      $('endPerfect').textContent = state.perfectCount;
-      $('revealBtn').textContent = `▶ Play ${state.targetBpm} BPM`;
-      $('gameOverOverlay').classList.add('show');
-    }
-
-    function toggleReveal() {
-      const btn = $('revealBtn');
-      if (revealInterval) { stopReveal(); }
-      else {
-        btn.classList.add('playing'); btn.textContent = '■ Stop';
-        const interval = 60000 / state.targetBpm; let beat = 0;
-        playClick(1400, 0.4); beat++;
-        revealInterval = setInterval(() => { playClick(beat % 4 === 0 ? 1400 : 1000, 0.35); beat++; }, interval);
-      }
-    }
-
-    function stopReveal() {
-      if (revealInterval) { clearInterval(revealInterval); revealInterval = null; }
-      $('revealBtn').classList.remove('playing');
-      $('revealBtn').textContent = `▶ Play ${state.targetBpm} BPM`;
-    }
-
-    function restartGame() {
-      stopReveal(); $('gameOverOverlay').classList.remove('show');
-      resetGame(); startLevel();
-    }
-
-    function startGame() {
-      initAudio(); $('welcomeOverlay').classList.remove('show');
-      checkStreak(); startLevel();
-    }
-
-    function init() {
-      loadStats();
-      progressRing.style.strokeDasharray = circumference;
-      progressRing.style.strokeDashoffset = circumference;
-      tapButton.addEventListener('touchstart', handleTap, { passive: false });
-      tapButton.addEventListener('mousedown', handleTap);
-      document.addEventListener('touchmove', e => { if (!e.target.closest('.overlay')) e.preventDefault(); }, { passive: false });
-    }
-
-    init();
-  </script>
+init();
+</script>
 </body>
 </html>
