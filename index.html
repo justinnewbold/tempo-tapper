@@ -568,7 +568,7 @@
     <div class="bottom-controls">
       <div class="mode-picker">
         <button class="mode-option active" data-mode="challenge" onclick="setMode('challenge')">Challenge</button>
-        <button class="mode-option" data-mode="songs" onclick="setMode('songs')">Songs</button>
+        <button class="mode-option" data-mode="songs" onclick="setMode('songs')">Random</button>
         <button class="mode-option" data-mode="warmup" onclick="setMode('warmup')">Practice</button>
         <button class="mode-option" data-mode="custom" onclick="setMode('custom')">Custom</button>
       </div>
@@ -582,22 +582,14 @@
   <script>
     let soundEnabled = true, visualEnabled = true, audioCtx = null, revealInterval = null;
 
-    const songs = [
-      { bpm: 60, title: "Imagine", artist: "John Lennon" },
-      { bpm: 70, title: "Hotel California", artist: "Eagles" },
-      { bpm: 72, title: "Bohemian Rhapsody", artist: "Queen" },
-      { bpm: 85, title: "Wonderwall", artist: "Oasis" },
-      { bpm: 90, title: "Back in Black", artist: "AC/DC" },
-      { bpm: 100, title: "Billie Jean", artist: "Michael Jackson" },
-      { bpm: 103, title: "Stayin' Alive", artist: "Bee Gees" },
-      { bpm: 110, title: "Don't Stop Believin'", artist: "Journey" },
-      { bpm: 120, title: "Beat It", artist: "Michael Jackson" },
-      { bpm: 122, title: "Dancing Queen", artist: "ABBA" },
-      { bpm: 128, title: "Blinding Lights", artist: "The Weeknd" },
-      { bpm: 140, title: "Mr. Brightside", artist: "The Killers" },
-      { bpm: 150, title: "Eye of the Tiger", artist: "Survivor" },
-      { bpm: 160, title: "Thunderstruck", artist: "AC/DC" },
-      { bpm: 180, title: "Blitzkrieg Bop", artist: "Ramones" },
+    const tempoNames = [
+      { min: 40, max: 60, name: "Largo" },
+      { min: 60, max: 80, name: "Adagio" },
+      { min: 80, max: 100, name: "Andante" },
+      { min: 100, max: 120, name: "Moderato" },
+      { min: 120, max: 140, name: "Allegro" },
+      { min: 140, max: 170, name: "Vivace" },
+      { min: 170, max: 220, name: "Presto" },
     ];
 
     const difficulties = [
@@ -719,15 +711,14 @@
       }
     }
 
-    function getSongForBpm(bpm) {
-      let closest = songs[0], minDiff = Math.abs(bpm - songs[0].bpm);
-      for (const s of songs) { const d = Math.abs(bpm - s.bpm); if (d < minDiff) { minDiff = d; closest = s; } }
-      return closest;
+    function getTempoName(bpm) {
+      for (const t of tempoNames) { if (bpm >= t.min && bpm < t.max) return t.name; }
+      return bpm >= 170 ? "Presto" : "Largo";
     }
 
     function generateTempo() {
       if (state.mode === 'custom') return state.customBpm;
-      if (state.mode === 'songs') { state.currentSong = songs[Math.floor(Math.random()*songs.length)]; return state.currentSong.bpm; }
+      if (state.mode === 'songs') { return Math.round(60 + Math.random() * 120); }
       const diff = difficulties[Math.min(state.level - 1, difficulties.length - 1)];
       return Math.round(Math.random() * (diff.max - diff.min) + diff.min);
     }
@@ -758,8 +749,8 @@
       if (state.mode === 'songs') badge = { name: 'SONGS', class: 'easy' };
       $('tempoBadge').textContent = badge.name;
       $('tempoBadge').className = 'tempo-badge ' + badge.class;
-      const song = state.mode === 'songs' && state.currentSong ? state.currentSong : getSongForBpm(state.targetBpm);
-      $('songHint').textContent = `♪ "${song.title}" — ${song.artist}`;
+      const tempoName = getTempoName(state.targetBpm);
+      $('songHint').textContent = tempoName;
       updateLevelDots();
     }
 
