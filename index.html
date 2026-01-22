@@ -196,6 +196,41 @@
     .install-banner-title { font-size: 0.85rem; font-weight: 600; color: var(--text); }
     .install-banner-desc { font-size: 0.7rem; color: var(--text-secondary); }
     .install-btn { padding: 8px 16px; border-radius: 8px; border: none; background: var(--amber); color: #000; font-size: 0.75rem; font-weight: 600; cursor: pointer; }
+    /* Metronome Mode */
+    .metronome-controls { display: none; flex-direction: column; align-items: center; gap: 12px; margin: 10px 0; }
+    .metronome-controls.show { display: flex; }
+    .metronome-bpm-control { display: flex; align-items: center; gap: 16px; }
+    .metronome-bpm { font-size: 3rem; font-weight: 800; color: var(--amber); min-width: 100px; text-align: center; }
+    .metronome-beat-dots { display: flex; gap: 10px; margin: 8px 0; }
+    .metronome-dot { width: 20px; height: 20px; border-radius: 50%; background: var(--surface-elevated); transition: all 0.1s; }
+    .metronome-dot.active { background: var(--amber); transform: scale(1.3); }
+    .metronome-dot.downbeat.active { background: var(--pink); }
+    .play-metronome-btn { width: 70px; height: 70px; border-radius: 50%; border: none; background: var(--green); color: #000; font-size: 1.5rem; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 15px rgba(48,209,88,0.3); }
+    .play-metronome-btn.playing { background: var(--red); box-shadow: 0 4px 15px rgba(255,69,58,0.3); }
+    .play-metronome-btn:active { transform: scale(0.95); }
+    /* Coaching Insights */
+    .insight-card { background: linear-gradient(135deg, var(--surface), var(--surface-elevated)); border-radius: 12px; padding: 14px; margin: 12px 0; text-align: left; }
+    .insight-header { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+    .insight-icon { font-size: 1.3rem; }
+    .insight-title { font-size: 0.85rem; font-weight: 600; color: var(--text); }
+    .insight-text { font-size: 0.75rem; color: var(--text-secondary); line-height: 1.4; }
+    .insight-tip { font-size: 0.7rem; color: var(--cyan); margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--surface); }
+    /* Share Card */
+    .share-card { background: linear-gradient(135deg, #1a1a1a, #2a2a2a); border-radius: 16px; padding: 20px; margin: 16px 0; border: 1px solid var(--surface-elevated); }
+    .share-card-header { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+    .share-card-logo { width: 36px; height: 36px; border-radius: 8px; background: var(--amber); display: flex; align-items: center; justify-content: center; font-size: 1.2rem; }
+    .share-card-title { font-size: 1rem; font-weight: 700; }
+    .share-card-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 12px 0; }
+    .share-stat { text-align: center; padding: 10px; background: rgba(255,255,255,0.05); border-radius: 8px; }
+    .share-stat-value { font-size: 1.4rem; font-weight: 700; color: var(--amber); }
+    .share-stat-label { font-size: 0.6rem; color: var(--text-secondary); text-transform: uppercase; }
+    .share-buttons { display: flex; gap: 8px; margin-top: 12px; }
+    .share-btn { flex: 1; padding: 10px; border-radius: 10px; border: none; font-size: 0.75rem; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; }
+    .share-btn.copy { background: var(--surface); color: var(--text); }
+    .share-btn.twitter { background: #1da1f2; color: #fff; }
+    .share-btn:active { transform: scale(0.97); }
+    .copied-toast { position: fixed; bottom: 100px; left: 50%; transform: translateX(-50%) translateY(20px); padding: 10px 20px; border-radius: 10px; background: var(--green); color: #000; font-weight: 600; font-size: 0.85rem; opacity: 0; pointer-events: none; transition: all 0.3s; z-index: 300; }
+    .copied-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
   </style>
 </head>
 <body>
@@ -238,6 +273,7 @@
       <button class="mode-option" data-mode="warmup" onclick="setMode('warmup')">Warmup</button>
       <button class="mode-option" data-mode="custom" onclick="setMode('custom')">Custom</button>
       <button class="mode-option" data-mode="random" onclick="setMode('random')">Random</button>
+      <button class="mode-option" data-mode="metronome" onclick="setMode('metronome')">Metronome</button>
     </div>
 
     <div class="selector-row" id="subdivSel">
@@ -283,6 +319,23 @@
       <div class="tempo-adjuster" id="tempoAdjuster">
         <button class="adj-btn" onclick="adjustTempo(-5)">-</button>
         <button class="adj-btn" onclick="adjustTempo(5)">+</button>
+      </div>
+
+      <div class="metronome-controls" id="metronomeControls">
+        <div class="metronome-bpm-control">
+          <button class="adj-btn" onclick="adjustMetronomeBpm(-5)">-</button>
+          <div class="metronome-bpm" id="metronomeBpm">120</div>
+          <button class="adj-btn" onclick="adjustMetronomeBpm(5)">+</button>
+        </div>
+        <div class="metronome-beat-dots" id="metronomeDots">
+          <div class="metronome-dot downbeat"></div>
+          <div class="metronome-dot"></div>
+          <div class="metronome-dot"></div>
+          <div class="metronome-dot"></div>
+        </div>
+        <button class="play-metronome-btn" id="metronomePlayBtn" onclick="toggleMetronome()">
+          <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </button>
       </div>
 
       <div class="level-dots" id="levelDots"></div>
@@ -446,10 +499,62 @@
           <div class="heat-calendar" id="heatCalendar"></div>
           <div class="heat-labels"><span>4 weeks ago</span><span>Today</span></div>
         </div>
+        <div class="insight-card" id="insightCard">
+          <div class="insight-header">
+            <span class="insight-icon">&#128161;</span>
+            <span class="insight-title" id="insightTitle">Timing Analysis</span>
+          </div>
+          <div class="insight-text" id="insightText">Complete more rounds to get personalized insights.</div>
+          <div class="insight-tip" id="insightTip"></div>
+        </div>
       </div>
+      <button class="btn btn-secondary" style="width:100%; margin-bottom: 10px;" onclick="showShareCard()">Share Progress</button>
       <button class="btn btn-primary" style="width:100%;" onclick="closeProgress()">Done</button>
     </div>
   </div>
+
+  <div class="overlay" id="shareOverlay">
+    <div class="overlay-content">
+      <div class="overlay-title">Share Your Progress</div>
+      <div class="share-card" id="shareCard">
+        <div class="share-card-header">
+          <div class="share-card-logo">&#127926;</div>
+          <div class="share-card-title">Tempo Tapper</div>
+        </div>
+        <div class="share-card-stats">
+          <div class="share-stat">
+            <div class="share-stat-value" id="shareScore">0</div>
+            <div class="share-stat-label">High Score</div>
+          </div>
+          <div class="share-stat">
+            <div class="share-stat-value" id="shareAccuracy">0%</div>
+            <div class="share-stat-label">Best Accuracy</div>
+          </div>
+          <div class="share-stat">
+            <div class="share-stat-value" id="shareRounds">0</div>
+            <div class="share-stat-label">Rounds</div>
+          </div>
+          <div class="share-stat">
+            <div class="share-stat-value" id="shareStreak">0</div>
+            <div class="share-stat-label">Day Streak</div>
+          </div>
+        </div>
+        <div class="share-buttons">
+          <button class="share-btn copy" onclick="copyStats()">
+            <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+            Copy
+          </button>
+          <button class="share-btn twitter" onclick="shareToTwitter()">
+            <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            Share
+          </button>
+        </div>
+      </div>
+      <button class="btn btn-primary" style="width:100%;" onclick="closeShare()">Done</button>
+    </div>
+  </div>
+
+  <div class="copied-toast" id="copiedToast">Copied to clipboard!</div>
 
 <script>
 const $ = id => document.getElementById(id);
@@ -469,10 +574,13 @@ let state = {
   totalScore: 0, levelScores: [], perfectCount: 0, customBpm: 100,
   subdiv: 1, tempoDir: 'accel', startBpm: 100, endBpm: 120,
   timeSig: 4, currentBeat: 0,
-  polyTop: 3, polyBot: 2, polyPhase: 0
+  polyTop: 3, polyBot: 2, polyPhase: 0,
+  metronomeBpm: 120, metronomeRunning: false, metronomeBeat: 0
 };
 
-let stats = { rounds:0, taps:0, highScore:0, bestAccuracy:0, accuracyHistory:[], perfectRounds:0, streak:0, lastDate:null, dailyStreak:0, lastPracticeDate:null, bestCombo:0, achievements:[], totalPracticeMinutes:0, sessionStart:null, clickSound:'sine', practiceDays:{}, weeklyHistory:[] };
+let metronomeIntervalId = null;
+
+let stats = { rounds:0, taps:0, highScore:0, bestAccuracy:0, accuracyHistory:[], perfectRounds:0, streak:0, lastDate:null, dailyStreak:0, lastPracticeDate:null, bestCombo:0, achievements:[], totalPracticeMinutes:0, sessionStart:null, clickSound:'sine', practiceDays:{}, weeklyHistory:[], tempoDiffs:[] };
 
 let deferredPrompt = null; // PWA install prompt
 
@@ -778,6 +886,7 @@ function showProgress() {
   updateWeeklySummary();
   drawProgressChart();
   drawHeatCalendar();
+  updateInsights();
   $('progressOverlay').classList.add('show');
 }
 
@@ -963,6 +1072,166 @@ function installPWA() {
   });
 }
 
+// Metronome Mode
+function adjustMetronomeBpm(d) {
+  state.metronomeBpm = Math.max(30, Math.min(250, state.metronomeBpm + d));
+  $('metronomeBpm').textContent = state.metronomeBpm;
+  if (state.metronomeRunning) {
+    stopFreeMetronome();
+    startFreeMetronome();
+  }
+}
+
+function toggleMetronome() {
+  if (state.metronomeRunning) {
+    stopFreeMetronome();
+  } else {
+    startFreeMetronome();
+  }
+}
+
+function startFreeMetronome() {
+  initAudio();
+  state.metronomeRunning = true;
+  state.metronomeBeat = 0;
+  const btn = $('metronomePlayBtn');
+  btn.classList.add('playing');
+  btn.innerHTML = '<svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>';
+
+  const tick = () => {
+    if (!state.metronomeRunning) return;
+    const dots = $('metronomeDots').children;
+    for (let i = 0; i < dots.length; i++) dots[i].classList.remove('active');
+    if (dots[state.metronomeBeat]) dots[state.metronomeBeat].classList.add('active');
+
+    const isDownbeat = state.metronomeBeat === 0;
+    playClick(isDownbeat ? 1400 : 1000, isDownbeat ? 0.5 : 0.3);
+    flashVisual(isDownbeat ? 'var(--pink)' : 'var(--amber)');
+
+    state.metronomeBeat = (state.metronomeBeat + 1) % 4;
+  };
+
+  tick();
+  metronomeIntervalId = setInterval(tick, 60000 / state.metronomeBpm);
+}
+
+function stopFreeMetronome() {
+  state.metronomeRunning = false;
+  if (metronomeIntervalId) {
+    clearInterval(metronomeIntervalId);
+    metronomeIntervalId = null;
+  }
+  const btn = $('metronomePlayBtn');
+  btn.classList.remove('playing');
+  btn.innerHTML = '<svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>';
+  const dots = $('metronomeDots').children;
+  for (let d of dots) d.classList.remove('active');
+}
+
+// Accuracy Insights / Coaching
+function analyzePerformance() {
+  const diffs = stats.tempoDiffs || [];
+  const recent = diffs.slice(-30);
+
+  if (recent.length < 5) {
+    return {
+      title: 'Keep Practicing!',
+      text: 'Complete more rounds to get personalized timing insights and coaching tips.',
+      tip: '',
+      icon: '&#128161;'
+    };
+  }
+
+  const avgDiff = recent.reduce((a, b) => a + b, 0) / recent.length;
+  const rushCount = recent.filter(d => d > 2).length;
+  const dragCount = recent.filter(d => d < -2).length;
+  const accurateCount = recent.filter(d => Math.abs(d) <= 2).length;
+
+  let insight = { icon: '&#128161;', title: '', text: '', tip: '' };
+
+  if (accurateCount >= recent.length * 0.7) {
+    insight.icon = '&#11088;';
+    insight.title = 'Excellent Timing!';
+    insight.text = `You're incredibly consistent! ${Math.round(accurateCount / recent.length * 100)}% of your recent taps were within 2 BPM of target.`;
+    insight.tip = 'Try increasing the difficulty or exploring different musical modes to challenge yourself further.';
+  } else if (avgDiff > 3) {
+    insight.icon = '&#9889;';
+    insight.title = 'You Tend to Rush';
+    insight.text = `On average, you tap ${Math.abs(avgDiff).toFixed(1)} BPM faster than target. ${rushCount} of your last ${recent.length} rounds were too fast.`;
+    insight.tip = 'Try taking a breath before starting. Focus on feeling the space between beats, not just the beats themselves.';
+  } else if (avgDiff < -3) {
+    insight.icon = '&#128034;';
+    insight.title = 'You Tend to Drag';
+    insight.text = `On average, you tap ${Math.abs(avgDiff).toFixed(1)} BPM slower than target. ${dragCount} of your last ${recent.length} rounds were too slow.`;
+    insight.tip = 'Try subdividing mentally - count "1 and 2 and" instead of just "1, 2". This helps maintain forward momentum.';
+  } else {
+    insight.icon = '&#127919;';
+    insight.title = 'Good Balance';
+    insight.text = `You're fairly balanced but could be more consistent. You rush ${rushCount} times and drag ${dragCount} times in recent rounds.`;
+    insight.tip = 'Practice with the Warmup mode to internalize the tempo before tapping. Consistency comes with repetition.';
+  }
+
+  return insight;
+}
+
+function updateInsights() {
+  const insight = analyzePerformance();
+  $('insightTitle').textContent = insight.title;
+  $('insightText').textContent = insight.text;
+  $('insightTip').textContent = insight.tip;
+  $('insightCard').querySelector('.insight-icon').innerHTML = insight.icon;
+}
+
+// Share / Export
+function showShareCard() {
+  $('shareScore').textContent = stats.highScore;
+  $('shareAccuracy').textContent = Math.round(stats.bestAccuracy) + '%';
+  $('shareRounds').textContent = stats.rounds;
+  $('shareStreak').textContent = stats.dailyStreak;
+  $('shareOverlay').classList.add('show');
+}
+
+function closeShare() {
+  $('shareOverlay').classList.remove('show');
+}
+
+function copyStats() {
+  const text = `🎵 Tempo Tapper Stats 🎵
+🏆 High Score: ${stats.highScore}
+🎯 Best Accuracy: ${Math.round(stats.bestAccuracy)}%
+📊 Rounds Played: ${stats.rounds}
+🔥 Day Streak: ${stats.dailyStreak}
+⭐ Perfect Rounds: ${stats.perfectRounds}
+
+Train your internal metronome!`;
+
+  navigator.clipboard.writeText(text).then(() => {
+    const toast = $('copiedToast');
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 2000);
+  }).catch(() => {
+    // Fallback for older browsers
+    const textarea = document.createElement('textarea');
+    textarea.value = text;
+    document.body.appendChild(textarea);
+    textarea.select();
+    document.execCommand('copy');
+    document.body.removeChild(textarea);
+    const toast = $('copiedToast');
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 2000);
+  });
+}
+
+function shareToTwitter() {
+  const text = encodeURIComponent(`🎵 Just practiced my internal metronome with Tempo Tapper!
+
+🏆 Score: ${stats.highScore}
+🎯 Best: ${Math.round(stats.bestAccuracy)}%
+🔥 ${stats.dailyStreak} day streak!`);
+  window.open(`https://twitter.com/intent/tweet?text=${text}`, '_blank');
+}
+
 function setMusicalMode(m) {
   state.musicalMode = m;
   document.querySelectorAll('.musical-tab').forEach(t => t.classList.toggle('active', t.dataset.m === m));
@@ -1000,12 +1269,31 @@ function setPoly(v) {
 }
 
 function setMode(mode) {
+  // Stop free metronome if running
+  if (state.metronomeRunning) stopFreeMetronome();
+
   state.mode = mode;
   document.querySelectorAll('.mode-option').forEach(b => b.classList.toggle('active', b.dataset.mode === mode));
   $('modeLabel').textContent = mode.charAt(0).toUpperCase() + mode.slice(1);
   $('tempoAdjuster').classList.toggle('show', mode === 'custom');
+  $('metronomeControls').classList.toggle('show', mode === 'metronome');
   $('skipBtn').textContent = mode === 'custom' ? 'Reset' : 'Skip';
-  resetGame(); startLevel();
+
+  // Show/hide elements for metronome mode
+  const isMetronome = mode === 'metronome';
+  $('tapButton').parentElement.style.display = isMetronome ? 'none' : '';
+  $('keyboardHint').style.display = isMetronome ? 'none' : '';
+  document.querySelector('.live-stats').style.display = isMetronome ? 'none' : '';
+  document.querySelector('.controls').style.display = isMetronome ? 'none' : '';
+  $('levelDots').style.display = isMetronome ? 'none' : '';
+  $('tempoBadge').style.display = isMetronome ? 'none' : '';
+  $('tempoNumber').style.display = isMetronome ? 'none' : '';
+  $('tempoContext').style.display = isMetronome ? 'none' : '';
+  $('metronomeBpm').textContent = state.metronomeBpm;
+
+  if (!isMetronome) {
+    resetGame(); startLevel();
+  }
 }
 
 function adjustTempo(d) {
@@ -1139,12 +1427,19 @@ function completeRound() {
   if (state.musicalMode === 'tempo') target = Math.round((state.startBpm + state.endBpm) / 2);
 
   const diff = Math.abs(userBpm - target);
+  const signedDiff = userBpm - target; // Positive = rushing, Negative = dragging
   const accuracy = Math.max(0, 100 - (diff / target) * 100);
   const score = Math.round(accuracy * 10);
 
   state.totalScore += score; state.levelScores.push(accuracy); stats.rounds++;
   stats.accuracyHistory.push(accuracy);
   if (stats.accuracyHistory.length > 100) stats.accuracyHistory.shift();
+
+  // Track tempo differences for insights
+  if (!stats.tempoDiffs) stats.tempoDiffs = [];
+  stats.tempoDiffs.push(signedDiff);
+  if (stats.tempoDiffs.length > 100) stats.tempoDiffs.shift();
+
   if (accuracy > stats.bestAccuracy) stats.bestAccuracy = accuracy;
   if (accuracy >= 95) { state.perfectCount++; stats.perfectRounds++; }
   if (state.mode === 'challenge' && state.totalScore > stats.highScore) stats.highScore = state.totalScore;
