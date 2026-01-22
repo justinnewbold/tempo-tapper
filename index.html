@@ -268,6 +268,53 @@
     .preset-name-input::placeholder { color: var(--text-tertiary); }
     .save-preset-btn { padding: 10px 16px; border-radius: 8px; border: none; background: var(--green); color: #000; font-size: 0.8rem; font-weight: 600; cursor: pointer; white-space: nowrap; }
     .save-preset-btn:active { transform: scale(0.95); }
+    /* Focus/Zen Mode */
+    .zen-mode .top-bar, .zen-mode .musical-tabs, .zen-mode .mode-selector, .zen-mode .selector-row,
+    .zen-mode .live-stats, .zen-mode .controls, .zen-mode .level-dots, .zen-mode .keyboard-hint,
+    .zen-mode .tempo-badge, .zen-mode .song-hint { display: none !important; }
+    .zen-mode .main-display { justify-content: center; }
+    .zen-mode .tempo-number { font-size: 8rem; }
+    .zen-mode .tap-area { width: 220px; height: 220px; }
+    .zen-exit-btn { position: fixed; top: 20px; right: 20px; width: 40px; height: 40px; border-radius: 20px; border: none; background: rgba(255,255,255,0.1); color: var(--text-secondary); font-size: 1.2rem; cursor: pointer; display: none; z-index: 400; }
+    .zen-mode .zen-exit-btn { display: flex; align-items: center; justify-content: center; }
+    .zen-timer { position: fixed; top: 20px; left: 50%; transform: translateX(-50%); font-size: 1.2rem; font-weight: 600; color: var(--text-secondary); display: none; z-index: 400; }
+    .zen-mode .zen-timer.show { display: block; }
+    /* Games Overlay */
+    .games-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin: 16px 0; }
+    .game-card { background: var(--surface); border-radius: 14px; padding: 16px; text-align: left; cursor: pointer; transition: all 0.2s; border: 2px solid transparent; }
+    .game-card:active { transform: scale(0.98); }
+    .game-card.selected { border-color: var(--amber); }
+    .game-card-header { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+    .game-card-icon { font-size: 1.5rem; }
+    .game-card-title { font-size: 1rem; font-weight: 700; color: var(--text); }
+    .game-card-desc { font-size: 0.75rem; color: var(--text-secondary); line-height: 1.4; }
+    .game-card-best { font-size: 0.7rem; color: var(--amber); margin-top: 8px; }
+    .game-stats { display: flex; justify-content: space-around; padding: 16px; background: var(--surface); border-radius: 12px; margin: 16px 0; }
+    .game-stat { text-align: center; }
+    .game-stat-value { font-size: 2rem; font-weight: 800; color: var(--amber); }
+    .game-stat-label { font-size: 0.7rem; color: var(--text-secondary); }
+    .game-timer { font-size: 3rem; font-weight: 800; color: var(--text); margin: 20px 0; }
+    /* Audio Analysis */
+    .audio-input-section { margin: 16px 0; }
+    .audio-url-input { width: 100%; background: var(--surface); border: 1px solid var(--surface-elevated); border-radius: 10px; padding: 14px; color: var(--text); font-size: 0.9rem; font-family: inherit; margin-bottom: 10px; }
+    .audio-url-input::placeholder { color: var(--text-tertiary); }
+    .audio-or { text-align: center; color: var(--text-tertiary); font-size: 0.8rem; margin: 10px 0; }
+    .audio-file-label { display: block; width: 100%; padding: 14px; background: var(--surface); border: 2px dashed var(--surface-elevated); border-radius: 10px; color: var(--text-secondary); font-size: 0.85rem; text-align: center; cursor: pointer; transition: all 0.2s; }
+    .audio-file-label:hover { border-color: var(--amber); color: var(--amber); }
+    .audio-file-input { display: none; }
+    .audio-analyzing { display: none; flex-direction: column; align-items: center; gap: 12px; padding: 30px; }
+    .audio-analyzing.show { display: flex; }
+    .audio-wave { display: flex; align-items: center; gap: 4px; height: 40px; }
+    .audio-wave-bar { width: 6px; background: var(--amber); border-radius: 3px; animation: waveAnim 0.5s ease-in-out infinite; }
+    .audio-wave-bar:nth-child(1) { animation-delay: 0s; }
+    .audio-wave-bar:nth-child(2) { animation-delay: 0.1s; }
+    .audio-wave-bar:nth-child(3) { animation-delay: 0.2s; }
+    .audio-wave-bar:nth-child(4) { animation-delay: 0.3s; }
+    .audio-wave-bar:nth-child(5) { animation-delay: 0.4s; }
+    @keyframes waveAnim { 0%,100% { height: 10px; } 50% { height: 40px; } }
+    .audio-status { font-size: 0.9rem; color: var(--text-secondary); }
+    .detected-bpm { font-size: 4rem; font-weight: 800; color: var(--amber); margin: 10px 0; }
+    .detected-confidence { font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 16px; }
   </style>
 </head>
 <body>
@@ -285,6 +332,12 @@
         </div>
       </div>
       <div class="top-icons">
+        <button class="icon-btn" onclick="showGames()" title="Games">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        </button>
+        <button class="icon-btn" onclick="enterZenMode()" title="Focus Mode">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+        </button>
         <button class="icon-btn" id="settingsBtn" onclick="showSettings()">
           <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
         </button>
@@ -619,6 +672,115 @@
 
   <div class="copied-toast" id="copiedToast">Copied to clipboard!</div>
 
+  <button class="zen-exit-btn" id="zenExitBtn" onclick="exitZenMode()">&#10005;</button>
+  <div class="zen-timer" id="zenTimer">5:00</div>
+
+  <div class="overlay" id="gamesOverlay">
+    <div class="overlay-content">
+      <div class="overlay-title">Tempo Games</div>
+      <div class="overlay-subtitle">Challenge yourself with special modes</div>
+      <div class="games-grid">
+        <div class="game-card" onclick="startGame('speedrun')">
+          <div class="game-card-header">
+            <span class="game-card-icon">&#9889;</span>
+            <span class="game-card-title">Speed Run</span>
+          </div>
+          <div class="game-card-desc">Complete 10 levels as fast as possible. Race against the clock!</div>
+          <div class="game-card-best" id="speedrunBest">Best: --</div>
+        </div>
+        <div class="game-card" onclick="startGame('marathon')">
+          <div class="game-card-header">
+            <span class="game-card-icon">&#127942;</span>
+            <span class="game-card-title">Accuracy Marathon</span>
+          </div>
+          <div class="game-card-desc">Keep going until you miss. How long can you maintain 75%+ accuracy?</div>
+          <div class="game-card-best" id="marathonBest">Best: -- rounds</div>
+        </div>
+        <div class="game-card" onclick="startGame('randomrush')">
+          <div class="game-card-header">
+            <span class="game-card-icon">&#127922;</span>
+            <span class="game-card-title">Random Rush</span>
+          </div>
+          <div class="game-card-desc">30 seconds of rapid-fire random tempos. Score as many as you can!</div>
+          <div class="game-card-best" id="randomrushBest">Best: -- pts</div>
+        </div>
+      </div>
+      <button class="btn btn-secondary" style="width:100%; margin-bottom: 10px;" onclick="showAudioAnalysis()">&#127925; Analyze Audio BPM</button>
+      <button class="btn btn-primary" style="width:100%;" onclick="closeGames()">Close</button>
+    </div>
+  </div>
+
+  <div class="overlay" id="gameActiveOverlay">
+    <div class="overlay-content">
+      <div class="overlay-title" id="gameActiveTitle">Speed Run</div>
+      <div class="game-timer" id="gameTimer">0:00</div>
+      <div class="game-stats">
+        <div class="game-stat">
+          <div class="game-stat-value" id="gameRounds">0</div>
+          <div class="game-stat-label">Rounds</div>
+        </div>
+        <div class="game-stat">
+          <div class="game-stat-value" id="gameScore">0</div>
+          <div class="game-stat-label">Score</div>
+        </div>
+      </div>
+      <div style="font-size: 1rem; color: var(--text-secondary); margin: 10px 0;" id="gameInstruction">Tap to begin!</div>
+      <button class="btn btn-secondary" style="width:100%;" onclick="endGame()">End Game</button>
+    </div>
+  </div>
+
+  <div class="overlay" id="gameResultOverlay">
+    <div class="overlay-content">
+      <div class="overlay-title" id="gameResultTitle">Game Over!</div>
+      <div class="game-stats">
+        <div class="game-stat">
+          <div class="game-stat-value" id="resultScore">0</div>
+          <div class="game-stat-label" id="resultScoreLabel">Score</div>
+        </div>
+        <div class="game-stat">
+          <div class="game-stat-value" id="resultTime">0:00</div>
+          <div class="game-stat-label">Time</div>
+        </div>
+      </div>
+      <div style="font-size: 1rem; color: var(--green); margin: 16px 0;" id="resultMessage"></div>
+      <button class="btn btn-primary" style="width:100%; margin-bottom: 10px;" onclick="restartCurrentGame()">Play Again</button>
+      <button class="btn btn-secondary" style="width:100%;" onclick="closeGameResult()">Back to Games</button>
+    </div>
+  </div>
+
+  <div class="overlay" id="audioOverlay">
+    <div class="overlay-content">
+      <div class="overlay-title">Audio BPM Analyzer</div>
+      <div class="overlay-subtitle">Detect tempo from audio</div>
+      <div class="audio-input-section" id="audioInputSection">
+        <label class="audio-file-label">
+          <input type="file" class="audio-file-input" id="audioFileInput" accept="audio/*" onchange="analyzeAudioFile(this.files[0])">
+          &#128190; Choose Audio File
+        </label>
+        <div class="audio-or">or tap rhythm manually</div>
+        <button class="tap-tempo-btn" style="width: 100%; margin-top: 0;" id="audioTapBtn" onclick="handleAudioTapTempo()">Tap to Detect BPM</button>
+        <div class="tap-tempo-hint" id="audioTapHint" style="text-align: center;">Tap 4+ times to detect BPM</div>
+      </div>
+      <div class="audio-analyzing" id="audioAnalyzing">
+        <div class="audio-wave">
+          <div class="audio-wave-bar"></div>
+          <div class="audio-wave-bar"></div>
+          <div class="audio-wave-bar"></div>
+          <div class="audio-wave-bar"></div>
+          <div class="audio-wave-bar"></div>
+        </div>
+        <div class="audio-status">Analyzing audio...</div>
+      </div>
+      <div id="audioResult" style="display: none;">
+        <div class="detected-bpm" id="detectedBpm">120</div>
+        <div class="detected-confidence" id="detectedConfidence">Detected BPM</div>
+        <button class="btn btn-primary" style="width:100%; margin-bottom: 10px;" onclick="useDetectedBpm()">Use This BPM</button>
+        <button class="btn btn-secondary" style="width:100%; margin-bottom: 10px;" onclick="saveDetectedAsPreset()">Save as Preset</button>
+      </div>
+      <button class="btn btn-secondary" style="width:100%;" onclick="closeAudio()">Close</button>
+    </div>
+  </div>
+
 <script>
 const $ = id => document.getElementById(id);
 const circumference = 2 * Math.PI * 80;
@@ -643,7 +805,7 @@ let state = {
 
 let metronomeIntervalId = null;
 
-let stats = { rounds:0, taps:0, highScore:0, bestAccuracy:0, accuracyHistory:[], perfectRounds:0, streak:0, lastDate:null, dailyStreak:0, lastPracticeDate:null, bestCombo:0, achievements:[], totalPracticeMinutes:0, sessionStart:null, clickSound:'sine', practiceDays:{}, weeklyHistory:[], tempoDiffs:[], presets:[], reminderTime:'18:00', notificationsEnabled:false };
+let stats = { rounds:0, taps:0, highScore:0, bestAccuracy:0, accuracyHistory:[], perfectRounds:0, streak:0, lastDate:null, dailyStreak:0, lastPracticeDate:null, bestCombo:0, achievements:[], totalPracticeMinutes:0, sessionStart:null, clickSound:'sine', practiceDays:{}, weeklyHistory:[], tempoDiffs:[], presets:[], reminderTime:'18:00', notificationsEnabled:false, bestSpeedrun:null, bestMarathon:0, bestRandomrush:0 };
 
 // Tap tempo state
 let tapTempoTaps = [];
@@ -1546,6 +1708,371 @@ function renderPresets() {
   });
 }
 
+// Focus/Zen Mode
+let zenTimerInterval = null;
+let zenTimeRemaining = 0;
+
+function enterZenMode(duration = 0) {
+  document.querySelector('.app').classList.add('zen-mode');
+  if (duration > 0) {
+    zenTimeRemaining = duration * 60;
+    $('zenTimer').classList.add('show');
+    updateZenTimer();
+    zenTimerInterval = setInterval(() => {
+      zenTimeRemaining--;
+      updateZenTimer();
+      if (zenTimeRemaining <= 0) {
+        exitZenMode();
+        playSuccess();
+        showCopiedToast('Focus session complete!');
+      }
+    }, 1000);
+  }
+  // Request fullscreen on mobile
+  if (document.documentElement.requestFullscreen) {
+    document.documentElement.requestFullscreen().catch(() => {});
+  }
+}
+
+function exitZenMode() {
+  document.querySelector('.app').classList.remove('zen-mode');
+  $('zenTimer').classList.remove('show');
+  if (zenTimerInterval) {
+    clearInterval(zenTimerInterval);
+    zenTimerInterval = null;
+  }
+  if (document.exitFullscreen && document.fullscreenElement) {
+    document.exitFullscreen().catch(() => {});
+  }
+}
+
+function updateZenTimer() {
+  const mins = Math.floor(zenTimeRemaining / 60);
+  const secs = zenTimeRemaining % 60;
+  $('zenTimer').textContent = mins + ':' + secs.toString().padStart(2, '0');
+}
+
+// Tempo Games
+let currentGame = null;
+let gameStartTime = 0;
+let gameTimerInterval = null;
+let gameRoundsCompleted = 0;
+let gameScore = 0;
+let gameTimeLimit = 0;
+
+function showGames() {
+  // Update best scores
+  $('speedrunBest').textContent = stats.bestSpeedrun ? 'Best: ' + formatTime(stats.bestSpeedrun) : 'Best: --';
+  $('marathonBest').textContent = 'Best: ' + (stats.bestMarathon || 0) + ' rounds';
+  $('randomrushBest').textContent = 'Best: ' + (stats.bestRandomrush || 0) + ' pts';
+  $('gamesOverlay').classList.add('show');
+}
+
+function closeGames() {
+  $('gamesOverlay').classList.remove('show');
+}
+
+function startGame(gameType) {
+  currentGame = gameType;
+  gameRoundsCompleted = 0;
+  gameScore = 0;
+  gameStartTime = Date.now();
+
+  closeGames();
+
+  const titles = { speedrun: 'Speed Run', marathon: 'Accuracy Marathon', randomrush: 'Random Rush' };
+  $('gameActiveTitle').textContent = titles[gameType];
+  $('gameRounds').textContent = '0';
+  $('gameScore').textContent = '0';
+
+  if (gameType === 'randomrush') {
+    gameTimeLimit = 30;
+    $('gameTimer').textContent = '0:30';
+    $('gameInstruction').textContent = 'Score as many as you can in 30 seconds!';
+  } else if (gameType === 'speedrun') {
+    $('gameTimer').textContent = '0:00';
+    $('gameInstruction').textContent = 'Complete 10 rounds as fast as possible!';
+  } else {
+    $('gameTimer').textContent = '0:00';
+    $('gameInstruction').textContent = 'Keep 75%+ accuracy or game over!';
+  }
+
+  $('gameActiveOverlay').classList.add('show');
+
+  // Start timer
+  gameTimerInterval = setInterval(updateGameTimer, 100);
+
+  // Start the game
+  resetGame();
+  state.mode = 'random';
+  startLevel();
+}
+
+function updateGameTimer() {
+  const elapsed = Math.floor((Date.now() - gameStartTime) / 1000);
+
+  if (currentGame === 'randomrush') {
+    const remaining = Math.max(0, gameTimeLimit - elapsed);
+    const mins = Math.floor(remaining / 60);
+    const secs = remaining % 60;
+    $('gameTimer').textContent = mins + ':' + secs.toString().padStart(2, '0');
+
+    if (remaining <= 0) {
+      endGame();
+    }
+  } else {
+    $('gameTimer').textContent = formatTime(elapsed * 1000);
+  }
+}
+
+function formatTime(ms) {
+  const secs = Math.floor(ms / 1000);
+  const mins = Math.floor(secs / 60);
+  const s = secs % 60;
+  return mins + ':' + s.toString().padStart(2, '0');
+}
+
+function onGameRoundComplete(accuracy, score) {
+  if (!currentGame) return;
+
+  gameRoundsCompleted++;
+  gameScore += score;
+  $('gameRounds').textContent = gameRoundsCompleted;
+  $('gameScore').textContent = gameScore;
+
+  if (currentGame === 'speedrun' && gameRoundsCompleted >= 10) {
+    endGame();
+  } else if (currentGame === 'marathon' && accuracy < 75) {
+    endGame();
+  } else {
+    // Continue with next round
+    setTimeout(() => {
+      if (currentGame) {
+        startLevel();
+      }
+    }, 500);
+  }
+}
+
+function endGame() {
+  if (gameTimerInterval) {
+    clearInterval(gameTimerInterval);
+    gameTimerInterval = null;
+  }
+
+  const elapsed = Date.now() - gameStartTime;
+  $('gameActiveOverlay').classList.remove('show');
+
+  // Calculate results
+  let isNewBest = false;
+  let resultValue = '';
+  let resultLabel = '';
+
+  if (currentGame === 'speedrun') {
+    resultValue = formatTime(elapsed);
+    resultLabel = 'Time';
+    $('resultScoreLabel').textContent = 'Time';
+    if (!stats.bestSpeedrun || elapsed < stats.bestSpeedrun) {
+      stats.bestSpeedrun = elapsed;
+      isNewBest = true;
+    }
+  } else if (currentGame === 'marathon') {
+    resultValue = gameRoundsCompleted;
+    resultLabel = 'Rounds';
+    $('resultScoreLabel').textContent = 'Rounds';
+    if (gameRoundsCompleted > stats.bestMarathon) {
+      stats.bestMarathon = gameRoundsCompleted;
+      isNewBest = true;
+    }
+  } else if (currentGame === 'randomrush') {
+    resultValue = gameScore;
+    resultLabel = 'Score';
+    $('resultScoreLabel').textContent = 'Score';
+    if (gameScore > stats.bestRandomrush) {
+      stats.bestRandomrush = gameScore;
+      isNewBest = true;
+    }
+  }
+
+  $('resultScore').textContent = resultValue;
+  $('resultTime').textContent = formatTime(elapsed);
+  $('resultMessage').textContent = isNewBest ? '🎉 New Personal Best!' : 'Keep practicing!';
+  $('resultMessage').style.color = isNewBest ? 'var(--green)' : 'var(--text-secondary)';
+
+  saveStats();
+  $('gameResultOverlay').classList.add('show');
+}
+
+function restartCurrentGame() {
+  $('gameResultOverlay').classList.remove('show');
+  if (currentGame) {
+    startGame(currentGame);
+  }
+}
+
+function closeGameResult() {
+  $('gameResultOverlay').classList.remove('show');
+  currentGame = null;
+  showGames();
+}
+
+// Audio Analysis
+let audioTapTimes = [];
+let audioTapTimeout = null;
+let detectedBpmValue = 0;
+
+function showAudioAnalysis() {
+  closeGames();
+  $('audioInputSection').style.display = 'block';
+  $('audioAnalyzing').classList.remove('show');
+  $('audioResult').style.display = 'none';
+  $('audioOverlay').classList.add('show');
+}
+
+function closeAudio() {
+  $('audioOverlay').classList.remove('show');
+}
+
+function handleAudioTapTempo() {
+  initAudio();
+  const now = performance.now();
+  const btn = $('audioTapBtn');
+  const hint = $('audioTapHint');
+
+  if (audioTapTimes.length > 0 && now - audioTapTimes[audioTapTimes.length - 1] > 2000) {
+    audioTapTimes = [];
+  }
+
+  audioTapTimes.push(now);
+  playClick(1200, 0.3);
+
+  btn.classList.add('listening');
+
+  if (audioTapTimeout) clearTimeout(audioTapTimeout);
+
+  if (audioTapTimes.length >= 2) {
+    let sum = 0;
+    for (let i = 1; i < audioTapTimes.length; i++) {
+      sum += audioTapTimes[i] - audioTapTimes[i - 1];
+    }
+    const avgInterval = sum / (audioTapTimes.length - 1);
+    const bpm = Math.round(60000 / avgInterval);
+    detectedBpmValue = Math.max(30, Math.min(250, bpm));
+
+    hint.textContent = audioTapTimes.length + ' taps → ' + detectedBpmValue + ' BPM';
+
+    if (audioTapTimes.length >= 4) {
+      showDetectedBpm(detectedBpmValue, 'Detected from taps');
+    }
+  } else {
+    hint.textContent = 'Tap ' + (4 - audioTapTimes.length) + ' more times...';
+  }
+
+  audioTapTimeout = setTimeout(() => {
+    btn.classList.remove('listening');
+    hint.textContent = 'Tap 4+ times to detect BPM';
+    audioTapTimes = [];
+  }, 2000);
+}
+
+function analyzeAudioFile(file) {
+  if (!file) return;
+
+  $('audioInputSection').style.display = 'none';
+  $('audioAnalyzing').classList.add('show');
+
+  // Use Web Audio API for basic beat detection
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+    audioContext.decodeAudioData(e.target.result, function(buffer) {
+      const bpm = detectBPM(buffer, audioContext);
+      showDetectedBpm(bpm, 'Detected from audio');
+    }, function() {
+      showDetectedBpm(120, 'Could not analyze - using default');
+    });
+  };
+  reader.readAsArrayBuffer(file);
+}
+
+function detectBPM(buffer, audioContext) {
+  // Simple peak detection for BPM estimation
+  const channelData = buffer.getChannelData(0);
+  const sampleRate = buffer.sampleRate;
+
+  // Downsample and find peaks
+  const downsampleFactor = Math.floor(sampleRate / 200);
+  const samples = [];
+  for (let i = 0; i < channelData.length; i += downsampleFactor) {
+    samples.push(Math.abs(channelData[i]));
+  }
+
+  // Find peaks
+  const threshold = Math.max(...samples) * 0.5;
+  const peaks = [];
+  for (let i = 1; i < samples.length - 1; i++) {
+    if (samples[i] > threshold && samples[i] > samples[i-1] && samples[i] > samples[i+1]) {
+      peaks.push(i);
+    }
+  }
+
+  // Calculate intervals between peaks
+  if (peaks.length < 2) return 120;
+
+  const intervals = [];
+  for (let i = 1; i < Math.min(peaks.length, 50); i++) {
+    intervals.push(peaks[i] - peaks[i-1]);
+  }
+
+  // Average interval
+  const avgInterval = intervals.reduce((a, b) => a + b, 0) / intervals.length;
+  const secondsPerBeat = (avgInterval * downsampleFactor) / sampleRate;
+  const bpm = Math.round(60 / secondsPerBeat);
+
+  // Constrain to reasonable range
+  let result = bpm;
+  while (result < 60) result *= 2;
+  while (result > 180) result /= 2;
+
+  return Math.round(result);
+}
+
+function showDetectedBpm(bpm, confidence) {
+  detectedBpmValue = bpm;
+  $('audioAnalyzing').classList.remove('show');
+  $('audioInputSection').style.display = 'none';
+  $('detectedBpm').textContent = bpm;
+  $('detectedConfidence').textContent = confidence;
+  $('audioResult').style.display = 'block';
+}
+
+function useDetectedBpm() {
+  state.customBpm = detectedBpmValue;
+  state.metronomeBpm = detectedBpmValue;
+  $('metronomeBpm').textContent = detectedBpmValue;
+  closeAudio();
+  setMode('custom');
+  showCopiedToast('BPM set to ' + detectedBpmValue);
+}
+
+function saveDetectedAsPreset() {
+  const preset = {
+    id: Date.now(),
+    name: 'Detected ' + detectedBpmValue + ' BPM',
+    mode: 'custom',
+    musicalMode: 'none',
+    customBpm: detectedBpmValue
+  };
+
+  if (!stats.presets) stats.presets = [];
+  stats.presets.unshift(preset);
+  if (stats.presets.length > 10) stats.presets.pop();
+
+  saveStats();
+  closeAudio();
+  showCopiedToast('Preset saved!');
+}
+
 function setMusicalMode(m) {
   state.musicalMode = m;
   document.querySelectorAll('.musical-tab').forEach(t => t.classList.toggle('active', t.dataset.m === m));
@@ -1774,6 +2301,11 @@ function completeRound() {
 
   $('liveScore').textContent = state.totalScore;
   $('tapLabel').textContent = 'OK'; $('tapCount').textContent = '';
+
+  // Notify game mode if active
+  if (currentGame) {
+    onGameRoundComplete(accuracy, score);
+  }
 }
 
 function stopMetronome() { if (metronomeTimeout) { clearTimeout(metronomeTimeout); metronomeTimeout = null; } }
