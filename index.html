@@ -231,6 +231,43 @@
     .share-btn:active { transform: scale(0.97); }
     .copied-toast { position: fixed; bottom: 100px; left: 50%; transform: translateX(-50%) translateY(20px); padding: 10px 20px; border-radius: 10px; background: var(--green); color: #000; font-weight: 600; font-size: 0.85rem; opacity: 0; pointer-events: none; transition: all 0.3s; z-index: 300; }
     .copied-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    /* Tap-to-Set BPM */
+    .tap-tempo-btn { padding: 10px 16px; border-radius: 10px; border: 2px solid var(--cyan); background: transparent; color: var(--cyan); font-size: 0.75rem; font-weight: 600; cursor: pointer; margin-top: 8px; transition: all 0.2s; }
+    .tap-tempo-btn:active { background: var(--cyan); color: #000; }
+    .tap-tempo-btn.listening { background: var(--cyan); color: #000; animation: tapListen 0.5s infinite alternate; }
+    @keyframes tapListen { from { opacity: 1; } to { opacity: 0.7; } }
+    .tap-tempo-hint { font-size: 0.65rem; color: var(--text-tertiary); margin-top: 4px; }
+    /* Practice Reminders */
+    .reminder-section { margin: 16px 0; text-align: left; }
+    .reminder-row { display: flex; justify-content: space-between; align-items: center; padding: 12px; background: var(--surface); border-radius: 10px; margin-bottom: 8px; }
+    .reminder-info { flex: 1; }
+    .reminder-title { font-size: 0.85rem; font-weight: 600; color: var(--text); }
+    .reminder-desc { font-size: 0.7rem; color: var(--text-secondary); margin-top: 2px; }
+    .reminder-time { display: flex; align-items: center; gap: 8px; }
+    .time-input { background: var(--surface-elevated); border: none; border-radius: 8px; padding: 8px 12px; color: var(--text); font-size: 0.85rem; font-family: inherit; }
+    .notification-btn { padding: 8px 14px; border-radius: 8px; border: none; background: var(--blue); color: #fff; font-size: 0.75rem; font-weight: 600; cursor: pointer; }
+    .notification-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .notification-btn.enabled { background: var(--green); }
+    .streak-warning { background: linear-gradient(135deg, rgba(255,159,10,0.2), rgba(255,69,58,0.2)); border-radius: 10px; padding: 12px; margin: 12px 0; display: none; }
+    .streak-warning.show { display: block; }
+    .streak-warning-text { font-size: 0.8rem; color: var(--amber); font-weight: 500; }
+    /* Custom Presets */
+    .presets-section { margin: 16px 0; }
+    .presets-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin: 10px 0; max-height: 200px; overflow-y: auto; }
+    .preset-card { background: var(--surface); border-radius: 10px; padding: 12px; cursor: pointer; transition: all 0.2s; border: 2px solid transparent; }
+    .preset-card:active { transform: scale(0.97); }
+    .preset-card.active { border-color: var(--amber); }
+    .preset-name { font-size: 0.8rem; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+    .preset-details { font-size: 0.65rem; color: var(--text-secondary); }
+    .preset-actions { display: flex; gap: 6px; margin-top: 8px; }
+    .preset-action-btn { flex: 1; padding: 6px; border-radius: 6px; border: none; font-size: 0.65rem; font-weight: 600; cursor: pointer; }
+    .preset-action-btn.load { background: var(--amber); color: #000; }
+    .preset-action-btn.delete { background: var(--surface-elevated); color: var(--red); }
+    .save-preset-row { display: flex; gap: 8px; margin-top: 10px; }
+    .preset-name-input { flex: 1; background: var(--surface); border: 1px solid var(--surface-elevated); border-radius: 8px; padding: 10px 12px; color: var(--text); font-size: 0.85rem; font-family: inherit; }
+    .preset-name-input::placeholder { color: var(--text-tertiary); }
+    .save-preset-btn { padding: 10px 16px; border-radius: 8px; border: none; background: var(--green); color: #000; font-size: 0.8rem; font-weight: 600; cursor: pointer; white-space: nowrap; }
+    .save-preset-btn:active { transform: scale(0.95); }
   </style>
 </head>
 <body>
@@ -336,6 +373,8 @@
         <button class="play-metronome-btn" id="metronomePlayBtn" onclick="toggleMetronome()">
           <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
         </button>
+        <button class="tap-tempo-btn" id="tapTempoBtn" onclick="handleTapTempo()">Tap Tempo</button>
+        <div class="tap-tempo-hint" id="tapTempoHint">Tap 4+ times to set BPM</div>
       </div>
 
       <div class="level-dots" id="levelDots"></div>
@@ -458,6 +497,30 @@
       </div>
       <div class="toggle-row"><span class="toggle-label">Sound Enabled</span><div class="toggle on" id="settingsSoundToggle" onclick="toggleSound()"></div></div>
       <div class="toggle-row"><span class="toggle-label">Visual Flash</span><div class="toggle on" id="settingsVisualToggle" onclick="toggleVisual()"></div></div>
+      <div class="reminder-section">
+        <div class="settings-section-title">Practice Reminder</div>
+        <div class="reminder-row">
+          <div class="reminder-info">
+            <div class="reminder-title">Daily Reminder</div>
+            <div class="reminder-desc">Get notified to practice</div>
+          </div>
+          <div class="reminder-time">
+            <input type="time" class="time-input" id="reminderTime" value="18:00" onchange="updateReminderTime()">
+            <button class="notification-btn" id="notificationBtn" onclick="toggleNotifications()">Enable</button>
+          </div>
+        </div>
+        <div class="streak-warning" id="streakWarning">
+          <div class="streak-warning-text">&#9888; You haven't practiced today! Tap to keep your streak.</div>
+        </div>
+      </div>
+      <div class="presets-section">
+        <div class="settings-section-title">Custom Presets</div>
+        <div class="presets-grid" id="presetsGrid"></div>
+        <div class="save-preset-row">
+          <input type="text" class="preset-name-input" id="presetNameInput" placeholder="Preset name..." maxlength="20">
+          <button class="save-preset-btn" onclick="saveCurrentPreset()">Save</button>
+        </div>
+      </div>
       <div class="install-banner" id="installBanner">
         <div class="install-banner-text">
           <div class="install-banner-title">Install App</div>
@@ -580,7 +643,11 @@ let state = {
 
 let metronomeIntervalId = null;
 
-let stats = { rounds:0, taps:0, highScore:0, bestAccuracy:0, accuracyHistory:[], perfectRounds:0, streak:0, lastDate:null, dailyStreak:0, lastPracticeDate:null, bestCombo:0, achievements:[], totalPracticeMinutes:0, sessionStart:null, clickSound:'sine', practiceDays:{}, weeklyHistory:[], tempoDiffs:[] };
+let stats = { rounds:0, taps:0, highScore:0, bestAccuracy:0, accuracyHistory:[], perfectRounds:0, streak:0, lastDate:null, dailyStreak:0, lastPracticeDate:null, bestCombo:0, achievements:[], totalPracticeMinutes:0, sessionStart:null, clickSound:'sine', practiceDays:{}, weeklyHistory:[], tempoDiffs:[], presets:[], reminderTime:'18:00', notificationsEnabled:false };
+
+// Tap tempo state
+let tapTempoTaps = [];
+let tapTempoTimeout = null;
 
 let deferredPrompt = null; // PWA install prompt
 
@@ -874,6 +941,13 @@ function showSettings() {
   if (deferredPrompt) {
     $('installBanner').classList.add('show');
   }
+  // Initialize reminder settings
+  $('reminderTime').value = stats.reminderTime || '18:00';
+  $('notificationBtn').textContent = stats.notificationsEnabled ? 'On' : 'Enable';
+  $('notificationBtn').classList.toggle('enabled', stats.notificationsEnabled);
+  checkStreakWarning();
+  // Render presets
+  renderPresets();
   $('settingsOverlay').classList.add('show');
 }
 
@@ -1230,6 +1304,246 @@ function shareToTwitter() {
 🎯 Best: ${Math.round(stats.bestAccuracy)}%
 🔥 ${stats.dailyStreak} day streak!`);
   window.open(`https://twitter.com/intent/tweet?text=${text}`, '_blank');
+}
+
+// Tap-to-Set BPM
+function handleTapTempo() {
+  initAudio();
+  const now = performance.now();
+  const btn = $('tapTempoBtn');
+  const hint = $('tapTempoHint');
+
+  // Clear old taps if too much time passed
+  if (tapTempoTaps.length > 0 && now - tapTempoTaps[tapTempoTaps.length - 1] > 2000) {
+    tapTempoTaps = [];
+  }
+
+  tapTempoTaps.push(now);
+  playClick(1200, 0.3);
+
+  // Visual feedback
+  btn.classList.add('listening');
+
+  // Clear timeout
+  if (tapTempoTimeout) clearTimeout(tapTempoTimeout);
+
+  // Calculate BPM after 4+ taps
+  if (tapTempoTaps.length >= 2) {
+    let sum = 0;
+    for (let i = 1; i < tapTempoTaps.length; i++) {
+      sum += tapTempoTaps[i] - tapTempoTaps[i - 1];
+    }
+    const avgInterval = sum / (tapTempoTaps.length - 1);
+    const detectedBpm = Math.round(60000 / avgInterval);
+    const clampedBpm = Math.max(30, Math.min(250, detectedBpm));
+
+    hint.textContent = tapTempoTaps.length + ' taps → ' + clampedBpm + ' BPM';
+
+    if (tapTempoTaps.length >= 4) {
+      state.metronomeBpm = clampedBpm;
+      $('metronomeBpm').textContent = clampedBpm;
+
+      // Also set custom mode BPM
+      state.customBpm = clampedBpm;
+    }
+  } else {
+    hint.textContent = 'Tap ' + (4 - tapTempoTaps.length) + ' more times...';
+  }
+
+  // Reset after inactivity
+  tapTempoTimeout = setTimeout(() => {
+    btn.classList.remove('listening');
+    hint.textContent = 'Tap 4+ times to set BPM';
+    tapTempoTaps = [];
+  }, 2000);
+}
+
+// Practice Reminders
+function toggleNotifications() {
+  if (!('Notification' in window)) {
+    alert('Notifications not supported in this browser');
+    return;
+  }
+
+  if (stats.notificationsEnabled) {
+    stats.notificationsEnabled = false;
+    $('notificationBtn').textContent = 'Enable';
+    $('notificationBtn').classList.remove('enabled');
+    saveStats();
+    return;
+  }
+
+  Notification.requestPermission().then(permission => {
+    if (permission === 'granted') {
+      stats.notificationsEnabled = true;
+      $('notificationBtn').textContent = 'On';
+      $('notificationBtn').classList.add('enabled');
+      saveStats();
+      scheduleReminder();
+      showCopiedToast('Reminders enabled!');
+    } else {
+      alert('Please allow notifications to enable reminders');
+    }
+  });
+}
+
+function updateReminderTime() {
+  stats.reminderTime = $('reminderTime').value;
+  saveStats();
+  if (stats.notificationsEnabled) {
+    scheduleReminder();
+  }
+}
+
+function scheduleReminder() {
+  // Check every minute if it's time to remind
+  const checkReminder = () => {
+    if (!stats.notificationsEnabled) return;
+
+    const now = new Date();
+    const [hours, minutes] = stats.reminderTime.split(':').map(Number);
+    const reminderTime = new Date();
+    reminderTime.setHours(hours, minutes, 0, 0);
+
+    // Check if within 1 minute of reminder time
+    const diff = Math.abs(now - reminderTime);
+    if (diff < 60000) {
+      const today = new Date().toDateString();
+      if (stats.lastPracticeDate !== today) {
+        new Notification('Tempo Tapper', {
+          body: '🎵 Time to practice! Keep your ' + stats.dailyStreak + ' day streak alive!',
+          icon: 'icon.svg',
+          tag: 'practice-reminder'
+        });
+      }
+    }
+  };
+
+  // Check immediately and then every minute
+  checkReminder();
+  setInterval(checkReminder, 60000);
+}
+
+function checkStreakWarning() {
+  const today = new Date().toDateString();
+  const warning = $('streakWarning');
+  if (stats.dailyStreak > 0 && stats.lastPracticeDate !== today) {
+    warning.classList.add('show');
+  } else {
+    warning.classList.remove('show');
+  }
+}
+
+function showCopiedToast(msg) {
+  const toast = $('copiedToast');
+  toast.textContent = msg || 'Copied to clipboard!';
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 2000);
+}
+
+// Custom Presets
+function saveCurrentPreset() {
+  const nameInput = $('presetNameInput');
+  const name = nameInput.value.trim();
+
+  if (!name) {
+    nameInput.focus();
+    return;
+  }
+
+  const preset = {
+    id: Date.now(),
+    name: name,
+    mode: state.mode === 'metronome' ? 'custom' : state.mode,
+    musicalMode: state.musicalMode,
+    customBpm: state.customBpm,
+    subdiv: state.subdiv,
+    tempoDir: state.tempoDir,
+    timeSig: state.timeSig,
+    polyTop: state.polyTop,
+    polyBot: state.polyBot
+  };
+
+  if (!stats.presets) stats.presets = [];
+  stats.presets.unshift(preset);
+
+  // Limit to 10 presets
+  if (stats.presets.length > 10) stats.presets.pop();
+
+  saveStats();
+  nameInput.value = '';
+  renderPresets();
+  showCopiedToast('Preset saved!');
+}
+
+function loadPreset(id) {
+  const preset = stats.presets.find(p => p.id === id);
+  if (!preset) return;
+
+  state.customBpm = preset.customBpm || 100;
+  state.subdiv = preset.subdiv || 1;
+  state.tempoDir = preset.tempoDir || 'accel';
+  state.timeSig = preset.timeSig || 4;
+  state.polyTop = preset.polyTop || 3;
+  state.polyBot = preset.polyBot || 2;
+
+  // Update UI selectors
+  document.querySelectorAll('#subdivSel .sel-btn').forEach(b => b.classList.toggle('active', parseInt(b.dataset.v) === state.subdiv));
+  document.querySelectorAll('#tempoSel .sel-btn').forEach(b => b.classList.toggle('active', b.dataset.v === state.tempoDir));
+  document.querySelectorAll('#timesigSel .sel-btn').forEach(b => b.classList.toggle('active', parseInt(b.dataset.v) === state.timeSig));
+  document.querySelectorAll('#polySel .sel-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.v === state.polyTop + ':' + state.polyBot));
+
+  // Set musical mode
+  if (preset.musicalMode) {
+    setMusicalMode(preset.musicalMode);
+  }
+
+  // Set mode
+  setMode(preset.mode || 'custom');
+
+  closeSettings();
+  showCopiedToast('Preset loaded!');
+}
+
+function deletePreset(id) {
+  stats.presets = stats.presets.filter(p => p.id !== id);
+  saveStats();
+  renderPresets();
+}
+
+function renderPresets() {
+  const grid = $('presetsGrid');
+  if (!grid) return;
+
+  grid.innerHTML = '';
+
+  if (!stats.presets || stats.presets.length === 0) {
+    grid.innerHTML = '<div style="grid-column: span 2; text-align: center; color: var(--text-tertiary); font-size: 0.75rem; padding: 20px;">No presets saved yet</div>';
+    return;
+  }
+
+  stats.presets.forEach(preset => {
+    const card = document.createElement('div');
+    card.className = 'preset-card';
+
+    const musicalLabel = {
+      'none': 'Standard',
+      'subdiv': 'Subdivisions',
+      'tempo': 'Tempo Change',
+      'timesig': 'Time Sig',
+      'poly': 'Polyrhythm'
+    }[preset.musicalMode] || 'Standard';
+
+    card.innerHTML = `
+      <div class="preset-name">${preset.name}</div>
+      <div class="preset-details">${preset.customBpm || 100} BPM • ${musicalLabel}</div>
+      <div class="preset-actions">
+        <button class="preset-action-btn load" onclick="loadPreset(${preset.id})">Load</button>
+        <button class="preset-action-btn delete" onclick="deletePreset(${preset.id})">Delete</button>
+      </div>
+    `;
+    grid.appendChild(card);
+  });
 }
 
 function setMusicalMode(m) {
@@ -1611,6 +1925,11 @@ function init() {
   // Hide keyboard hint on touch devices
   if ('ontouchstart' in window) {
     $('keyboardHint').style.display = 'none';
+  }
+
+  // Schedule practice reminders if enabled
+  if (stats.notificationsEnabled) {
+    scheduleReminder();
   }
 }
 
