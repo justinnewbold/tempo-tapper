@@ -6,6 +6,9 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="theme-color" content="#000000">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/svg+xml" href="icon.svg">
+  <link rel="apple-touch-icon" href="icon.svg">
   <title>Tempo Tapper</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -157,6 +160,42 @@
     /* Keyboard hint */
     .keyboard-hint { font-size: 0.7rem; color: var(--text-tertiary); margin-top: 8px; }
     .keyboard-hint kbd { background: var(--surface-elevated); padding: 2px 6px; border-radius: 4px; font-family: inherit; }
+    /* Settings / Sound Selection */
+    .settings-section { margin: 16px 0; text-align: left; }
+    .settings-section-title { font-size: 0.75rem; font-weight: 600; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 10px; }
+    .sound-options { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .sound-option { padding: 12px 8px; border-radius: 12px; border: 2px solid var(--surface-elevated); background: var(--surface); color: var(--text-secondary); font-size: 0.75rem; font-weight: 600; cursor: pointer; text-align: center; transition: all 0.2s; }
+    .sound-option:active { transform: scale(0.95); }
+    .sound-option.active { border-color: var(--amber); color: var(--amber); background: rgba(255, 159, 10, 0.1); }
+    .sound-option-icon { font-size: 1.4rem; margin-bottom: 4px; display: block; }
+    /* Progress Chart */
+    .progress-section { margin: 16px 0; }
+    .chart-container { background: var(--surface); border-radius: 12px; padding: 16px; margin-bottom: 12px; }
+    .chart-title { font-size: 0.75rem; font-weight: 600; color: var(--text-secondary); margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; }
+    .chart-canvas { width: 100%; height: 120px; }
+    .trend-indicator { font-size: 0.7rem; padding: 4px 8px; border-radius: 10px; }
+    .trend-indicator.up { background: rgba(48, 209, 88, 0.2); color: var(--green); }
+    .trend-indicator.down { background: rgba(255, 69, 58, 0.2); color: var(--red); }
+    .trend-indicator.stable { background: rgba(255, 159, 10, 0.2); color: var(--amber); }
+    .weekly-summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+    .summary-item { background: var(--surface); padding: 12px; border-radius: 10px; text-align: center; }
+    .summary-value { font-size: 1.2rem; font-weight: 700; color: var(--text); }
+    .summary-label { font-size: 0.6rem; color: var(--text-tertiary); text-transform: uppercase; margin-top: 2px; }
+    .heat-calendar { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+    .heat-day { aspect-ratio: 1; border-radius: 4px; background: var(--surface); position: relative; }
+    .heat-day.l1 { background: rgba(48, 209, 88, 0.2); }
+    .heat-day.l2 { background: rgba(48, 209, 88, 0.4); }
+    .heat-day.l3 { background: rgba(48, 209, 88, 0.6); }
+    .heat-day.l4 { background: rgba(48, 209, 88, 0.8); }
+    .heat-day.today { box-shadow: inset 0 0 0 2px var(--amber); }
+    .heat-labels { display: flex; justify-content: space-between; font-size: 0.55rem; color: var(--text-tertiary); margin-top: 4px; padding: 0 2px; }
+    /* PWA Install Banner */
+    .install-banner { display: none; background: linear-gradient(135deg, var(--surface), var(--surface-elevated)); border-radius: 12px; padding: 12px 16px; margin: 12px 0; align-items: center; gap: 12px; }
+    .install-banner.show { display: flex; }
+    .install-banner-text { flex: 1; }
+    .install-banner-title { font-size: 0.85rem; font-weight: 600; color: var(--text); }
+    .install-banner-desc { font-size: 0.7rem; color: var(--text-secondary); }
+    .install-btn { padding: 8px 16px; border-radius: 8px; border: none; background: var(--amber); color: #000; font-size: 0.75rem; font-weight: 600; cursor: pointer; }
   </style>
 </head>
 <body>
@@ -174,13 +213,13 @@
         </div>
       </div>
       <div class="top-icons">
-        <button class="icon-btn" id="soundBtn" onclick="toggleSound()">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
+        <button class="icon-btn" id="settingsBtn" onclick="showSettings()">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
         </button>
         <button class="achievements-btn" id="achievementsBtn" onclick="showAchievements()">
           <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
         </button>
-        <button class="icon-btn" onclick="showStats()">
+        <button class="icon-btn" onclick="showProgress()">
           <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
         </button>
       </div>
@@ -338,6 +377,80 @@
     <span class="ach-text"></span>
   </div>
 
+  <div class="overlay" id="settingsOverlay">
+    <div class="overlay-content">
+      <div class="overlay-title">Settings</div>
+      <div class="settings-section">
+        <div class="settings-section-title">Click Sound</div>
+        <div class="sound-options" id="soundOptions">
+          <button class="sound-option active" data-sound="sine" onclick="setClickSound('sine')">
+            <span class="sound-option-icon">&#127926;</span>Sine
+          </button>
+          <button class="sound-option" data-sound="wood" onclick="setClickSound('wood')">
+            <span class="sound-option-icon">&#129680;</span>Wood
+          </button>
+          <button class="sound-option" data-sound="hihat" onclick="setClickSound('hihat')">
+            <span class="sound-option-icon">&#129345;</span>Hi-Hat
+          </button>
+          <button class="sound-option" data-sound="cowbell" onclick="setClickSound('cowbell')">
+            <span class="sound-option-icon">&#128276;</span>Cowbell
+          </button>
+          <button class="sound-option" data-sound="rim" onclick="setClickSound('rim')">
+            <span class="sound-option-icon">&#129345;</span>Rimshot
+          </button>
+          <button class="sound-option" data-sound="blip" onclick="setClickSound('blip')">
+            <span class="sound-option-icon">&#128308;</span>Blip
+          </button>
+        </div>
+      </div>
+      <div class="toggle-row"><span class="toggle-label">Sound Enabled</span><div class="toggle on" id="settingsSoundToggle" onclick="toggleSound()"></div></div>
+      <div class="toggle-row"><span class="toggle-label">Visual Flash</span><div class="toggle on" id="settingsVisualToggle" onclick="toggleVisual()"></div></div>
+      <div class="install-banner" id="installBanner">
+        <div class="install-banner-text">
+          <div class="install-banner-title">Install App</div>
+          <div class="install-banner-desc">Add to home screen for offline use</div>
+        </div>
+        <button class="install-btn" onclick="installPWA()">Install</button>
+      </div>
+      <button class="btn btn-primary" style="width:100%; margin-top: 16px;" onclick="closeSettings()">Done</button>
+    </div>
+  </div>
+
+  <div class="overlay" id="progressOverlay">
+    <div class="overlay-content">
+      <div class="overlay-title">Progress</div>
+      <div class="progress-section">
+        <div class="weekly-summary">
+          <div class="summary-item">
+            <div class="summary-value" id="weekRounds">0</div>
+            <div class="summary-label">This Week</div>
+          </div>
+          <div class="summary-item">
+            <div class="summary-value" id="weekAvg">0%</div>
+            <div class="summary-label">Avg Accuracy</div>
+          </div>
+          <div class="summary-item">
+            <div class="summary-value" id="weekBest">0%</div>
+            <div class="summary-label">Best</div>
+          </div>
+        </div>
+        <div class="chart-container">
+          <div class="chart-title">
+            <span>Accuracy Trend (Last 20)</span>
+            <span class="trend-indicator stable" id="trendIndicator">Stable</span>
+          </div>
+          <canvas class="chart-canvas" id="progressChart"></canvas>
+        </div>
+        <div class="chart-container">
+          <div class="chart-title">Practice Calendar (4 Weeks)</div>
+          <div class="heat-calendar" id="heatCalendar"></div>
+          <div class="heat-labels"><span>4 weeks ago</span><span>Today</span></div>
+        </div>
+      </div>
+      <button class="btn btn-primary" style="width:100%;" onclick="closeProgress()">Done</button>
+    </div>
+  </div>
+
 <script>
 const $ = id => document.getElementById(id);
 const circumference = 2 * Math.PI * 80;
@@ -359,7 +472,9 @@ let state = {
   polyTop: 3, polyBot: 2, polyPhase: 0
 };
 
-let stats = { rounds:0, taps:0, highScore:0, bestAccuracy:0, accuracyHistory:[], perfectRounds:0, streak:0, lastDate:null, dailyStreak:0, lastPracticeDate:null, bestCombo:0, achievements:[], totalPracticeMinutes:0, sessionStart:null };
+let stats = { rounds:0, taps:0, highScore:0, bestAccuracy:0, accuracyHistory:[], perfectRounds:0, streak:0, lastDate:null, dailyStreak:0, lastPracticeDate:null, bestCombo:0, achievements:[], totalPracticeMinutes:0, sessionStart:null, clickSound:'sine', practiceDays:{}, weeklyHistory:[] };
+
+let deferredPrompt = null; // PWA install prompt
 
 // Achievements definition
 const achievements = [
@@ -387,12 +502,78 @@ function initAudio() {
 
 function playClick(freq=1000, vol=0.3) {
   if (!soundEnabled || !audioCtx) return;
-  const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
-  osc.connect(gain); gain.connect(audioCtx.destination);
-  osc.frequency.value = freq; osc.type = 'sine';
-  gain.gain.setValueAtTime(vol, audioCtx.currentTime);
-  gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.05);
-  osc.start(); osc.stop(audioCtx.currentTime + 0.05);
+  const sound = stats.clickSound || 'sine';
+  const t = audioCtx.currentTime;
+
+  if (sound === 'sine') {
+    const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+    osc.connect(gain); gain.connect(audioCtx.destination);
+    osc.frequency.value = freq; osc.type = 'sine';
+    gain.gain.setValueAtTime(vol, t);
+    gain.gain.exponentialRampToValueAtTime(0.01, t + 0.05);
+    osc.start(t); osc.stop(t + 0.05);
+  } else if (sound === 'wood') {
+    // Woodblock - filtered noise with quick decay
+    const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+    const filter = audioCtx.createBiquadFilter();
+    osc.connect(filter); filter.connect(gain); gain.connect(audioCtx.destination);
+    osc.type = 'triangle'; osc.frequency.value = freq * 1.5;
+    filter.type = 'bandpass'; filter.frequency.value = 800; filter.Q.value = 2;
+    gain.gain.setValueAtTime(vol * 1.2, t);
+    gain.gain.exponentialRampToValueAtTime(0.01, t + 0.03);
+    osc.start(t); osc.stop(t + 0.03);
+  } else if (sound === 'hihat') {
+    // Hi-hat - noise burst
+    const bufferSize = audioCtx.sampleRate * 0.05;
+    const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+    const data = buffer.getChannelData(0);
+    for (let i = 0; i < bufferSize; i++) data[i] = Math.random() * 2 - 1;
+    const noise = audioCtx.createBufferSource();
+    const filter = audioCtx.createBiquadFilter(), gain = audioCtx.createGain();
+    noise.buffer = buffer;
+    noise.connect(filter); filter.connect(gain); gain.connect(audioCtx.destination);
+    filter.type = 'highpass'; filter.frequency.value = 7000;
+    gain.gain.setValueAtTime(vol * 0.5, t);
+    gain.gain.exponentialRampToValueAtTime(0.01, t + 0.05);
+    noise.start(t); noise.stop(t + 0.05);
+  } else if (sound === 'cowbell') {
+    // Cowbell - two detuned oscillators
+    [freq * 1.5, freq * 2].forEach((f, i) => {
+      const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+      osc.connect(gain); gain.connect(audioCtx.destination);
+      osc.type = 'square'; osc.frequency.value = f;
+      gain.gain.setValueAtTime(vol * 0.4, t);
+      gain.gain.exponentialRampToValueAtTime(0.01, t + 0.08);
+      osc.start(t); osc.stop(t + 0.08);
+    });
+  } else if (sound === 'rim') {
+    // Rimshot - short attack
+    const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+    osc.connect(gain); gain.connect(audioCtx.destination);
+    osc.type = 'triangle'; osc.frequency.value = freq * 2;
+    gain.gain.setValueAtTime(vol * 1.5, t);
+    gain.gain.exponentialRampToValueAtTime(0.01, t + 0.02);
+    osc.start(t); osc.stop(t + 0.02);
+  } else if (sound === 'blip') {
+    // Blip - frequency sweep
+    const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+    osc.connect(gain); gain.connect(audioCtx.destination);
+    osc.type = 'sine'; osc.frequency.setValueAtTime(freq * 1.5, t);
+    osc.frequency.exponentialRampToValueAtTime(freq * 0.5, t + 0.04);
+    gain.gain.setValueAtTime(vol, t);
+    gain.gain.exponentialRampToValueAtTime(0.01, t + 0.04);
+    osc.start(t); osc.stop(t + 0.04);
+  }
+}
+
+function setClickSound(sound) {
+  stats.clickSound = sound;
+  document.querySelectorAll('#soundOptions .sound-option').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.sound === sound);
+  });
+  saveStats();
+  initAudio();
+  playClick(1000, 0.4); // Preview sound
 }
 
 function playSuccess() { [660,880,1100].forEach((f,i) => setTimeout(() => playClick(f,0.2), i*60)); }
@@ -409,13 +590,14 @@ function flashVisual(color) {
 function toggleSound() {
   soundEnabled = !soundEnabled;
   $('soundToggle')?.classList.toggle('on', soundEnabled);
-  $('soundBtn')?.classList.toggle('active', soundEnabled);
+  $('settingsSoundToggle')?.classList.toggle('on', soundEnabled);
   saveStats();
 }
 
 function toggleVisual() {
   visualEnabled = !visualEnabled;
   $('visualToggle')?.classList.toggle('on', visualEnabled);
+  $('settingsVisualToggle')?.classList.toggle('on', visualEnabled);
   saveStats();
 }
 
@@ -424,7 +606,14 @@ function loadStats() {
   if (saved) { stats = {...stats, ...JSON.parse(saved)}; soundEnabled = stats.soundEnabled !== false; visualEnabled = stats.visualEnabled !== false; }
   $('soundToggle')?.classList.toggle('on', soundEnabled);
   $('visualToggle')?.classList.toggle('on', visualEnabled);
-  $('soundBtn')?.classList.toggle('active', soundEnabled);
+  $('settingsSoundToggle')?.classList.toggle('on', soundEnabled);
+  $('settingsVisualToggle')?.classList.toggle('on', visualEnabled);
+  // Load click sound selection
+  if (stats.clickSound) {
+    document.querySelectorAll('#soundOptions .sound-option').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.sound === stats.clickSound);
+    });
+  }
   updateDailyStreak();
   updateStreakDisplay();
   stats.sessionStart = Date.now();
@@ -480,6 +669,9 @@ function recordPractice() {
     stats.lastPracticeDate = today;
     checkAchievements();
   }
+  // Track practice days for heat calendar
+  if (!stats.practiceDays) stats.practiceDays = {};
+  stats.practiceDays[today] = (stats.practiceDays[today] || 0) + 1;
   updateStreakDisplay();
 }
 
@@ -564,6 +756,211 @@ function handleKeydown(e) {
       handleTap(e);
     }
   }
+}
+
+// Settings
+function showSettings() {
+  $('settingsSoundToggle')?.classList.toggle('on', soundEnabled);
+  $('settingsVisualToggle')?.classList.toggle('on', visualEnabled);
+  // Show install banner if available
+  if (deferredPrompt) {
+    $('installBanner').classList.add('show');
+  }
+  $('settingsOverlay').classList.add('show');
+}
+
+function closeSettings() {
+  $('settingsOverlay').classList.remove('show');
+}
+
+// Progress Chart
+function showProgress() {
+  updateWeeklySummary();
+  drawProgressChart();
+  drawHeatCalendar();
+  $('progressOverlay').classList.add('show');
+}
+
+function closeProgress() {
+  $('progressOverlay').classList.remove('show');
+}
+
+function updateWeeklySummary() {
+  const history = stats.accuracyHistory || [];
+  const recent = history.slice(-20);
+  const weekRounds = Math.min(history.length, 50);
+  const weekAvg = recent.length ? Math.round(recent.reduce((a,b) => a+b, 0) / recent.length) : 0;
+  const weekBest = recent.length ? Math.round(Math.max(...recent)) : 0;
+
+  $('weekRounds').textContent = weekRounds;
+  $('weekAvg').textContent = weekAvg + '%';
+  $('weekBest').textContent = weekBest + '%';
+
+  // Calculate trend
+  const trend = $('trendIndicator');
+  if (recent.length >= 10) {
+    const firstHalf = recent.slice(0, Math.floor(recent.length/2));
+    const secondHalf = recent.slice(Math.floor(recent.length/2));
+    const firstAvg = firstHalf.reduce((a,b) => a+b, 0) / firstHalf.length;
+    const secondAvg = secondHalf.reduce((a,b) => a+b, 0) / secondHalf.length;
+    const diff = secondAvg - firstAvg;
+    if (diff > 3) {
+      trend.textContent = '↑ Improving';
+      trend.className = 'trend-indicator up';
+    } else if (diff < -3) {
+      trend.textContent = '↓ Declining';
+      trend.className = 'trend-indicator down';
+    } else {
+      trend.textContent = '→ Stable';
+      trend.className = 'trend-indicator stable';
+    }
+  } else {
+    trend.textContent = 'Need more data';
+    trend.className = 'trend-indicator stable';
+  }
+}
+
+function drawProgressChart() {
+  const canvas = $('progressChart');
+  const ctx = canvas.getContext('2d');
+  const dpr = window.devicePixelRatio || 1;
+  const rect = canvas.getBoundingClientRect();
+
+  canvas.width = rect.width * dpr;
+  canvas.height = rect.height * dpr;
+  ctx.scale(dpr, dpr);
+
+  const w = rect.width, h = rect.height;
+  const history = (stats.accuracyHistory || []).slice(-20);
+
+  ctx.clearRect(0, 0, w, h);
+
+  if (history.length < 2) {
+    ctx.fillStyle = '#98989f';
+    ctx.font = '12px Inter, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('Complete more rounds to see your progress', w/2, h/2);
+    return;
+  }
+
+  const padding = { top: 10, right: 10, bottom: 20, left: 30 };
+  const chartW = w - padding.left - padding.right;
+  const chartH = h - padding.top - padding.bottom;
+
+  // Draw grid lines
+  ctx.strokeStyle = '#2c2c2e';
+  ctx.lineWidth = 1;
+  [0, 25, 50, 75, 100].forEach(pct => {
+    const y = padding.top + chartH - (pct / 100) * chartH;
+    ctx.beginPath();
+    ctx.moveTo(padding.left, y);
+    ctx.lineTo(w - padding.right, y);
+    ctx.stroke();
+  });
+
+  // Draw axis labels
+  ctx.fillStyle = '#48484a';
+  ctx.font = '9px Inter, sans-serif';
+  ctx.textAlign = 'right';
+  [0, 50, 100].forEach(pct => {
+    const y = padding.top + chartH - (pct / 100) * chartH;
+    ctx.fillText(pct + '%', padding.left - 5, y + 3);
+  });
+
+  // Draw line chart
+  const xStep = chartW / (history.length - 1);
+  ctx.beginPath();
+  ctx.strokeStyle = '#ff9f0a';
+  ctx.lineWidth = 2;
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+
+  history.forEach((val, i) => {
+    const x = padding.left + i * xStep;
+    const y = padding.top + chartH - (val / 100) * chartH;
+    if (i === 0) ctx.moveTo(x, y);
+    else ctx.lineTo(x, y);
+  });
+  ctx.stroke();
+
+  // Draw gradient fill
+  const gradient = ctx.createLinearGradient(0, padding.top, 0, h - padding.bottom);
+  gradient.addColorStop(0, 'rgba(255, 159, 10, 0.3)');
+  gradient.addColorStop(1, 'rgba(255, 159, 10, 0)');
+
+  ctx.beginPath();
+  history.forEach((val, i) => {
+    const x = padding.left + i * xStep;
+    const y = padding.top + chartH - (val / 100) * chartH;
+    if (i === 0) ctx.moveTo(x, y);
+    else ctx.lineTo(x, y);
+  });
+  ctx.lineTo(padding.left + (history.length - 1) * xStep, h - padding.bottom);
+  ctx.lineTo(padding.left, h - padding.bottom);
+  ctx.closePath();
+  ctx.fillStyle = gradient;
+  ctx.fill();
+
+  // Draw data points
+  ctx.fillStyle = '#ff9f0a';
+  history.forEach((val, i) => {
+    const x = padding.left + i * xStep;
+    const y = padding.top + chartH - (val / 100) * chartH;
+    ctx.beginPath();
+    ctx.arc(x, y, 3, 0, Math.PI * 2);
+    ctx.fill();
+  });
+}
+
+function drawHeatCalendar() {
+  const container = $('heatCalendar');
+  container.innerHTML = '';
+
+  const today = new Date();
+  const days = [];
+
+  // Generate last 28 days
+  for (let i = 27; i >= 0; i--) {
+    const date = new Date(today);
+    date.setDate(date.getDate() - i);
+    const dateStr = date.toDateString();
+    const rounds = stats.practiceDays?.[dateStr] || 0;
+    days.push({ date, dateStr, rounds, isToday: i === 0 });
+  }
+
+  days.forEach(day => {
+    const el = document.createElement('div');
+    let level = '';
+    if (day.rounds >= 20) level = 'l4';
+    else if (day.rounds >= 10) level = 'l3';
+    else if (day.rounds >= 5) level = 'l2';
+    else if (day.rounds >= 1) level = 'l1';
+    el.className = 'heat-day ' + level + (day.isToday ? ' today' : '');
+    el.title = day.date.toLocaleDateString() + ': ' + day.rounds + ' rounds';
+    container.appendChild(el);
+  });
+}
+
+// PWA Install
+function setupPWA() {
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+  });
+
+  // Register service worker
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js').catch(() => {});
+  }
+}
+
+function installPWA() {
+  if (!deferredPrompt) return;
+  deferredPrompt.prompt();
+  deferredPrompt.userChoice.then((result) => {
+    deferredPrompt = null;
+    $('installBanner').classList.remove('show');
+  });
 }
 
 function setMusicalMode(m) {
@@ -907,6 +1304,7 @@ function startGame() { initAudio(); $('welcomeOverlay').classList.remove('show')
 
 function init() {
   loadStats();
+  setupPWA();
   $('progressRing').style.strokeDasharray = circumference;
   $('progressRing').style.strokeDashoffset = circumference;
   $('tapButton').addEventListener('touchstart', handleTap, {passive: false});
