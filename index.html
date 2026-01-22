@@ -128,15 +128,57 @@
     .visual-flash { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: var(--amber); opacity: 0; pointer-events: none; z-index: 50; }
     .instructions { background: var(--surface); border-radius: 12px; padding: 12px; margin: 12px 0; font-size: 0.8rem; color: var(--text-secondary); line-height: 1.5; text-align: left; }
     .instructions strong { color: var(--text); }
+    /* Streak Display */
+    .streak-display { display: flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 20px; background: linear-gradient(135deg, rgba(255,159,10,0.15), rgba(255,55,95,0.15)); }
+    .streak-display.active { background: linear-gradient(135deg, rgba(255,159,10,0.3), rgba(255,55,95,0.3)); animation: streakPulse 0.5s ease; }
+    @keyframes streakPulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+    .streak-icon { font-size: 1rem; }
+    .streak-count { font-size: 0.9rem; font-weight: 700; color: var(--amber); }
+    .streak-label { font-size: 0.65rem; color: var(--text-secondary); }
+    .daily-streak { display: flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: 16px; background: rgba(48,209,88,0.15); }
+    .daily-streak .streak-icon { color: var(--green); }
+    .daily-streak .streak-count { color: var(--green); font-size: 0.85rem; }
+    /* Achievements */
+    .achievements-btn { width: 44px; height: 44px; border-radius: 22px; border: none; background: var(--surface); color: var(--text-secondary); display: flex; align-items: center; justify-content: center; cursor: pointer; position: relative; }
+    .achievements-btn:active { background: var(--surface-elevated); transform: scale(0.95); }
+    .achievements-btn.has-new::after { content: ''; position: absolute; top: 8px; right: 8px; width: 8px; height: 8px; border-radius: 50%; background: var(--pink); }
+    .achievements-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 16px 0; max-height: 300px; overflow-y: auto; }
+    .achievement-card { background: var(--surface); padding: 12px 8px; border-radius: 12px; text-align: center; opacity: 0.4; transition: all 0.3s; }
+    .achievement-card.unlocked { opacity: 1; background: linear-gradient(135deg, var(--surface), var(--surface-elevated)); }
+    .achievement-card.new { animation: achievementUnlock 0.6s ease; }
+    @keyframes achievementUnlock { 0% { transform: scale(0.8); opacity: 0; } 50% { transform: scale(1.1); } 100% { transform: scale(1); opacity: 1; } }
+    .achievement-icon { font-size: 1.8rem; margin-bottom: 4px; }
+    .achievement-name { font-size: 0.65rem; font-weight: 600; color: var(--text); margin-bottom: 2px; }
+    .achievement-desc { font-size: 0.55rem; color: var(--text-tertiary); line-height: 1.3; }
+    .achievement-card.unlocked .achievement-desc { color: var(--text-secondary); }
+    .achievement-toast { position: fixed; top: 80px; left: 50%; transform: translateX(-50%) translateY(-20px); padding: 12px 20px; border-radius: 14px; background: linear-gradient(135deg, var(--purple), var(--pink)); color: #fff; font-weight: 600; font-size: 0.9rem; opacity: 0; pointer-events: none; transition: all 0.4s; z-index: 250; display: flex; align-items: center; gap: 8px; box-shadow: 0 4px 20px rgba(191,90,242,0.4); }
+    .achievement-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .achievement-toast .ach-icon { font-size: 1.3rem; }
+    /* Keyboard hint */
+    .keyboard-hint { font-size: 0.7rem; color: var(--text-tertiary); margin-top: 8px; }
+    .keyboard-hint kbd { background: var(--surface-elevated); padding: 2px 6px; border-radius: 4px; font-family: inherit; }
   </style>
 </head>
 <body>
   <div class="app">
     <div class="top-bar">
-      <span class="mode-label" id="modeLabel">Challenge</span>
+      <div style="display: flex; align-items: center; gap: 10px;">
+        <span class="mode-label" id="modeLabel">Challenge</span>
+        <div class="streak-display" id="streakDisplay">
+          <span class="streak-icon">&#128293;</span>
+          <span class="streak-count" id="comboCount">0</span>
+        </div>
+        <div class="daily-streak" id="dailyStreak">
+          <span class="streak-icon">&#9889;</span>
+          <span class="streak-count" id="dailyCount">0</span>
+        </div>
+      </div>
       <div class="top-icons">
         <button class="icon-btn" id="soundBtn" onclick="toggleSound()">
           <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
+        </button>
+        <button class="achievements-btn" id="achievementsBtn" onclick="showAchievements()">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
         </button>
         <button class="icon-btn" onclick="showStats()">
           <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
@@ -217,6 +259,7 @@
           <span class="subdiv-indicator" id="subdivInd"></span>
         </button>
       </div>
+      <div class="keyboard-hint" id="keyboardHint">or press <kbd>Space</kbd></div>
     </div>
 
     <div class="live-stats">
@@ -281,6 +324,20 @@
     </div>
   </div>
 
+  <div class="overlay" id="achievementsOverlay">
+    <div class="overlay-content">
+      <div class="overlay-title">Achievements</div>
+      <div class="overlay-subtitle" id="achievementProgress">0/12 Unlocked</div>
+      <div class="achievements-grid" id="achievementsGrid"></div>
+      <button class="btn btn-primary" style="width:100%;" onclick="closeAchievements()">Done</button>
+    </div>
+  </div>
+
+  <div class="achievement-toast" id="achievementToast">
+    <span class="ach-icon"></span>
+    <span class="ach-text"></span>
+  </div>
+
 <script>
 const $ = id => document.getElementById(id);
 const circumference = 2 * Math.PI * 80;
@@ -302,7 +359,26 @@ let state = {
   polyTop: 3, polyBot: 2, polyPhase: 0
 };
 
-let stats = { rounds:0, taps:0, highScore:0, bestAccuracy:0, accuracyHistory:[], perfectRounds:0, streak:0, lastDate:null };
+let stats = { rounds:0, taps:0, highScore:0, bestAccuracy:0, accuracyHistory:[], perfectRounds:0, streak:0, lastDate:null, dailyStreak:0, lastPracticeDate:null, bestCombo:0, achievements:[], totalPracticeMinutes:0, sessionStart:null };
+
+// Achievements definition
+const achievements = [
+  { id: 'first_tap', name: 'First Beat', desc: 'Complete your first round', icon: '&#127926;', check: s => s.rounds >= 1 },
+  { id: 'tap_100', name: 'Tap Master', desc: 'Reach 100 total taps', icon: '&#128170;', check: s => s.taps >= 100 },
+  { id: 'tap_1000', name: 'Rhythm Machine', desc: 'Reach 1000 total taps', icon: '&#129302;', check: s => s.taps >= 1000 },
+  { id: 'perfect_1', name: 'Pitch Perfect', desc: 'Get your first perfect round', icon: '&#11088;', check: s => s.perfectRounds >= 1 },
+  { id: 'perfect_10', name: 'Perfectionist', desc: 'Get 10 perfect rounds', icon: '&#127942;', check: s => s.perfectRounds >= 10 },
+  { id: 'perfect_50', name: 'Flawless', desc: 'Get 50 perfect rounds', icon: '&#128142;', check: s => s.perfectRounds >= 50 },
+  { id: 'combo_3', name: 'Hat Trick', desc: 'Get a 3x combo streak', icon: '&#128293;', check: s => s.bestCombo >= 3 },
+  { id: 'combo_5', name: 'On Fire', desc: 'Get a 5x combo streak', icon: '&#127775;', check: s => s.bestCombo >= 5 },
+  { id: 'combo_10', name: 'Unstoppable', desc: 'Get a 10x combo streak', icon: '&#9889;', check: s => s.bestCombo >= 10 },
+  { id: 'daily_3', name: 'Dedicated', desc: 'Practice 3 days in a row', icon: '&#128197;', check: s => s.dailyStreak >= 3 },
+  { id: 'daily_7', name: 'Weekly Warrior', desc: 'Practice 7 days in a row', icon: '&#127895;', check: s => s.dailyStreak >= 7 },
+  { id: 'high_5000', name: 'High Scorer', desc: 'Score 5000+ in Challenge', icon: '&#127881;', check: s => s.highScore >= 5000 }
+];
+
+let currentCombo = 0;
+let newAchievements = [];
 
 function initAudio() {
   if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
@@ -349,6 +425,9 @@ function loadStats() {
   $('soundToggle')?.classList.toggle('on', soundEnabled);
   $('visualToggle')?.classList.toggle('on', visualEnabled);
   $('soundBtn')?.classList.toggle('active', soundEnabled);
+  updateDailyStreak();
+  updateStreakDisplay();
+  stats.sessionStart = Date.now();
 }
 
 function saveStats() {
@@ -367,7 +446,125 @@ function showStats() {
   $('statsOverlay').classList.add('show');
 }
 function closeStats() { $('statsOverlay').classList.remove('show'); }
-function resetStats() { if(confirm('Reset all?')) { stats = {rounds:0,taps:0,highScore:0,bestAccuracy:0,accuracyHistory:[],perfectRounds:0,streak:0,lastDate:null,soundEnabled,visualEnabled}; saveStats(); showStats(); } }
+function resetStats() { if(confirm('Reset all?')) { stats = {rounds:0,taps:0,highScore:0,bestAccuracy:0,accuracyHistory:[],perfectRounds:0,streak:0,lastDate:null,soundEnabled,visualEnabled,dailyStreak:0,lastPracticeDate:null,bestCombo:0,achievements:[],totalPracticeMinutes:0,sessionStart:Date.now()}; currentCombo=0; saveStats(); showStats(); updateStreakDisplay(); } }
+
+// Daily streak tracking
+function updateDailyStreak() {
+  const today = new Date().toDateString();
+  const lastDate = stats.lastPracticeDate;
+
+  if (!lastDate) {
+    stats.dailyStreak = 0;
+  } else if (lastDate === today) {
+    // Already practiced today, streak maintained
+  } else {
+    const yesterday = new Date(Date.now() - 86400000).toDateString();
+    if (lastDate === yesterday) {
+      // Practiced yesterday, streak continues
+    } else {
+      // Streak broken
+      stats.dailyStreak = 0;
+    }
+  }
+}
+
+function recordPractice() {
+  const today = new Date().toDateString();
+  if (stats.lastPracticeDate !== today) {
+    const yesterday = new Date(Date.now() - 86400000).toDateString();
+    if (stats.lastPracticeDate === yesterday || !stats.lastPracticeDate) {
+      stats.dailyStreak++;
+    } else {
+      stats.dailyStreak = 1;
+    }
+    stats.lastPracticeDate = today;
+    checkAchievements();
+  }
+  updateStreakDisplay();
+}
+
+function updateStreakDisplay() {
+  $('comboCount').textContent = currentCombo;
+  $('dailyCount').textContent = stats.dailyStreak;
+  $('streakDisplay').classList.toggle('active', currentCombo >= 3);
+}
+
+// Combo system
+function updateCombo(isGood) {
+  if (isGood) {
+    currentCombo++;
+    if (currentCombo > stats.bestCombo) {
+      stats.bestCombo = currentCombo;
+    }
+    $('streakDisplay').classList.remove('active');
+    void $('streakDisplay').offsetWidth;
+    $('streakDisplay').classList.add('active');
+  } else {
+    currentCombo = 0;
+  }
+  updateStreakDisplay();
+  checkAchievements();
+}
+
+// Achievements
+function checkAchievements() {
+  newAchievements = [];
+  achievements.forEach(ach => {
+    if (!stats.achievements.includes(ach.id) && ach.check(stats)) {
+      stats.achievements.push(ach.id);
+      newAchievements.push(ach);
+    }
+  });
+
+  if (newAchievements.length > 0) {
+    saveStats();
+    showAchievementToast(newAchievements[0]);
+    $('achievementsBtn').classList.add('has-new');
+  }
+}
+
+function showAchievementToast(ach) {
+  const toast = $('achievementToast');
+  toast.querySelector('.ach-icon').innerHTML = ach.icon;
+  toast.querySelector('.ach-text').textContent = ach.name + ' Unlocked!';
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 3000);
+}
+
+function showAchievements() {
+  const grid = $('achievementsGrid');
+  grid.innerHTML = '';
+
+  achievements.forEach(ach => {
+    const unlocked = stats.achievements.includes(ach.id);
+    const isNew = newAchievements.some(a => a.id === ach.id);
+    const card = document.createElement('div');
+    card.className = 'achievement-card' + (unlocked ? ' unlocked' : '') + (isNew ? ' new' : '');
+    card.innerHTML = `<div class="achievement-icon">${ach.icon}</div><div class="achievement-name">${ach.name}</div><div class="achievement-desc">${ach.desc}</div>`;
+    grid.appendChild(card);
+  });
+
+  $('achievementProgress').textContent = stats.achievements.length + '/' + achievements.length + ' Unlocked';
+  $('achievementsOverlay').classList.add('show');
+  $('achievementsBtn').classList.remove('has-new');
+  newAchievements = [];
+}
+
+function closeAchievements() {
+  $('achievementsOverlay').classList.remove('show');
+}
+
+// Keyboard support
+function handleKeydown(e) {
+  if (e.code === 'Space' && !e.repeat) {
+    e.preventDefault();
+    // Check if any overlay is open
+    const overlays = document.querySelectorAll('.overlay.show');
+    if (overlays.length === 0) {
+      handleTap(e);
+    }
+  }
+}
 
 function setMusicalMode(m) {
   state.musicalMode = m;
@@ -539,29 +736,36 @@ function handleTap(e) {
 
 function completeRound() {
   state.isPlaying = false; stopMetronome();
-  
+
   const userBpm = calculateBpm();
   let target = state.targetBpm;
   if (state.musicalMode === 'tempo') target = Math.round((state.startBpm + state.endBpm) / 2);
-  
+
   const diff = Math.abs(userBpm - target);
   const accuracy = Math.max(0, 100 - (diff / target) * 100);
   const score = Math.round(accuracy * 10);
-  
+
   state.totalScore += score; state.levelScores.push(accuracy); stats.rounds++;
   stats.accuracyHistory.push(accuracy);
   if (stats.accuracyHistory.length > 100) stats.accuracyHistory.shift();
   if (accuracy > stats.bestAccuracy) stats.bestAccuracy = accuracy;
   if (accuracy >= 95) { state.perfectCount++; stats.perfectRounds++; }
   if (state.mode === 'challenge' && state.totalScore > stats.highScore) stats.highScore = state.totalScore;
+
+  // Update combo and record practice
+  const isGoodRound = accuracy >= 75;
+  updateCombo(isGoodRound);
+  recordPractice();
+  checkAchievements();
   saveStats();
-  
+
   const toast = $('feedbackToast');
-  if (accuracy >= 95) { toast.className = 'feedback-toast perfect'; toast.textContent = 'PERFECT! +' + score; playSuccess(); }
-  else if (accuracy >= 75) { toast.className = 'feedback-toast good'; toast.textContent = 'GOOD +' + score; playSuccess(); }
+  let comboText = currentCombo >= 2 ? ' (' + currentCombo + 'x)' : '';
+  if (accuracy >= 95) { toast.className = 'feedback-toast perfect'; toast.textContent = 'PERFECT! +' + score + comboText; playSuccess(); }
+  else if (accuracy >= 75) { toast.className = 'feedback-toast good'; toast.textContent = 'GOOD +' + score + comboText; playSuccess(); }
   else { toast.className = 'feedback-toast off'; toast.textContent = 'OFF +' + score; playFail(); }
   toast.classList.add('show'); setTimeout(() => toast.classList.remove('show'), 1200);
-  
+
   $('liveScore').textContent = state.totalScore;
   $('tapLabel').textContent = 'OK'; $('tapCount').textContent = '';
 }
@@ -708,7 +912,13 @@ function init() {
   $('tapButton').addEventListener('touchstart', handleTap, {passive: false});
   $('tapButton').addEventListener('mousedown', handleTap);
   document.addEventListener('touchmove', e => { if (!e.target.closest('.overlay')) e.preventDefault(); }, {passive: false});
+  document.addEventListener('keydown', handleKeydown);
   updateBeatIndicator(); updatePolyDisplay();
+
+  // Hide keyboard hint on touch devices
+  if ('ontouchstart' in window) {
+    $('keyboardHint').style.display = 'none';
+  }
 }
 
 init();
