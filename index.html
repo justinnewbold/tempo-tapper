@@ -6,6 +6,9 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="theme-color" content="#000000">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/svg+xml" href="icon.svg">
+  <link rel="apple-touch-icon" href="icon.svg">
   <title>Tempo Tapper</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -128,17 +131,220 @@
     .visual-flash { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: var(--amber); opacity: 0; pointer-events: none; z-index: 50; }
     .instructions { background: var(--surface); border-radius: 12px; padding: 12px; margin: 12px 0; font-size: 0.8rem; color: var(--text-secondary); line-height: 1.5; text-align: left; }
     .instructions strong { color: var(--text); }
+    /* Streak Display */
+    .streak-display { display: flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 20px; background: linear-gradient(135deg, rgba(255,159,10,0.15), rgba(255,55,95,0.15)); }
+    .streak-display.active { background: linear-gradient(135deg, rgba(255,159,10,0.3), rgba(255,55,95,0.3)); animation: streakPulse 0.5s ease; }
+    @keyframes streakPulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+    .streak-icon { font-size: 1rem; }
+    .streak-count { font-size: 0.9rem; font-weight: 700; color: var(--amber); }
+    .streak-label { font-size: 0.65rem; color: var(--text-secondary); }
+    .daily-streak { display: flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: 16px; background: rgba(48,209,88,0.15); }
+    .daily-streak .streak-icon { color: var(--green); }
+    .daily-streak .streak-count { color: var(--green); font-size: 0.85rem; }
+    /* Achievements */
+    .achievements-btn { width: 44px; height: 44px; border-radius: 22px; border: none; background: var(--surface); color: var(--text-secondary); display: flex; align-items: center; justify-content: center; cursor: pointer; position: relative; }
+    .achievements-btn:active { background: var(--surface-elevated); transform: scale(0.95); }
+    .achievements-btn.has-new::after { content: ''; position: absolute; top: 8px; right: 8px; width: 8px; height: 8px; border-radius: 50%; background: var(--pink); }
+    .achievements-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 16px 0; max-height: 300px; overflow-y: auto; }
+    .achievement-card { background: var(--surface); padding: 12px 8px; border-radius: 12px; text-align: center; opacity: 0.4; transition: all 0.3s; }
+    .achievement-card.unlocked { opacity: 1; background: linear-gradient(135deg, var(--surface), var(--surface-elevated)); }
+    .achievement-card.new { animation: achievementUnlock 0.6s ease; }
+    @keyframes achievementUnlock { 0% { transform: scale(0.8); opacity: 0; } 50% { transform: scale(1.1); } 100% { transform: scale(1); opacity: 1; } }
+    .achievement-icon { font-size: 1.8rem; margin-bottom: 4px; }
+    .achievement-name { font-size: 0.65rem; font-weight: 600; color: var(--text); margin-bottom: 2px; }
+    .achievement-desc { font-size: 0.55rem; color: var(--text-tertiary); line-height: 1.3; }
+    .achievement-card.unlocked .achievement-desc { color: var(--text-secondary); }
+    .achievement-toast { position: fixed; top: 80px; left: 50%; transform: translateX(-50%) translateY(-20px); padding: 12px 20px; border-radius: 14px; background: linear-gradient(135deg, var(--purple), var(--pink)); color: #fff; font-weight: 600; font-size: 0.9rem; opacity: 0; pointer-events: none; transition: all 0.4s; z-index: 250; display: flex; align-items: center; gap: 8px; box-shadow: 0 4px 20px rgba(191,90,242,0.4); }
+    .achievement-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .achievement-toast .ach-icon { font-size: 1.3rem; }
+    /* Keyboard hint */
+    .keyboard-hint { font-size: 0.7rem; color: var(--text-tertiary); margin-top: 8px; }
+    .keyboard-hint kbd { background: var(--surface-elevated); padding: 2px 6px; border-radius: 4px; font-family: inherit; }
+    /* Settings / Sound Selection */
+    .settings-section { margin: 16px 0; text-align: left; }
+    .settings-section-title { font-size: 0.75rem; font-weight: 600; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 10px; }
+    .sound-options { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .sound-option { padding: 12px 8px; border-radius: 12px; border: 2px solid var(--surface-elevated); background: var(--surface); color: var(--text-secondary); font-size: 0.75rem; font-weight: 600; cursor: pointer; text-align: center; transition: all 0.2s; }
+    .sound-option:active { transform: scale(0.95); }
+    .sound-option.active { border-color: var(--amber); color: var(--amber); background: rgba(255, 159, 10, 0.1); }
+    .sound-option-icon { font-size: 1.4rem; margin-bottom: 4px; display: block; }
+    /* Progress Chart */
+    .progress-section { margin: 16px 0; }
+    .chart-container { background: var(--surface); border-radius: 12px; padding: 16px; margin-bottom: 12px; }
+    .chart-title { font-size: 0.75rem; font-weight: 600; color: var(--text-secondary); margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; }
+    .chart-canvas { width: 100%; height: 120px; }
+    .trend-indicator { font-size: 0.7rem; padding: 4px 8px; border-radius: 10px; }
+    .trend-indicator.up { background: rgba(48, 209, 88, 0.2); color: var(--green); }
+    .trend-indicator.down { background: rgba(255, 69, 58, 0.2); color: var(--red); }
+    .trend-indicator.stable { background: rgba(255, 159, 10, 0.2); color: var(--amber); }
+    .weekly-summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+    .summary-item { background: var(--surface); padding: 12px; border-radius: 10px; text-align: center; }
+    .summary-value { font-size: 1.2rem; font-weight: 700; color: var(--text); }
+    .summary-label { font-size: 0.6rem; color: var(--text-tertiary); text-transform: uppercase; margin-top: 2px; }
+    .heat-calendar { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+    .heat-day { aspect-ratio: 1; border-radius: 4px; background: var(--surface); position: relative; }
+    .heat-day.l1 { background: rgba(48, 209, 88, 0.2); }
+    .heat-day.l2 { background: rgba(48, 209, 88, 0.4); }
+    .heat-day.l3 { background: rgba(48, 209, 88, 0.6); }
+    .heat-day.l4 { background: rgba(48, 209, 88, 0.8); }
+    .heat-day.today { box-shadow: inset 0 0 0 2px var(--amber); }
+    .heat-labels { display: flex; justify-content: space-between; font-size: 0.55rem; color: var(--text-tertiary); margin-top: 4px; padding: 0 2px; }
+    /* PWA Install Banner */
+    .install-banner { display: none; background: linear-gradient(135deg, var(--surface), var(--surface-elevated)); border-radius: 12px; padding: 12px 16px; margin: 12px 0; align-items: center; gap: 12px; }
+    .install-banner.show { display: flex; }
+    .install-banner-text { flex: 1; }
+    .install-banner-title { font-size: 0.85rem; font-weight: 600; color: var(--text); }
+    .install-banner-desc { font-size: 0.7rem; color: var(--text-secondary); }
+    .install-btn { padding: 8px 16px; border-radius: 8px; border: none; background: var(--amber); color: #000; font-size: 0.75rem; font-weight: 600; cursor: pointer; }
+    /* Metronome Mode */
+    .metronome-controls { display: none; flex-direction: column; align-items: center; gap: 12px; margin: 10px 0; }
+    .metronome-controls.show { display: flex; }
+    .metronome-bpm-control { display: flex; align-items: center; gap: 16px; }
+    .metronome-bpm { font-size: 3rem; font-weight: 800; color: var(--amber); min-width: 100px; text-align: center; }
+    .metronome-beat-dots { display: flex; gap: 10px; margin: 8px 0; }
+    .metronome-dot { width: 20px; height: 20px; border-radius: 50%; background: var(--surface-elevated); transition: all 0.1s; }
+    .metronome-dot.active { background: var(--amber); transform: scale(1.3); }
+    .metronome-dot.downbeat.active { background: var(--pink); }
+    .play-metronome-btn { width: 70px; height: 70px; border-radius: 50%; border: none; background: var(--green); color: #000; font-size: 1.5rem; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 15px rgba(48,209,88,0.3); }
+    .play-metronome-btn.playing { background: var(--red); box-shadow: 0 4px 15px rgba(255,69,58,0.3); }
+    .play-metronome-btn:active { transform: scale(0.95); }
+    /* Coaching Insights */
+    .insight-card { background: linear-gradient(135deg, var(--surface), var(--surface-elevated)); border-radius: 12px; padding: 14px; margin: 12px 0; text-align: left; }
+    .insight-header { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+    .insight-icon { font-size: 1.3rem; }
+    .insight-title { font-size: 0.85rem; font-weight: 600; color: var(--text); }
+    .insight-text { font-size: 0.75rem; color: var(--text-secondary); line-height: 1.4; }
+    .insight-tip { font-size: 0.7rem; color: var(--cyan); margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--surface); }
+    /* Share Card */
+    .share-card { background: linear-gradient(135deg, #1a1a1a, #2a2a2a); border-radius: 16px; padding: 20px; margin: 16px 0; border: 1px solid var(--surface-elevated); }
+    .share-card-header { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+    .share-card-logo { width: 36px; height: 36px; border-radius: 8px; background: var(--amber); display: flex; align-items: center; justify-content: center; font-size: 1.2rem; }
+    .share-card-title { font-size: 1rem; font-weight: 700; }
+    .share-card-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 12px 0; }
+    .share-stat { text-align: center; padding: 10px; background: rgba(255,255,255,0.05); border-radius: 8px; }
+    .share-stat-value { font-size: 1.4rem; font-weight: 700; color: var(--amber); }
+    .share-stat-label { font-size: 0.6rem; color: var(--text-secondary); text-transform: uppercase; }
+    .share-buttons { display: flex; gap: 8px; margin-top: 12px; }
+    .share-btn { flex: 1; padding: 10px; border-radius: 10px; border: none; font-size: 0.75rem; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; }
+    .share-btn.copy { background: var(--surface); color: var(--text); }
+    .share-btn.twitter { background: #1da1f2; color: #fff; }
+    .share-btn:active { transform: scale(0.97); }
+    .copied-toast { position: fixed; bottom: 100px; left: 50%; transform: translateX(-50%) translateY(20px); padding: 10px 20px; border-radius: 10px; background: var(--green); color: #000; font-weight: 600; font-size: 0.85rem; opacity: 0; pointer-events: none; transition: all 0.3s; z-index: 300; }
+    .copied-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    /* Tap-to-Set BPM */
+    .tap-tempo-btn { padding: 10px 16px; border-radius: 10px; border: 2px solid var(--cyan); background: transparent; color: var(--cyan); font-size: 0.75rem; font-weight: 600; cursor: pointer; margin-top: 8px; transition: all 0.2s; }
+    .tap-tempo-btn:active { background: var(--cyan); color: #000; }
+    .tap-tempo-btn.listening { background: var(--cyan); color: #000; animation: tapListen 0.5s infinite alternate; }
+    @keyframes tapListen { from { opacity: 1; } to { opacity: 0.7; } }
+    .tap-tempo-hint { font-size: 0.65rem; color: var(--text-tertiary); margin-top: 4px; }
+    /* Practice Reminders */
+    .reminder-section { margin: 16px 0; text-align: left; }
+    .reminder-row { display: flex; justify-content: space-between; align-items: center; padding: 12px; background: var(--surface); border-radius: 10px; margin-bottom: 8px; }
+    .reminder-info { flex: 1; }
+    .reminder-title { font-size: 0.85rem; font-weight: 600; color: var(--text); }
+    .reminder-desc { font-size: 0.7rem; color: var(--text-secondary); margin-top: 2px; }
+    .reminder-time { display: flex; align-items: center; gap: 8px; }
+    .time-input { background: var(--surface-elevated); border: none; border-radius: 8px; padding: 8px 12px; color: var(--text); font-size: 0.85rem; font-family: inherit; }
+    .notification-btn { padding: 8px 14px; border-radius: 8px; border: none; background: var(--blue); color: #fff; font-size: 0.75rem; font-weight: 600; cursor: pointer; }
+    .notification-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .notification-btn.enabled { background: var(--green); }
+    .streak-warning { background: linear-gradient(135deg, rgba(255,159,10,0.2), rgba(255,69,58,0.2)); border-radius: 10px; padding: 12px; margin: 12px 0; display: none; }
+    .streak-warning.show { display: block; }
+    .streak-warning-text { font-size: 0.8rem; color: var(--amber); font-weight: 500; }
+    /* Custom Presets */
+    .presets-section { margin: 16px 0; }
+    .presets-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin: 10px 0; max-height: 200px; overflow-y: auto; }
+    .preset-card { background: var(--surface); border-radius: 10px; padding: 12px; cursor: pointer; transition: all 0.2s; border: 2px solid transparent; }
+    .preset-card:active { transform: scale(0.97); }
+    .preset-card.active { border-color: var(--amber); }
+    .preset-name { font-size: 0.8rem; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+    .preset-details { font-size: 0.65rem; color: var(--text-secondary); }
+    .preset-actions { display: flex; gap: 6px; margin-top: 8px; }
+    .preset-action-btn { flex: 1; padding: 6px; border-radius: 6px; border: none; font-size: 0.65rem; font-weight: 600; cursor: pointer; }
+    .preset-action-btn.load { background: var(--amber); color: #000; }
+    .preset-action-btn.delete { background: var(--surface-elevated); color: var(--red); }
+    .save-preset-row { display: flex; gap: 8px; margin-top: 10px; }
+    .preset-name-input { flex: 1; background: var(--surface); border: 1px solid var(--surface-elevated); border-radius: 8px; padding: 10px 12px; color: var(--text); font-size: 0.85rem; font-family: inherit; }
+    .preset-name-input::placeholder { color: var(--text-tertiary); }
+    .save-preset-btn { padding: 10px 16px; border-radius: 8px; border: none; background: var(--green); color: #000; font-size: 0.8rem; font-weight: 600; cursor: pointer; white-space: nowrap; }
+    .save-preset-btn:active { transform: scale(0.95); }
+    /* Focus/Zen Mode */
+    .zen-mode .top-bar, .zen-mode .musical-tabs, .zen-mode .mode-selector, .zen-mode .selector-row,
+    .zen-mode .live-stats, .zen-mode .controls, .zen-mode .level-dots, .zen-mode .keyboard-hint,
+    .zen-mode .tempo-badge, .zen-mode .song-hint { display: none !important; }
+    .zen-mode .main-display { justify-content: center; }
+    .zen-mode .tempo-number { font-size: 8rem; }
+    .zen-mode .tap-area { width: 220px; height: 220px; }
+    .zen-exit-btn { position: fixed; top: 20px; right: 20px; width: 40px; height: 40px; border-radius: 20px; border: none; background: rgba(255,255,255,0.1); color: var(--text-secondary); font-size: 1.2rem; cursor: pointer; display: none; z-index: 400; }
+    .zen-mode .zen-exit-btn { display: flex; align-items: center; justify-content: center; }
+    .zen-timer { position: fixed; top: 20px; left: 50%; transform: translateX(-50%); font-size: 1.2rem; font-weight: 600; color: var(--text-secondary); display: none; z-index: 400; }
+    .zen-mode .zen-timer.show { display: block; }
+    /* Games Overlay */
+    .games-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin: 16px 0; }
+    .game-card { background: var(--surface); border-radius: 14px; padding: 16px; text-align: left; cursor: pointer; transition: all 0.2s; border: 2px solid transparent; }
+    .game-card:active { transform: scale(0.98); }
+    .game-card.selected { border-color: var(--amber); }
+    .game-card-header { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+    .game-card-icon { font-size: 1.5rem; }
+    .game-card-title { font-size: 1rem; font-weight: 700; color: var(--text); }
+    .game-card-desc { font-size: 0.75rem; color: var(--text-secondary); line-height: 1.4; }
+    .game-card-best { font-size: 0.7rem; color: var(--amber); margin-top: 8px; }
+    .game-stats { display: flex; justify-content: space-around; padding: 16px; background: var(--surface); border-radius: 12px; margin: 16px 0; }
+    .game-stat { text-align: center; }
+    .game-stat-value { font-size: 2rem; font-weight: 800; color: var(--amber); }
+    .game-stat-label { font-size: 0.7rem; color: var(--text-secondary); }
+    .game-timer { font-size: 3rem; font-weight: 800; color: var(--text); margin: 20px 0; }
+    /* Audio Analysis */
+    .audio-input-section { margin: 16px 0; }
+    .audio-url-input { width: 100%; background: var(--surface); border: 1px solid var(--surface-elevated); border-radius: 10px; padding: 14px; color: var(--text); font-size: 0.9rem; font-family: inherit; margin-bottom: 10px; }
+    .audio-url-input::placeholder { color: var(--text-tertiary); }
+    .audio-or { text-align: center; color: var(--text-tertiary); font-size: 0.8rem; margin: 10px 0; }
+    .audio-file-label { display: block; width: 100%; padding: 14px; background: var(--surface); border: 2px dashed var(--surface-elevated); border-radius: 10px; color: var(--text-secondary); font-size: 0.85rem; text-align: center; cursor: pointer; transition: all 0.2s; }
+    .audio-file-label:hover { border-color: var(--amber); color: var(--amber); }
+    .audio-file-input { display: none; }
+    .audio-analyzing { display: none; flex-direction: column; align-items: center; gap: 12px; padding: 30px; }
+    .audio-analyzing.show { display: flex; }
+    .audio-wave { display: flex; align-items: center; gap: 4px; height: 40px; }
+    .audio-wave-bar { width: 6px; background: var(--amber); border-radius: 3px; animation: waveAnim 0.5s ease-in-out infinite; }
+    .audio-wave-bar:nth-child(1) { animation-delay: 0s; }
+    .audio-wave-bar:nth-child(2) { animation-delay: 0.1s; }
+    .audio-wave-bar:nth-child(3) { animation-delay: 0.2s; }
+    .audio-wave-bar:nth-child(4) { animation-delay: 0.3s; }
+    .audio-wave-bar:nth-child(5) { animation-delay: 0.4s; }
+    @keyframes waveAnim { 0%,100% { height: 10px; } 50% { height: 40px; } }
+    .audio-status { font-size: 0.9rem; color: var(--text-secondary); }
+    .detected-bpm { font-size: 4rem; font-weight: 800; color: var(--amber); margin: 10px 0; }
+    .detected-confidence { font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 16px; }
   </style>
 </head>
 <body>
   <div class="app">
     <div class="top-bar">
-      <span class="mode-label" id="modeLabel">Challenge</span>
+      <div style="display: flex; align-items: center; gap: 10px;">
+        <span class="mode-label" id="modeLabel">Challenge</span>
+        <div class="streak-display" id="streakDisplay">
+          <span class="streak-icon">&#128293;</span>
+          <span class="streak-count" id="comboCount">0</span>
+        </div>
+        <div class="daily-streak" id="dailyStreak">
+          <span class="streak-icon">&#9889;</span>
+          <span class="streak-count" id="dailyCount">0</span>
+        </div>
+      </div>
       <div class="top-icons">
-        <button class="icon-btn" id="soundBtn" onclick="toggleSound()">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
+        <button class="icon-btn" onclick="showGames()" title="Games">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
         </button>
-        <button class="icon-btn" onclick="showStats()">
+        <button class="icon-btn" onclick="enterZenMode()" title="Focus Mode">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+        </button>
+        <button class="icon-btn" id="settingsBtn" onclick="showSettings()">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+        </button>
+        <button class="achievements-btn" id="achievementsBtn" onclick="showAchievements()">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
+        </button>
+        <button class="icon-btn" onclick="showProgress()">
           <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
         </button>
       </div>
@@ -157,6 +363,7 @@
       <button class="mode-option" data-mode="warmup" onclick="setMode('warmup')">Warmup</button>
       <button class="mode-option" data-mode="custom" onclick="setMode('custom')">Custom</button>
       <button class="mode-option" data-mode="random" onclick="setMode('random')">Random</button>
+      <button class="mode-option" data-mode="metronome" onclick="setMode('metronome')">Metronome</button>
     </div>
 
     <div class="selector-row" id="subdivSel">
@@ -204,6 +411,25 @@
         <button class="adj-btn" onclick="adjustTempo(5)">+</button>
       </div>
 
+      <div class="metronome-controls" id="metronomeControls">
+        <div class="metronome-bpm-control">
+          <button class="adj-btn" onclick="adjustMetronomeBpm(-5)">-</button>
+          <div class="metronome-bpm" id="metronomeBpm">120</div>
+          <button class="adj-btn" onclick="adjustMetronomeBpm(5)">+</button>
+        </div>
+        <div class="metronome-beat-dots" id="metronomeDots">
+          <div class="metronome-dot downbeat"></div>
+          <div class="metronome-dot"></div>
+          <div class="metronome-dot"></div>
+          <div class="metronome-dot"></div>
+        </div>
+        <button class="play-metronome-btn" id="metronomePlayBtn" onclick="toggleMetronome()">
+          <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </button>
+        <button class="tap-tempo-btn" id="tapTempoBtn" onclick="handleTapTempo()">Tap Tempo</button>
+        <div class="tap-tempo-hint" id="tapTempoHint">Tap 4+ times to set BPM</div>
+      </div>
+
       <div class="level-dots" id="levelDots"></div>
 
       <div class="tap-area">
@@ -217,6 +443,7 @@
           <span class="subdiv-indicator" id="subdivInd"></span>
         </button>
       </div>
+      <div class="keyboard-hint" id="keyboardHint">or press <kbd>Space</kbd></div>
     </div>
 
     <div class="live-stats">
@@ -281,6 +508,279 @@
     </div>
   </div>
 
+  <div class="overlay" id="achievementsOverlay">
+    <div class="overlay-content">
+      <div class="overlay-title">Achievements</div>
+      <div class="overlay-subtitle" id="achievementProgress">0/12 Unlocked</div>
+      <div class="achievements-grid" id="achievementsGrid"></div>
+      <button class="btn btn-primary" style="width:100%;" onclick="closeAchievements()">Done</button>
+    </div>
+  </div>
+
+  <div class="achievement-toast" id="achievementToast">
+    <span class="ach-icon"></span>
+    <span class="ach-text"></span>
+  </div>
+
+  <div class="overlay" id="settingsOverlay">
+    <div class="overlay-content">
+      <div class="overlay-title">Settings</div>
+      <div class="settings-section">
+        <div class="settings-section-title">Click Sound</div>
+        <div class="sound-options" id="soundOptions">
+          <button class="sound-option active" data-sound="sine" onclick="setClickSound('sine')">
+            <span class="sound-option-icon">&#127926;</span>Sine
+          </button>
+          <button class="sound-option" data-sound="wood" onclick="setClickSound('wood')">
+            <span class="sound-option-icon">&#129680;</span>Wood
+          </button>
+          <button class="sound-option" data-sound="hihat" onclick="setClickSound('hihat')">
+            <span class="sound-option-icon">&#129345;</span>Hi-Hat
+          </button>
+          <button class="sound-option" data-sound="cowbell" onclick="setClickSound('cowbell')">
+            <span class="sound-option-icon">&#128276;</span>Cowbell
+          </button>
+          <button class="sound-option" data-sound="rim" onclick="setClickSound('rim')">
+            <span class="sound-option-icon">&#129345;</span>Rimshot
+          </button>
+          <button class="sound-option" data-sound="blip" onclick="setClickSound('blip')">
+            <span class="sound-option-icon">&#128308;</span>Blip
+          </button>
+        </div>
+      </div>
+      <div class="toggle-row"><span class="toggle-label">Sound Enabled</span><div class="toggle on" id="settingsSoundToggle" onclick="toggleSound()"></div></div>
+      <div class="toggle-row"><span class="toggle-label">Visual Flash</span><div class="toggle on" id="settingsVisualToggle" onclick="toggleVisual()"></div></div>
+      <div class="reminder-section">
+        <div class="settings-section-title">Practice Reminder</div>
+        <div class="reminder-row">
+          <div class="reminder-info">
+            <div class="reminder-title">Daily Reminder</div>
+            <div class="reminder-desc">Get notified to practice</div>
+          </div>
+          <div class="reminder-time">
+            <input type="time" class="time-input" id="reminderTime" value="18:00" onchange="updateReminderTime()">
+            <button class="notification-btn" id="notificationBtn" onclick="toggleNotifications()">Enable</button>
+          </div>
+        </div>
+        <div class="streak-warning" id="streakWarning">
+          <div class="streak-warning-text">&#9888; You haven't practiced today! Tap to keep your streak.</div>
+        </div>
+      </div>
+      <div class="presets-section">
+        <div class="settings-section-title">Custom Presets</div>
+        <div class="presets-grid" id="presetsGrid"></div>
+        <div class="save-preset-row">
+          <input type="text" class="preset-name-input" id="presetNameInput" placeholder="Preset name..." maxlength="20">
+          <button class="save-preset-btn" onclick="saveCurrentPreset()">Save</button>
+        </div>
+      </div>
+      <div class="install-banner" id="installBanner">
+        <div class="install-banner-text">
+          <div class="install-banner-title">Install App</div>
+          <div class="install-banner-desc">Add to home screen for offline use</div>
+        </div>
+        <button class="install-btn" onclick="installPWA()">Install</button>
+      </div>
+      <button class="btn btn-primary" style="width:100%; margin-top: 16px;" onclick="closeSettings()">Done</button>
+    </div>
+  </div>
+
+  <div class="overlay" id="progressOverlay">
+    <div class="overlay-content">
+      <div class="overlay-title">Progress</div>
+      <div class="progress-section">
+        <div class="weekly-summary">
+          <div class="summary-item">
+            <div class="summary-value" id="weekRounds">0</div>
+            <div class="summary-label">This Week</div>
+          </div>
+          <div class="summary-item">
+            <div class="summary-value" id="weekAvg">0%</div>
+            <div class="summary-label">Avg Accuracy</div>
+          </div>
+          <div class="summary-item">
+            <div class="summary-value" id="weekBest">0%</div>
+            <div class="summary-label">Best</div>
+          </div>
+        </div>
+        <div class="chart-container">
+          <div class="chart-title">
+            <span>Accuracy Trend (Last 20)</span>
+            <span class="trend-indicator stable" id="trendIndicator">Stable</span>
+          </div>
+          <canvas class="chart-canvas" id="progressChart"></canvas>
+        </div>
+        <div class="chart-container">
+          <div class="chart-title">Practice Calendar (4 Weeks)</div>
+          <div class="heat-calendar" id="heatCalendar"></div>
+          <div class="heat-labels"><span>4 weeks ago</span><span>Today</span></div>
+        </div>
+        <div class="insight-card" id="insightCard">
+          <div class="insight-header">
+            <span class="insight-icon">&#128161;</span>
+            <span class="insight-title" id="insightTitle">Timing Analysis</span>
+          </div>
+          <div class="insight-text" id="insightText">Complete more rounds to get personalized insights.</div>
+          <div class="insight-tip" id="insightTip"></div>
+        </div>
+      </div>
+      <button class="btn btn-secondary" style="width:100%; margin-bottom: 10px;" onclick="showShareCard()">Share Progress</button>
+      <button class="btn btn-primary" style="width:100%;" onclick="closeProgress()">Done</button>
+    </div>
+  </div>
+
+  <div class="overlay" id="shareOverlay">
+    <div class="overlay-content">
+      <div class="overlay-title">Share Your Progress</div>
+      <div class="share-card" id="shareCard">
+        <div class="share-card-header">
+          <div class="share-card-logo">&#127926;</div>
+          <div class="share-card-title">Tempo Tapper</div>
+        </div>
+        <div class="share-card-stats">
+          <div class="share-stat">
+            <div class="share-stat-value" id="shareScore">0</div>
+            <div class="share-stat-label">High Score</div>
+          </div>
+          <div class="share-stat">
+            <div class="share-stat-value" id="shareAccuracy">0%</div>
+            <div class="share-stat-label">Best Accuracy</div>
+          </div>
+          <div class="share-stat">
+            <div class="share-stat-value" id="shareRounds">0</div>
+            <div class="share-stat-label">Rounds</div>
+          </div>
+          <div class="share-stat">
+            <div class="share-stat-value" id="shareStreak">0</div>
+            <div class="share-stat-label">Day Streak</div>
+          </div>
+        </div>
+        <div class="share-buttons">
+          <button class="share-btn copy" onclick="copyStats()">
+            <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+            Copy
+          </button>
+          <button class="share-btn twitter" onclick="shareToTwitter()">
+            <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            Share
+          </button>
+        </div>
+      </div>
+      <button class="btn btn-primary" style="width:100%;" onclick="closeShare()">Done</button>
+    </div>
+  </div>
+
+  <div class="copied-toast" id="copiedToast">Copied to clipboard!</div>
+
+  <button class="zen-exit-btn" id="zenExitBtn" onclick="exitZenMode()">&#10005;</button>
+  <div class="zen-timer" id="zenTimer">5:00</div>
+
+  <div class="overlay" id="gamesOverlay">
+    <div class="overlay-content">
+      <div class="overlay-title">Tempo Games</div>
+      <div class="overlay-subtitle">Challenge yourself with special modes</div>
+      <div class="games-grid">
+        <div class="game-card" onclick="startGame('speedrun')">
+          <div class="game-card-header">
+            <span class="game-card-icon">&#9889;</span>
+            <span class="game-card-title">Speed Run</span>
+          </div>
+          <div class="game-card-desc">Complete 10 levels as fast as possible. Race against the clock!</div>
+          <div class="game-card-best" id="speedrunBest">Best: --</div>
+        </div>
+        <div class="game-card" onclick="startGame('marathon')">
+          <div class="game-card-header">
+            <span class="game-card-icon">&#127942;</span>
+            <span class="game-card-title">Accuracy Marathon</span>
+          </div>
+          <div class="game-card-desc">Keep going until you miss. How long can you maintain 75%+ accuracy?</div>
+          <div class="game-card-best" id="marathonBest">Best: -- rounds</div>
+        </div>
+        <div class="game-card" onclick="startGame('randomrush')">
+          <div class="game-card-header">
+            <span class="game-card-icon">&#127922;</span>
+            <span class="game-card-title">Random Rush</span>
+          </div>
+          <div class="game-card-desc">30 seconds of rapid-fire random tempos. Score as many as you can!</div>
+          <div class="game-card-best" id="randomrushBest">Best: -- pts</div>
+        </div>
+      </div>
+      <button class="btn btn-secondary" style="width:100%; margin-bottom: 10px;" onclick="showAudioAnalysis()">&#127925; Analyze Audio BPM</button>
+      <button class="btn btn-primary" style="width:100%;" onclick="closeGames()">Close</button>
+    </div>
+  </div>
+
+  <div class="overlay" id="gameActiveOverlay">
+    <div class="overlay-content">
+      <div class="overlay-title" id="gameActiveTitle">Speed Run</div>
+      <div class="game-timer" id="gameTimer">0:00</div>
+      <div class="game-stats">
+        <div class="game-stat">
+          <div class="game-stat-value" id="gameRounds">0</div>
+          <div class="game-stat-label">Rounds</div>
+        </div>
+        <div class="game-stat">
+          <div class="game-stat-value" id="gameScore">0</div>
+          <div class="game-stat-label">Score</div>
+        </div>
+      </div>
+      <div style="font-size: 1rem; color: var(--text-secondary); margin: 10px 0;" id="gameInstruction">Tap to begin!</div>
+      <button class="btn btn-secondary" style="width:100%;" onclick="endGame()">End Game</button>
+    </div>
+  </div>
+
+  <div class="overlay" id="gameResultOverlay">
+    <div class="overlay-content">
+      <div class="overlay-title" id="gameResultTitle">Game Over!</div>
+      <div class="game-stats">
+        <div class="game-stat">
+          <div class="game-stat-value" id="resultScore">0</div>
+          <div class="game-stat-label" id="resultScoreLabel">Score</div>
+        </div>
+        <div class="game-stat">
+          <div class="game-stat-value" id="resultTime">0:00</div>
+          <div class="game-stat-label">Time</div>
+        </div>
+      </div>
+      <div style="font-size: 1rem; color: var(--green); margin: 16px 0;" id="resultMessage"></div>
+      <button class="btn btn-primary" style="width:100%; margin-bottom: 10px;" onclick="restartCurrentGame()">Play Again</button>
+      <button class="btn btn-secondary" style="width:100%;" onclick="closeGameResult()">Back to Games</button>
+    </div>
+  </div>
+
+  <div class="overlay" id="audioOverlay">
+    <div class="overlay-content">
+      <div class="overlay-title">Audio BPM Analyzer</div>
+      <div class="overlay-subtitle">Detect tempo from audio</div>
+      <div class="audio-input-section" id="audioInputSection">
+        <label class="audio-file-label">
+          <input type="file" class="audio-file-input" id="audioFileInput" accept="audio/*" onchange="analyzeAudioFile(this.files[0])">
+          &#128190; Choose Audio File
+        </label>
+        <div class="audio-or">or tap rhythm manually</div>
+        <button class="tap-tempo-btn" style="width: 100%; margin-top: 0;" id="audioTapBtn" onclick="handleAudioTapTempo()">Tap to Detect BPM</button>
+        <div class="tap-tempo-hint" id="audioTapHint" style="text-align: center;">Tap 4+ times to detect BPM</div>
+      </div>
+      <div class="audio-analyzing" id="audioAnalyzing">
+        <div class="audio-wave">
+          <div class="audio-wave-bar"></div>
+          <div class="audio-wave-bar"></div>
+          <div class="audio-wave-bar"></div>
+          <div class="audio-wave-bar"></div>
+          <div class="audio-wave-bar"></div>
+        </div>
+        <div class="audio-status">Analyzing audio...</div>
+      </div>
+      <div id="audioResult" style="display: none;">
+        <div class="detected-bpm" id="detectedBpm">120</div>
+        <div class="detected-confidence" id="detectedConfidence">Detected BPM</div>
+        <button class="btn btn-primary" style="width:100%; margin-bottom: 10px;" onclick="useDetectedBpm()">Use This BPM</button>
+        <button class="btn btn-secondary" style="width:100%; margin-bottom: 10px;" onclick="saveDetectedAsPreset()">Save as Preset</button>
+      </div>
+      <button class="btn btn-secondary" style="width:100%;" onclick="closeAudio()">Close</button>
+    </div>
+  </div>
+
 <script>
 const $ = id => document.getElementById(id);
 const circumference = 2 * Math.PI * 80;
@@ -299,10 +799,38 @@ let state = {
   totalScore: 0, levelScores: [], perfectCount: 0, customBpm: 100,
   subdiv: 1, tempoDir: 'accel', startBpm: 100, endBpm: 120,
   timeSig: 4, currentBeat: 0,
-  polyTop: 3, polyBot: 2, polyPhase: 0
+  polyTop: 3, polyBot: 2, polyPhase: 0,
+  metronomeBpm: 120, metronomeRunning: false, metronomeBeat: 0
 };
 
-let stats = { rounds:0, taps:0, highScore:0, bestAccuracy:0, accuracyHistory:[], perfectRounds:0, streak:0, lastDate:null };
+let metronomeIntervalId = null;
+
+let stats = { rounds:0, taps:0, highScore:0, bestAccuracy:0, accuracyHistory:[], perfectRounds:0, streak:0, lastDate:null, dailyStreak:0, lastPracticeDate:null, bestCombo:0, achievements:[], totalPracticeMinutes:0, sessionStart:null, clickSound:'sine', practiceDays:{}, weeklyHistory:[], tempoDiffs:[], presets:[], reminderTime:'18:00', notificationsEnabled:false, bestSpeedrun:null, bestMarathon:0, bestRandomrush:0 };
+
+// Tap tempo state
+let tapTempoTaps = [];
+let tapTempoTimeout = null;
+
+let deferredPrompt = null; // PWA install prompt
+
+// Achievements definition
+const achievements = [
+  { id: 'first_tap', name: 'First Beat', desc: 'Complete your first round', icon: '&#127926;', check: s => s.rounds >= 1 },
+  { id: 'tap_100', name: 'Tap Master', desc: 'Reach 100 total taps', icon: '&#128170;', check: s => s.taps >= 100 },
+  { id: 'tap_1000', name: 'Rhythm Machine', desc: 'Reach 1000 total taps', icon: '&#129302;', check: s => s.taps >= 1000 },
+  { id: 'perfect_1', name: 'Pitch Perfect', desc: 'Get your first perfect round', icon: '&#11088;', check: s => s.perfectRounds >= 1 },
+  { id: 'perfect_10', name: 'Perfectionist', desc: 'Get 10 perfect rounds', icon: '&#127942;', check: s => s.perfectRounds >= 10 },
+  { id: 'perfect_50', name: 'Flawless', desc: 'Get 50 perfect rounds', icon: '&#128142;', check: s => s.perfectRounds >= 50 },
+  { id: 'combo_3', name: 'Hat Trick', desc: 'Get a 3x combo streak', icon: '&#128293;', check: s => s.bestCombo >= 3 },
+  { id: 'combo_5', name: 'On Fire', desc: 'Get a 5x combo streak', icon: '&#127775;', check: s => s.bestCombo >= 5 },
+  { id: 'combo_10', name: 'Unstoppable', desc: 'Get a 10x combo streak', icon: '&#9889;', check: s => s.bestCombo >= 10 },
+  { id: 'daily_3', name: 'Dedicated', desc: 'Practice 3 days in a row', icon: '&#128197;', check: s => s.dailyStreak >= 3 },
+  { id: 'daily_7', name: 'Weekly Warrior', desc: 'Practice 7 days in a row', icon: '&#127895;', check: s => s.dailyStreak >= 7 },
+  { id: 'high_5000', name: 'High Scorer', desc: 'Score 5000+ in Challenge', icon: '&#127881;', check: s => s.highScore >= 5000 }
+];
+
+let currentCombo = 0;
+let newAchievements = [];
 
 function initAudio() {
   if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
@@ -311,12 +839,78 @@ function initAudio() {
 
 function playClick(freq=1000, vol=0.3) {
   if (!soundEnabled || !audioCtx) return;
-  const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
-  osc.connect(gain); gain.connect(audioCtx.destination);
-  osc.frequency.value = freq; osc.type = 'sine';
-  gain.gain.setValueAtTime(vol, audioCtx.currentTime);
-  gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.05);
-  osc.start(); osc.stop(audioCtx.currentTime + 0.05);
+  const sound = stats.clickSound || 'sine';
+  const t = audioCtx.currentTime;
+
+  if (sound === 'sine') {
+    const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+    osc.connect(gain); gain.connect(audioCtx.destination);
+    osc.frequency.value = freq; osc.type = 'sine';
+    gain.gain.setValueAtTime(vol, t);
+    gain.gain.exponentialRampToValueAtTime(0.01, t + 0.05);
+    osc.start(t); osc.stop(t + 0.05);
+  } else if (sound === 'wood') {
+    // Woodblock - filtered noise with quick decay
+    const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+    const filter = audioCtx.createBiquadFilter();
+    osc.connect(filter); filter.connect(gain); gain.connect(audioCtx.destination);
+    osc.type = 'triangle'; osc.frequency.value = freq * 1.5;
+    filter.type = 'bandpass'; filter.frequency.value = 800; filter.Q.value = 2;
+    gain.gain.setValueAtTime(vol * 1.2, t);
+    gain.gain.exponentialRampToValueAtTime(0.01, t + 0.03);
+    osc.start(t); osc.stop(t + 0.03);
+  } else if (sound === 'hihat') {
+    // Hi-hat - noise burst
+    const bufferSize = audioCtx.sampleRate * 0.05;
+    const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+    const data = buffer.getChannelData(0);
+    for (let i = 0; i < bufferSize; i++) data[i] = Math.random() * 2 - 1;
+    const noise = audioCtx.createBufferSource();
+    const filter = audioCtx.createBiquadFilter(), gain = audioCtx.createGain();
+    noise.buffer = buffer;
+    noise.connect(filter); filter.connect(gain); gain.connect(audioCtx.destination);
+    filter.type = 'highpass'; filter.frequency.value = 7000;
+    gain.gain.setValueAtTime(vol * 0.5, t);
+    gain.gain.exponentialRampToValueAtTime(0.01, t + 0.05);
+    noise.start(t); noise.stop(t + 0.05);
+  } else if (sound === 'cowbell') {
+    // Cowbell - two detuned oscillators
+    [freq * 1.5, freq * 2].forEach((f, i) => {
+      const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+      osc.connect(gain); gain.connect(audioCtx.destination);
+      osc.type = 'square'; osc.frequency.value = f;
+      gain.gain.setValueAtTime(vol * 0.4, t);
+      gain.gain.exponentialRampToValueAtTime(0.01, t + 0.08);
+      osc.start(t); osc.stop(t + 0.08);
+    });
+  } else if (sound === 'rim') {
+    // Rimshot - short attack
+    const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+    osc.connect(gain); gain.connect(audioCtx.destination);
+    osc.type = 'triangle'; osc.frequency.value = freq * 2;
+    gain.gain.setValueAtTime(vol * 1.5, t);
+    gain.gain.exponentialRampToValueAtTime(0.01, t + 0.02);
+    osc.start(t); osc.stop(t + 0.02);
+  } else if (sound === 'blip') {
+    // Blip - frequency sweep
+    const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+    osc.connect(gain); gain.connect(audioCtx.destination);
+    osc.type = 'sine'; osc.frequency.setValueAtTime(freq * 1.5, t);
+    osc.frequency.exponentialRampToValueAtTime(freq * 0.5, t + 0.04);
+    gain.gain.setValueAtTime(vol, t);
+    gain.gain.exponentialRampToValueAtTime(0.01, t + 0.04);
+    osc.start(t); osc.stop(t + 0.04);
+  }
+}
+
+function setClickSound(sound) {
+  stats.clickSound = sound;
+  document.querySelectorAll('#soundOptions .sound-option').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.sound === sound);
+  });
+  saveStats();
+  initAudio();
+  playClick(1000, 0.4); // Preview sound
 }
 
 function playSuccess() { [660,880,1100].forEach((f,i) => setTimeout(() => playClick(f,0.2), i*60)); }
@@ -333,13 +927,14 @@ function flashVisual(color) {
 function toggleSound() {
   soundEnabled = !soundEnabled;
   $('soundToggle')?.classList.toggle('on', soundEnabled);
-  $('soundBtn')?.classList.toggle('active', soundEnabled);
+  $('settingsSoundToggle')?.classList.toggle('on', soundEnabled);
   saveStats();
 }
 
 function toggleVisual() {
   visualEnabled = !visualEnabled;
   $('visualToggle')?.classList.toggle('on', visualEnabled);
+  $('settingsVisualToggle')?.classList.toggle('on', visualEnabled);
   saveStats();
 }
 
@@ -348,7 +943,17 @@ function loadStats() {
   if (saved) { stats = {...stats, ...JSON.parse(saved)}; soundEnabled = stats.soundEnabled !== false; visualEnabled = stats.visualEnabled !== false; }
   $('soundToggle')?.classList.toggle('on', soundEnabled);
   $('visualToggle')?.classList.toggle('on', visualEnabled);
-  $('soundBtn')?.classList.toggle('active', soundEnabled);
+  $('settingsSoundToggle')?.classList.toggle('on', soundEnabled);
+  $('settingsVisualToggle')?.classList.toggle('on', visualEnabled);
+  // Load click sound selection
+  if (stats.clickSound) {
+    document.querySelectorAll('#soundOptions .sound-option').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.sound === stats.clickSound);
+    });
+  }
+  updateDailyStreak();
+  updateStreakDisplay();
+  stats.sessionStart = Date.now();
 }
 
 function saveStats() {
@@ -367,7 +972,1106 @@ function showStats() {
   $('statsOverlay').classList.add('show');
 }
 function closeStats() { $('statsOverlay').classList.remove('show'); }
-function resetStats() { if(confirm('Reset all?')) { stats = {rounds:0,taps:0,highScore:0,bestAccuracy:0,accuracyHistory:[],perfectRounds:0,streak:0,lastDate:null,soundEnabled,visualEnabled}; saveStats(); showStats(); } }
+function resetStats() { if(confirm('Reset all?')) { stats = {rounds:0,taps:0,highScore:0,bestAccuracy:0,accuracyHistory:[],perfectRounds:0,streak:0,lastDate:null,soundEnabled,visualEnabled,dailyStreak:0,lastPracticeDate:null,bestCombo:0,achievements:[],totalPracticeMinutes:0,sessionStart:Date.now()}; currentCombo=0; saveStats(); showStats(); updateStreakDisplay(); } }
+
+// Daily streak tracking
+function updateDailyStreak() {
+  const today = new Date().toDateString();
+  const lastDate = stats.lastPracticeDate;
+
+  if (!lastDate) {
+    stats.dailyStreak = 0;
+  } else if (lastDate === today) {
+    // Already practiced today, streak maintained
+  } else {
+    const yesterday = new Date(Date.now() - 86400000).toDateString();
+    if (lastDate === yesterday) {
+      // Practiced yesterday, streak continues
+    } else {
+      // Streak broken
+      stats.dailyStreak = 0;
+    }
+  }
+}
+
+function recordPractice() {
+  const today = new Date().toDateString();
+  if (stats.lastPracticeDate !== today) {
+    const yesterday = new Date(Date.now() - 86400000).toDateString();
+    if (stats.lastPracticeDate === yesterday || !stats.lastPracticeDate) {
+      stats.dailyStreak++;
+    } else {
+      stats.dailyStreak = 1;
+    }
+    stats.lastPracticeDate = today;
+    checkAchievements();
+  }
+  // Track practice days for heat calendar
+  if (!stats.practiceDays) stats.practiceDays = {};
+  stats.practiceDays[today] = (stats.practiceDays[today] || 0) + 1;
+  updateStreakDisplay();
+}
+
+function updateStreakDisplay() {
+  $('comboCount').textContent = currentCombo;
+  $('dailyCount').textContent = stats.dailyStreak;
+  $('streakDisplay').classList.toggle('active', currentCombo >= 3);
+}
+
+// Combo system
+function updateCombo(isGood) {
+  if (isGood) {
+    currentCombo++;
+    if (currentCombo > stats.bestCombo) {
+      stats.bestCombo = currentCombo;
+    }
+    $('streakDisplay').classList.remove('active');
+    void $('streakDisplay').offsetWidth;
+    $('streakDisplay').classList.add('active');
+  } else {
+    currentCombo = 0;
+  }
+  updateStreakDisplay();
+  checkAchievements();
+}
+
+// Achievements
+function checkAchievements() {
+  newAchievements = [];
+  achievements.forEach(ach => {
+    if (!stats.achievements.includes(ach.id) && ach.check(stats)) {
+      stats.achievements.push(ach.id);
+      newAchievements.push(ach);
+    }
+  });
+
+  if (newAchievements.length > 0) {
+    saveStats();
+    showAchievementToast(newAchievements[0]);
+    $('achievementsBtn').classList.add('has-new');
+  }
+}
+
+function showAchievementToast(ach) {
+  const toast = $('achievementToast');
+  toast.querySelector('.ach-icon').innerHTML = ach.icon;
+  toast.querySelector('.ach-text').textContent = ach.name + ' Unlocked!';
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 3000);
+}
+
+function showAchievements() {
+  const grid = $('achievementsGrid');
+  grid.innerHTML = '';
+
+  achievements.forEach(ach => {
+    const unlocked = stats.achievements.includes(ach.id);
+    const isNew = newAchievements.some(a => a.id === ach.id);
+    const card = document.createElement('div');
+    card.className = 'achievement-card' + (unlocked ? ' unlocked' : '') + (isNew ? ' new' : '');
+    card.innerHTML = `<div class="achievement-icon">${ach.icon}</div><div class="achievement-name">${ach.name}</div><div class="achievement-desc">${ach.desc}</div>`;
+    grid.appendChild(card);
+  });
+
+  $('achievementProgress').textContent = stats.achievements.length + '/' + achievements.length + ' Unlocked';
+  $('achievementsOverlay').classList.add('show');
+  $('achievementsBtn').classList.remove('has-new');
+  newAchievements = [];
+}
+
+function closeAchievements() {
+  $('achievementsOverlay').classList.remove('show');
+}
+
+// Keyboard support
+function handleKeydown(e) {
+  if (e.code === 'Space' && !e.repeat) {
+    e.preventDefault();
+    // Check if any overlay is open
+    const overlays = document.querySelectorAll('.overlay.show');
+    if (overlays.length === 0) {
+      handleTap(e);
+    }
+  }
+}
+
+// Settings
+function showSettings() {
+  $('settingsSoundToggle')?.classList.toggle('on', soundEnabled);
+  $('settingsVisualToggle')?.classList.toggle('on', visualEnabled);
+  // Show install banner if available
+  if (deferredPrompt) {
+    $('installBanner').classList.add('show');
+  }
+  // Initialize reminder settings
+  $('reminderTime').value = stats.reminderTime || '18:00';
+  $('notificationBtn').textContent = stats.notificationsEnabled ? 'On' : 'Enable';
+  $('notificationBtn').classList.toggle('enabled', stats.notificationsEnabled);
+  checkStreakWarning();
+  // Render presets
+  renderPresets();
+  $('settingsOverlay').classList.add('show');
+}
+
+function closeSettings() {
+  $('settingsOverlay').classList.remove('show');
+}
+
+// Progress Chart
+function showProgress() {
+  updateWeeklySummary();
+  drawProgressChart();
+  drawHeatCalendar();
+  updateInsights();
+  $('progressOverlay').classList.add('show');
+}
+
+function closeProgress() {
+  $('progressOverlay').classList.remove('show');
+}
+
+function updateWeeklySummary() {
+  const history = stats.accuracyHistory || [];
+  const recent = history.slice(-20);
+  const weekRounds = Math.min(history.length, 50);
+  const weekAvg = recent.length ? Math.round(recent.reduce((a,b) => a+b, 0) / recent.length) : 0;
+  const weekBest = recent.length ? Math.round(Math.max(...recent)) : 0;
+
+  $('weekRounds').textContent = weekRounds;
+  $('weekAvg').textContent = weekAvg + '%';
+  $('weekBest').textContent = weekBest + '%';
+
+  // Calculate trend
+  const trend = $('trendIndicator');
+  if (recent.length >= 10) {
+    const firstHalf = recent.slice(0, Math.floor(recent.length/2));
+    const secondHalf = recent.slice(Math.floor(recent.length/2));
+    const firstAvg = firstHalf.reduce((a,b) => a+b, 0) / firstHalf.length;
+    const secondAvg = secondHalf.reduce((a,b) => a+b, 0) / secondHalf.length;
+    const diff = secondAvg - firstAvg;
+    if (diff > 3) {
+      trend.textContent = '↑ Improving';
+      trend.className = 'trend-indicator up';
+    } else if (diff < -3) {
+      trend.textContent = '↓ Declining';
+      trend.className = 'trend-indicator down';
+    } else {
+      trend.textContent = '→ Stable';
+      trend.className = 'trend-indicator stable';
+    }
+  } else {
+    trend.textContent = 'Need more data';
+    trend.className = 'trend-indicator stable';
+  }
+}
+
+function drawProgressChart() {
+  const canvas = $('progressChart');
+  const ctx = canvas.getContext('2d');
+  const dpr = window.devicePixelRatio || 1;
+  const rect = canvas.getBoundingClientRect();
+
+  canvas.width = rect.width * dpr;
+  canvas.height = rect.height * dpr;
+  ctx.scale(dpr, dpr);
+
+  const w = rect.width, h = rect.height;
+  const history = (stats.accuracyHistory || []).slice(-20);
+
+  ctx.clearRect(0, 0, w, h);
+
+  if (history.length < 2) {
+    ctx.fillStyle = '#98989f';
+    ctx.font = '12px Inter, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('Complete more rounds to see your progress', w/2, h/2);
+    return;
+  }
+
+  const padding = { top: 10, right: 10, bottom: 20, left: 30 };
+  const chartW = w - padding.left - padding.right;
+  const chartH = h - padding.top - padding.bottom;
+
+  // Draw grid lines
+  ctx.strokeStyle = '#2c2c2e';
+  ctx.lineWidth = 1;
+  [0, 25, 50, 75, 100].forEach(pct => {
+    const y = padding.top + chartH - (pct / 100) * chartH;
+    ctx.beginPath();
+    ctx.moveTo(padding.left, y);
+    ctx.lineTo(w - padding.right, y);
+    ctx.stroke();
+  });
+
+  // Draw axis labels
+  ctx.fillStyle = '#48484a';
+  ctx.font = '9px Inter, sans-serif';
+  ctx.textAlign = 'right';
+  [0, 50, 100].forEach(pct => {
+    const y = padding.top + chartH - (pct / 100) * chartH;
+    ctx.fillText(pct + '%', padding.left - 5, y + 3);
+  });
+
+  // Draw line chart
+  const xStep = chartW / (history.length - 1);
+  ctx.beginPath();
+  ctx.strokeStyle = '#ff9f0a';
+  ctx.lineWidth = 2;
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+
+  history.forEach((val, i) => {
+    const x = padding.left + i * xStep;
+    const y = padding.top + chartH - (val / 100) * chartH;
+    if (i === 0) ctx.moveTo(x, y);
+    else ctx.lineTo(x, y);
+  });
+  ctx.stroke();
+
+  // Draw gradient fill
+  const gradient = ctx.createLinearGradient(0, padding.top, 0, h - padding.bottom);
+  gradient.addColorStop(0, 'rgba(255, 159, 10, 0.3)');
+  gradient.addColorStop(1, 'rgba(255, 159, 10, 0)');
+
+  ctx.beginPath();
+  history.forEach((val, i) => {
+    const x = padding.left + i * xStep;
+    const y = padding.top + chartH - (val / 100) * chartH;
+    if (i === 0) ctx.moveTo(x, y);
+    else ctx.lineTo(x, y);
+  });
+  ctx.lineTo(padding.left + (history.length - 1) * xStep, h - padding.bottom);
+  ctx.lineTo(padding.left, h - padding.bottom);
+  ctx.closePath();
+  ctx.fillStyle = gradient;
+  ctx.fill();
+
+  // Draw data points
+  ctx.fillStyle = '#ff9f0a';
+  history.forEach((val, i) => {
+    const x = padding.left + i * xStep;
+    const y = padding.top + chartH - (val / 100) * chartH;
+    ctx.beginPath();
+    ctx.arc(x, y, 3, 0, Math.PI * 2);
+    ctx.fill();
+  });
+}
+
+function drawHeatCalendar() {
+  const container = $('heatCalendar');
+  container.innerHTML = '';
+
+  const today = new Date();
+  const days = [];
+
+  // Generate last 28 days
+  for (let i = 27; i >= 0; i--) {
+    const date = new Date(today);
+    date.setDate(date.getDate() - i);
+    const dateStr = date.toDateString();
+    const rounds = stats.practiceDays?.[dateStr] || 0;
+    days.push({ date, dateStr, rounds, isToday: i === 0 });
+  }
+
+  days.forEach(day => {
+    const el = document.createElement('div');
+    let level = '';
+    if (day.rounds >= 20) level = 'l4';
+    else if (day.rounds >= 10) level = 'l3';
+    else if (day.rounds >= 5) level = 'l2';
+    else if (day.rounds >= 1) level = 'l1';
+    el.className = 'heat-day ' + level + (day.isToday ? ' today' : '');
+    el.title = day.date.toLocaleDateString() + ': ' + day.rounds + ' rounds';
+    container.appendChild(el);
+  });
+}
+
+// PWA Install
+function setupPWA() {
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+  });
+
+  // Register service worker
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js').catch(() => {});
+  }
+}
+
+function installPWA() {
+  if (!deferredPrompt) return;
+  deferredPrompt.prompt();
+  deferredPrompt.userChoice.then((result) => {
+    deferredPrompt = null;
+    $('installBanner').classList.remove('show');
+  });
+}
+
+// Metronome Mode
+function adjustMetronomeBpm(d) {
+  state.metronomeBpm = Math.max(30, Math.min(250, state.metronomeBpm + d));
+  $('metronomeBpm').textContent = state.metronomeBpm;
+  if (state.metronomeRunning) {
+    stopFreeMetronome();
+    startFreeMetronome();
+  }
+}
+
+function toggleMetronome() {
+  if (state.metronomeRunning) {
+    stopFreeMetronome();
+  } else {
+    startFreeMetronome();
+  }
+}
+
+function startFreeMetronome() {
+  initAudio();
+  state.metronomeRunning = true;
+  state.metronomeBeat = 0;
+  const btn = $('metronomePlayBtn');
+  btn.classList.add('playing');
+  btn.innerHTML = '<svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>';
+
+  const tick = () => {
+    if (!state.metronomeRunning) return;
+    const dots = $('metronomeDots').children;
+    for (let i = 0; i < dots.length; i++) dots[i].classList.remove('active');
+    if (dots[state.metronomeBeat]) dots[state.metronomeBeat].classList.add('active');
+
+    const isDownbeat = state.metronomeBeat === 0;
+    playClick(isDownbeat ? 1400 : 1000, isDownbeat ? 0.5 : 0.3);
+    flashVisual(isDownbeat ? 'var(--pink)' : 'var(--amber)');
+
+    state.metronomeBeat = (state.metronomeBeat + 1) % 4;
+  };
+
+  tick();
+  metronomeIntervalId = setInterval(tick, 60000 / state.metronomeBpm);
+}
+
+function stopFreeMetronome() {
+  state.metronomeRunning = false;
+  if (metronomeIntervalId) {
+    clearInterval(metronomeIntervalId);
+    metronomeIntervalId = null;
+  }
+  const btn = $('metronomePlayBtn');
+  btn.classList.remove('playing');
+  btn.innerHTML = '<svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>';
+  const dots = $('metronomeDots').children;
+  for (let d of dots) d.classList.remove('active');
+}
+
+// Accuracy Insights / Coaching
+function analyzePerformance() {
+  const diffs = stats.tempoDiffs || [];
+  const recent = diffs.slice(-30);
+
+  if (recent.length < 5) {
+    return {
+      title: 'Keep Practicing!',
+      text: 'Complete more rounds to get personalized timing insights and coaching tips.',
+      tip: '',
+      icon: '&#128161;'
+    };
+  }
+
+  const avgDiff = recent.reduce((a, b) => a + b, 0) / recent.length;
+  const rushCount = recent.filter(d => d > 2).length;
+  const dragCount = recent.filter(d => d < -2).length;
+  const accurateCount = recent.filter(d => Math.abs(d) <= 2).length;
+
+  let insight = { icon: '&#128161;', title: '', text: '', tip: '' };
+
+  if (accurateCount >= recent.length * 0.7) {
+    insight.icon = '&#11088;';
+    insight.title = 'Excellent Timing!';
+    insight.text = `You're incredibly consistent! ${Math.round(accurateCount / recent.length * 100)}% of your recent taps were within 2 BPM of target.`;
+    insight.tip = 'Try increasing the difficulty or exploring different musical modes to challenge yourself further.';
+  } else if (avgDiff > 3) {
+    insight.icon = '&#9889;';
+    insight.title = 'You Tend to Rush';
+    insight.text = `On average, you tap ${Math.abs(avgDiff).toFixed(1)} BPM faster than target. ${rushCount} of your last ${recent.length} rounds were too fast.`;
+    insight.tip = 'Try taking a breath before starting. Focus on feeling the space between beats, not just the beats themselves.';
+  } else if (avgDiff < -3) {
+    insight.icon = '&#128034;';
+    insight.title = 'You Tend to Drag';
+    insight.text = `On average, you tap ${Math.abs(avgDiff).toFixed(1)} BPM slower than target. ${dragCount} of your last ${recent.length} rounds were too slow.`;
+    insight.tip = 'Try subdividing mentally - count "1 and 2 and" instead of just "1, 2". This helps maintain forward momentum.';
+  } else {
+    insight.icon = '&#127919;';
+    insight.title = 'Good Balance';
+    insight.text = `You're fairly balanced but could be more consistent. You rush ${rushCount} times and drag ${dragCount} times in recent rounds.`;
+    insight.tip = 'Practice with the Warmup mode to internalize the tempo before tapping. Consistency comes with repetition.';
+  }
+
+  return insight;
+}
+
+function updateInsights() {
+  const insight = analyzePerformance();
+  $('insightTitle').textContent = insight.title;
+  $('insightText').textContent = insight.text;
+  $('insightTip').textContent = insight.tip;
+  $('insightCard').querySelector('.insight-icon').innerHTML = insight.icon;
+}
+
+// Share / Export
+function showShareCard() {
+  $('shareScore').textContent = stats.highScore;
+  $('shareAccuracy').textContent = Math.round(stats.bestAccuracy) + '%';
+  $('shareRounds').textContent = stats.rounds;
+  $('shareStreak').textContent = stats.dailyStreak;
+  $('shareOverlay').classList.add('show');
+}
+
+function closeShare() {
+  $('shareOverlay').classList.remove('show');
+}
+
+function copyStats() {
+  const text = `🎵 Tempo Tapper Stats 🎵
+🏆 High Score: ${stats.highScore}
+🎯 Best Accuracy: ${Math.round(stats.bestAccuracy)}%
+📊 Rounds Played: ${stats.rounds}
+🔥 Day Streak: ${stats.dailyStreak}
+⭐ Perfect Rounds: ${stats.perfectRounds}
+
+Train your internal metronome!`;
+
+  navigator.clipboard.writeText(text).then(() => {
+    const toast = $('copiedToast');
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 2000);
+  }).catch(() => {
+    // Fallback for older browsers
+    const textarea = document.createElement('textarea');
+    textarea.value = text;
+    document.body.appendChild(textarea);
+    textarea.select();
+    document.execCommand('copy');
+    document.body.removeChild(textarea);
+    const toast = $('copiedToast');
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 2000);
+  });
+}
+
+function shareToTwitter() {
+  const text = encodeURIComponent(`🎵 Just practiced my internal metronome with Tempo Tapper!
+
+🏆 Score: ${stats.highScore}
+🎯 Best: ${Math.round(stats.bestAccuracy)}%
+🔥 ${stats.dailyStreak} day streak!`);
+  window.open(`https://twitter.com/intent/tweet?text=${text}`, '_blank');
+}
+
+// Tap-to-Set BPM
+function handleTapTempo() {
+  initAudio();
+  const now = performance.now();
+  const btn = $('tapTempoBtn');
+  const hint = $('tapTempoHint');
+
+  // Clear old taps if too much time passed
+  if (tapTempoTaps.length > 0 && now - tapTempoTaps[tapTempoTaps.length - 1] > 2000) {
+    tapTempoTaps = [];
+  }
+
+  tapTempoTaps.push(now);
+  playClick(1200, 0.3);
+
+  // Visual feedback
+  btn.classList.add('listening');
+
+  // Clear timeout
+  if (tapTempoTimeout) clearTimeout(tapTempoTimeout);
+
+  // Calculate BPM after 4+ taps
+  if (tapTempoTaps.length >= 2) {
+    let sum = 0;
+    for (let i = 1; i < tapTempoTaps.length; i++) {
+      sum += tapTempoTaps[i] - tapTempoTaps[i - 1];
+    }
+    const avgInterval = sum / (tapTempoTaps.length - 1);
+    const detectedBpm = Math.round(60000 / avgInterval);
+    const clampedBpm = Math.max(30, Math.min(250, detectedBpm));
+
+    hint.textContent = tapTempoTaps.length + ' taps → ' + clampedBpm + ' BPM';
+
+    if (tapTempoTaps.length >= 4) {
+      state.metronomeBpm = clampedBpm;
+      $('metronomeBpm').textContent = clampedBpm;
+
+      // Also set custom mode BPM
+      state.customBpm = clampedBpm;
+    }
+  } else {
+    hint.textContent = 'Tap ' + (4 - tapTempoTaps.length) + ' more times...';
+  }
+
+  // Reset after inactivity
+  tapTempoTimeout = setTimeout(() => {
+    btn.classList.remove('listening');
+    hint.textContent = 'Tap 4+ times to set BPM';
+    tapTempoTaps = [];
+  }, 2000);
+}
+
+// Practice Reminders
+function toggleNotifications() {
+  if (!('Notification' in window)) {
+    alert('Notifications not supported in this browser');
+    return;
+  }
+
+  if (stats.notificationsEnabled) {
+    stats.notificationsEnabled = false;
+    $('notificationBtn').textContent = 'Enable';
+    $('notificationBtn').classList.remove('enabled');
+    saveStats();
+    return;
+  }
+
+  Notification.requestPermission().then(permission => {
+    if (permission === 'granted') {
+      stats.notificationsEnabled = true;
+      $('notificationBtn').textContent = 'On';
+      $('notificationBtn').classList.add('enabled');
+      saveStats();
+      scheduleReminder();
+      showCopiedToast('Reminders enabled!');
+    } else {
+      alert('Please allow notifications to enable reminders');
+    }
+  });
+}
+
+function updateReminderTime() {
+  stats.reminderTime = $('reminderTime').value;
+  saveStats();
+  if (stats.notificationsEnabled) {
+    scheduleReminder();
+  }
+}
+
+function scheduleReminder() {
+  // Check every minute if it's time to remind
+  const checkReminder = () => {
+    if (!stats.notificationsEnabled) return;
+
+    const now = new Date();
+    const [hours, minutes] = stats.reminderTime.split(':').map(Number);
+    const reminderTime = new Date();
+    reminderTime.setHours(hours, minutes, 0, 0);
+
+    // Check if within 1 minute of reminder time
+    const diff = Math.abs(now - reminderTime);
+    if (diff < 60000) {
+      const today = new Date().toDateString();
+      if (stats.lastPracticeDate !== today) {
+        new Notification('Tempo Tapper', {
+          body: '🎵 Time to practice! Keep your ' + stats.dailyStreak + ' day streak alive!',
+          icon: 'icon.svg',
+          tag: 'practice-reminder'
+        });
+      }
+    }
+  };
+
+  // Check immediately and then every minute
+  checkReminder();
+  setInterval(checkReminder, 60000);
+}
+
+function checkStreakWarning() {
+  const today = new Date().toDateString();
+  const warning = $('streakWarning');
+  if (stats.dailyStreak > 0 && stats.lastPracticeDate !== today) {
+    warning.classList.add('show');
+  } else {
+    warning.classList.remove('show');
+  }
+}
+
+function showCopiedToast(msg) {
+  const toast = $('copiedToast');
+  toast.textContent = msg || 'Copied to clipboard!';
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 2000);
+}
+
+// Custom Presets
+function saveCurrentPreset() {
+  const nameInput = $('presetNameInput');
+  const name = nameInput.value.trim();
+
+  if (!name) {
+    nameInput.focus();
+    return;
+  }
+
+  const preset = {
+    id: Date.now(),
+    name: name,
+    mode: state.mode === 'metronome' ? 'custom' : state.mode,
+    musicalMode: state.musicalMode,
+    customBpm: state.customBpm,
+    subdiv: state.subdiv,
+    tempoDir: state.tempoDir,
+    timeSig: state.timeSig,
+    polyTop: state.polyTop,
+    polyBot: state.polyBot
+  };
+
+  if (!stats.presets) stats.presets = [];
+  stats.presets.unshift(preset);
+
+  // Limit to 10 presets
+  if (stats.presets.length > 10) stats.presets.pop();
+
+  saveStats();
+  nameInput.value = '';
+  renderPresets();
+  showCopiedToast('Preset saved!');
+}
+
+function loadPreset(id) {
+  const preset = stats.presets.find(p => p.id === id);
+  if (!preset) return;
+
+  state.customBpm = preset.customBpm || 100;
+  state.subdiv = preset.subdiv || 1;
+  state.tempoDir = preset.tempoDir || 'accel';
+  state.timeSig = preset.timeSig || 4;
+  state.polyTop = preset.polyTop || 3;
+  state.polyBot = preset.polyBot || 2;
+
+  // Update UI selectors
+  document.querySelectorAll('#subdivSel .sel-btn').forEach(b => b.classList.toggle('active', parseInt(b.dataset.v) === state.subdiv));
+  document.querySelectorAll('#tempoSel .sel-btn').forEach(b => b.classList.toggle('active', b.dataset.v === state.tempoDir));
+  document.querySelectorAll('#timesigSel .sel-btn').forEach(b => b.classList.toggle('active', parseInt(b.dataset.v) === state.timeSig));
+  document.querySelectorAll('#polySel .sel-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.v === state.polyTop + ':' + state.polyBot));
+
+  // Set musical mode
+  if (preset.musicalMode) {
+    setMusicalMode(preset.musicalMode);
+  }
+
+  // Set mode
+  setMode(preset.mode || 'custom');
+
+  closeSettings();
+  showCopiedToast('Preset loaded!');
+}
+
+function deletePreset(id) {
+  stats.presets = stats.presets.filter(p => p.id !== id);
+  saveStats();
+  renderPresets();
+}
+
+function renderPresets() {
+  const grid = $('presetsGrid');
+  if (!grid) return;
+
+  grid.innerHTML = '';
+
+  if (!stats.presets || stats.presets.length === 0) {
+    grid.innerHTML = '<div style="grid-column: span 2; text-align: center; color: var(--text-tertiary); font-size: 0.75rem; padding: 20px;">No presets saved yet</div>';
+    return;
+  }
+
+  stats.presets.forEach(preset => {
+    const card = document.createElement('div');
+    card.className = 'preset-card';
+
+    const musicalLabel = {
+      'none': 'Standard',
+      'subdiv': 'Subdivisions',
+      'tempo': 'Tempo Change',
+      'timesig': 'Time Sig',
+      'poly': 'Polyrhythm'
+    }[preset.musicalMode] || 'Standard';
+
+    card.innerHTML = `
+      <div class="preset-name">${preset.name}</div>
+      <div class="preset-details">${preset.customBpm || 100} BPM • ${musicalLabel}</div>
+      <div class="preset-actions">
+        <button class="preset-action-btn load" onclick="loadPreset(${preset.id})">Load</button>
+        <button class="preset-action-btn delete" onclick="deletePreset(${preset.id})">Delete</button>
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+// Focus/Zen Mode
+let zenTimerInterval = null;
+let zenTimeRemaining = 0;
+
+function enterZenMode(duration = 0) {
+  document.querySelector('.app').classList.add('zen-mode');
+  if (duration > 0) {
+    zenTimeRemaining = duration * 60;
+    $('zenTimer').classList.add('show');
+    updateZenTimer();
+    zenTimerInterval = setInterval(() => {
+      zenTimeRemaining--;
+      updateZenTimer();
+      if (zenTimeRemaining <= 0) {
+        exitZenMode();
+        playSuccess();
+        showCopiedToast('Focus session complete!');
+      }
+    }, 1000);
+  }
+  // Request fullscreen on mobile
+  if (document.documentElement.requestFullscreen) {
+    document.documentElement.requestFullscreen().catch(() => {});
+  }
+}
+
+function exitZenMode() {
+  document.querySelector('.app').classList.remove('zen-mode');
+  $('zenTimer').classList.remove('show');
+  if (zenTimerInterval) {
+    clearInterval(zenTimerInterval);
+    zenTimerInterval = null;
+  }
+  if (document.exitFullscreen && document.fullscreenElement) {
+    document.exitFullscreen().catch(() => {});
+  }
+}
+
+function updateZenTimer() {
+  const mins = Math.floor(zenTimeRemaining / 60);
+  const secs = zenTimeRemaining % 60;
+  $('zenTimer').textContent = mins + ':' + secs.toString().padStart(2, '0');
+}
+
+// Tempo Games
+let currentGame = null;
+let gameStartTime = 0;
+let gameTimerInterval = null;
+let gameRoundsCompleted = 0;
+let gameScore = 0;
+let gameTimeLimit = 0;
+
+function showGames() {
+  // Update best scores
+  $('speedrunBest').textContent = stats.bestSpeedrun ? 'Best: ' + formatTime(stats.bestSpeedrun) : 'Best: --';
+  $('marathonBest').textContent = 'Best: ' + (stats.bestMarathon || 0) + ' rounds';
+  $('randomrushBest').textContent = 'Best: ' + (stats.bestRandomrush || 0) + ' pts';
+  $('gamesOverlay').classList.add('show');
+}
+
+function closeGames() {
+  $('gamesOverlay').classList.remove('show');
+}
+
+function startGame(gameType) {
+  currentGame = gameType;
+  gameRoundsCompleted = 0;
+  gameScore = 0;
+  gameStartTime = Date.now();
+
+  closeGames();
+
+  const titles = { speedrun: 'Speed Run', marathon: 'Accuracy Marathon', randomrush: 'Random Rush' };
+  $('gameActiveTitle').textContent = titles[gameType];
+  $('gameRounds').textContent = '0';
+  $('gameScore').textContent = '0';
+
+  if (gameType === 'randomrush') {
+    gameTimeLimit = 30;
+    $('gameTimer').textContent = '0:30';
+    $('gameInstruction').textContent = 'Score as many as you can in 30 seconds!';
+  } else if (gameType === 'speedrun') {
+    $('gameTimer').textContent = '0:00';
+    $('gameInstruction').textContent = 'Complete 10 rounds as fast as possible!';
+  } else {
+    $('gameTimer').textContent = '0:00';
+    $('gameInstruction').textContent = 'Keep 75%+ accuracy or game over!';
+  }
+
+  $('gameActiveOverlay').classList.add('show');
+
+  // Start timer
+  gameTimerInterval = setInterval(updateGameTimer, 100);
+
+  // Start the game
+  resetGame();
+  state.mode = 'random';
+  startLevel();
+}
+
+function updateGameTimer() {
+  const elapsed = Math.floor((Date.now() - gameStartTime) / 1000);
+
+  if (currentGame === 'randomrush') {
+    const remaining = Math.max(0, gameTimeLimit - elapsed);
+    const mins = Math.floor(remaining / 60);
+    const secs = remaining % 60;
+    $('gameTimer').textContent = mins + ':' + secs.toString().padStart(2, '0');
+
+    if (remaining <= 0) {
+      endGame();
+    }
+  } else {
+    $('gameTimer').textContent = formatTime(elapsed * 1000);
+  }
+}
+
+function formatTime(ms) {
+  const secs = Math.floor(ms / 1000);
+  const mins = Math.floor(secs / 60);
+  const s = secs % 60;
+  return mins + ':' + s.toString().padStart(2, '0');
+}
+
+function onGameRoundComplete(accuracy, score) {
+  if (!currentGame) return;
+
+  gameRoundsCompleted++;
+  gameScore += score;
+  $('gameRounds').textContent = gameRoundsCompleted;
+  $('gameScore').textContent = gameScore;
+
+  if (currentGame === 'speedrun' && gameRoundsCompleted >= 10) {
+    endGame();
+  } else if (currentGame === 'marathon' && accuracy < 75) {
+    endGame();
+  } else {
+    // Continue with next round
+    setTimeout(() => {
+      if (currentGame) {
+        startLevel();
+      }
+    }, 500);
+  }
+}
+
+function endGame() {
+  if (gameTimerInterval) {
+    clearInterval(gameTimerInterval);
+    gameTimerInterval = null;
+  }
+
+  const elapsed = Date.now() - gameStartTime;
+  $('gameActiveOverlay').classList.remove('show');
+
+  // Calculate results
+  let isNewBest = false;
+  let resultValue = '';
+  let resultLabel = '';
+
+  if (currentGame === 'speedrun') {
+    resultValue = formatTime(elapsed);
+    resultLabel = 'Time';
+    $('resultScoreLabel').textContent = 'Time';
+    if (!stats.bestSpeedrun || elapsed < stats.bestSpeedrun) {
+      stats.bestSpeedrun = elapsed;
+      isNewBest = true;
+    }
+  } else if (currentGame === 'marathon') {
+    resultValue = gameRoundsCompleted;
+    resultLabel = 'Rounds';
+    $('resultScoreLabel').textContent = 'Rounds';
+    if (gameRoundsCompleted > stats.bestMarathon) {
+      stats.bestMarathon = gameRoundsCompleted;
+      isNewBest = true;
+    }
+  } else if (currentGame === 'randomrush') {
+    resultValue = gameScore;
+    resultLabel = 'Score';
+    $('resultScoreLabel').textContent = 'Score';
+    if (gameScore > stats.bestRandomrush) {
+      stats.bestRandomrush = gameScore;
+      isNewBest = true;
+    }
+  }
+
+  $('resultScore').textContent = resultValue;
+  $('resultTime').textContent = formatTime(elapsed);
+  $('resultMessage').textContent = isNewBest ? '🎉 New Personal Best!' : 'Keep practicing!';
+  $('resultMessage').style.color = isNewBest ? 'var(--green)' : 'var(--text-secondary)';
+
+  saveStats();
+  $('gameResultOverlay').classList.add('show');
+}
+
+function restartCurrentGame() {
+  $('gameResultOverlay').classList.remove('show');
+  if (currentGame) {
+    startGame(currentGame);
+  }
+}
+
+function closeGameResult() {
+  $('gameResultOverlay').classList.remove('show');
+  currentGame = null;
+  showGames();
+}
+
+// Audio Analysis
+let audioTapTimes = [];
+let audioTapTimeout = null;
+let detectedBpmValue = 0;
+
+function showAudioAnalysis() {
+  closeGames();
+  $('audioInputSection').style.display = 'block';
+  $('audioAnalyzing').classList.remove('show');
+  $('audioResult').style.display = 'none';
+  $('audioOverlay').classList.add('show');
+}
+
+function closeAudio() {
+  $('audioOverlay').classList.remove('show');
+}
+
+function handleAudioTapTempo() {
+  initAudio();
+  const now = performance.now();
+  const btn = $('audioTapBtn');
+  const hint = $('audioTapHint');
+
+  if (audioTapTimes.length > 0 && now - audioTapTimes[audioTapTimes.length - 1] > 2000) {
+    audioTapTimes = [];
+  }
+
+  audioTapTimes.push(now);
+  playClick(1200, 0.3);
+
+  btn.classList.add('listening');
+
+  if (audioTapTimeout) clearTimeout(audioTapTimeout);
+
+  if (audioTapTimes.length >= 2) {
+    let sum = 0;
+    for (let i = 1; i < audioTapTimes.length; i++) {
+      sum += audioTapTimes[i] - audioTapTimes[i - 1];
+    }
+    const avgInterval = sum / (audioTapTimes.length - 1);
+    const bpm = Math.round(60000 / avgInterval);
+    detectedBpmValue = Math.max(30, Math.min(250, bpm));
+
+    hint.textContent = audioTapTimes.length + ' taps → ' + detectedBpmValue + ' BPM';
+
+    if (audioTapTimes.length >= 4) {
+      showDetectedBpm(detectedBpmValue, 'Detected from taps');
+    }
+  } else {
+    hint.textContent = 'Tap ' + (4 - audioTapTimes.length) + ' more times...';
+  }
+
+  audioTapTimeout = setTimeout(() => {
+    btn.classList.remove('listening');
+    hint.textContent = 'Tap 4+ times to detect BPM';
+    audioTapTimes = [];
+  }, 2000);
+}
+
+function analyzeAudioFile(file) {
+  if (!file) return;
+
+  $('audioInputSection').style.display = 'none';
+  $('audioAnalyzing').classList.add('show');
+
+  // Use Web Audio API for basic beat detection
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+    audioContext.decodeAudioData(e.target.result, function(buffer) {
+      const bpm = detectBPM(buffer, audioContext);
+      showDetectedBpm(bpm, 'Detected from audio');
+    }, function() {
+      showDetectedBpm(120, 'Could not analyze - using default');
+    });
+  };
+  reader.readAsArrayBuffer(file);
+}
+
+function detectBPM(buffer, audioContext) {
+  // Simple peak detection for BPM estimation
+  const channelData = buffer.getChannelData(0);
+  const sampleRate = buffer.sampleRate;
+
+  // Downsample and find peaks
+  const downsampleFactor = Math.floor(sampleRate / 200);
+  const samples = [];
+  for (let i = 0; i < channelData.length; i += downsampleFactor) {
+    samples.push(Math.abs(channelData[i]));
+  }
+
+  // Find peaks
+  const threshold = Math.max(...samples) * 0.5;
+  const peaks = [];
+  for (let i = 1; i < samples.length - 1; i++) {
+    if (samples[i] > threshold && samples[i] > samples[i-1] && samples[i] > samples[i+1]) {
+      peaks.push(i);
+    }
+  }
+
+  // Calculate intervals between peaks
+  if (peaks.length < 2) return 120;
+
+  const intervals = [];
+  for (let i = 1; i < Math.min(peaks.length, 50); i++) {
+    intervals.push(peaks[i] - peaks[i-1]);
+  }
+
+  // Average interval
+  const avgInterval = intervals.reduce((a, b) => a + b, 0) / intervals.length;
+  const secondsPerBeat = (avgInterval * downsampleFactor) / sampleRate;
+  const bpm = Math.round(60 / secondsPerBeat);
+
+  // Constrain to reasonable range
+  let result = bpm;
+  while (result < 60) result *= 2;
+  while (result > 180) result /= 2;
+
+  return Math.round(result);
+}
+
+function showDetectedBpm(bpm, confidence) {
+  detectedBpmValue = bpm;
+  $('audioAnalyzing').classList.remove('show');
+  $('audioInputSection').style.display = 'none';
+  $('detectedBpm').textContent = bpm;
+  $('detectedConfidence').textContent = confidence;
+  $('audioResult').style.display = 'block';
+}
+
+function useDetectedBpm() {
+  state.customBpm = detectedBpmValue;
+  state.metronomeBpm = detectedBpmValue;
+  $('metronomeBpm').textContent = detectedBpmValue;
+  closeAudio();
+  setMode('custom');
+  showCopiedToast('BPM set to ' + detectedBpmValue);
+}
+
+function saveDetectedAsPreset() {
+  const preset = {
+    id: Date.now(),
+    name: 'Detected ' + detectedBpmValue + ' BPM',
+    mode: 'custom',
+    musicalMode: 'none',
+    customBpm: detectedBpmValue
+  };
+
+  if (!stats.presets) stats.presets = [];
+  stats.presets.unshift(preset);
+  if (stats.presets.length > 10) stats.presets.pop();
+
+  saveStats();
+  closeAudio();
+  showCopiedToast('Preset saved!');
+}
 
 function setMusicalMode(m) {
   state.musicalMode = m;
@@ -406,12 +2110,31 @@ function setPoly(v) {
 }
 
 function setMode(mode) {
+  // Stop free metronome if running
+  if (state.metronomeRunning) stopFreeMetronome();
+
   state.mode = mode;
   document.querySelectorAll('.mode-option').forEach(b => b.classList.toggle('active', b.dataset.mode === mode));
   $('modeLabel').textContent = mode.charAt(0).toUpperCase() + mode.slice(1);
   $('tempoAdjuster').classList.toggle('show', mode === 'custom');
+  $('metronomeControls').classList.toggle('show', mode === 'metronome');
   $('skipBtn').textContent = mode === 'custom' ? 'Reset' : 'Skip';
-  resetGame(); startLevel();
+
+  // Show/hide elements for metronome mode
+  const isMetronome = mode === 'metronome';
+  $('tapButton').parentElement.style.display = isMetronome ? 'none' : '';
+  $('keyboardHint').style.display = isMetronome ? 'none' : '';
+  document.querySelector('.live-stats').style.display = isMetronome ? 'none' : '';
+  document.querySelector('.controls').style.display = isMetronome ? 'none' : '';
+  $('levelDots').style.display = isMetronome ? 'none' : '';
+  $('tempoBadge').style.display = isMetronome ? 'none' : '';
+  $('tempoNumber').style.display = isMetronome ? 'none' : '';
+  $('tempoContext').style.display = isMetronome ? 'none' : '';
+  $('metronomeBpm').textContent = state.metronomeBpm;
+
+  if (!isMetronome) {
+    resetGame(); startLevel();
+  }
 }
 
 function adjustTempo(d) {
@@ -539,31 +2262,50 @@ function handleTap(e) {
 
 function completeRound() {
   state.isPlaying = false; stopMetronome();
-  
+
   const userBpm = calculateBpm();
   let target = state.targetBpm;
   if (state.musicalMode === 'tempo') target = Math.round((state.startBpm + state.endBpm) / 2);
-  
+
   const diff = Math.abs(userBpm - target);
+  const signedDiff = userBpm - target; // Positive = rushing, Negative = dragging
   const accuracy = Math.max(0, 100 - (diff / target) * 100);
   const score = Math.round(accuracy * 10);
-  
+
   state.totalScore += score; state.levelScores.push(accuracy); stats.rounds++;
   stats.accuracyHistory.push(accuracy);
   if (stats.accuracyHistory.length > 100) stats.accuracyHistory.shift();
+
+  // Track tempo differences for insights
+  if (!stats.tempoDiffs) stats.tempoDiffs = [];
+  stats.tempoDiffs.push(signedDiff);
+  if (stats.tempoDiffs.length > 100) stats.tempoDiffs.shift();
+
   if (accuracy > stats.bestAccuracy) stats.bestAccuracy = accuracy;
   if (accuracy >= 95) { state.perfectCount++; stats.perfectRounds++; }
   if (state.mode === 'challenge' && state.totalScore > stats.highScore) stats.highScore = state.totalScore;
+
+  // Update combo and record practice
+  const isGoodRound = accuracy >= 75;
+  updateCombo(isGoodRound);
+  recordPractice();
+  checkAchievements();
   saveStats();
-  
+
   const toast = $('feedbackToast');
-  if (accuracy >= 95) { toast.className = 'feedback-toast perfect'; toast.textContent = 'PERFECT! +' + score; playSuccess(); }
-  else if (accuracy >= 75) { toast.className = 'feedback-toast good'; toast.textContent = 'GOOD +' + score; playSuccess(); }
+  let comboText = currentCombo >= 2 ? ' (' + currentCombo + 'x)' : '';
+  if (accuracy >= 95) { toast.className = 'feedback-toast perfect'; toast.textContent = 'PERFECT! +' + score + comboText; playSuccess(); }
+  else if (accuracy >= 75) { toast.className = 'feedback-toast good'; toast.textContent = 'GOOD +' + score + comboText; playSuccess(); }
   else { toast.className = 'feedback-toast off'; toast.textContent = 'OFF +' + score; playFail(); }
   toast.classList.add('show'); setTimeout(() => toast.classList.remove('show'), 1200);
-  
+
   $('liveScore').textContent = state.totalScore;
   $('tapLabel').textContent = 'OK'; $('tapCount').textContent = '';
+
+  // Notify game mode if active
+  if (currentGame) {
+    onGameRoundComplete(accuracy, score);
+  }
 }
 
 function stopMetronome() { if (metronomeTimeout) { clearTimeout(metronomeTimeout); metronomeTimeout = null; } }
@@ -703,12 +2445,24 @@ function startGame() { initAudio(); $('welcomeOverlay').classList.remove('show')
 
 function init() {
   loadStats();
+  setupPWA();
   $('progressRing').style.strokeDasharray = circumference;
   $('progressRing').style.strokeDashoffset = circumference;
   $('tapButton').addEventListener('touchstart', handleTap, {passive: false});
   $('tapButton').addEventListener('mousedown', handleTap);
   document.addEventListener('touchmove', e => { if (!e.target.closest('.overlay')) e.preventDefault(); }, {passive: false});
+  document.addEventListener('keydown', handleKeydown);
   updateBeatIndicator(); updatePolyDisplay();
+
+  // Hide keyboard hint on touch devices
+  if ('ontouchstart' in window) {
+    $('keyboardHint').style.display = 'none';
+  }
+
+  // Schedule practice reminders if enabled
+  if (stats.notificationsEnabled) {
+    scheduleReminder();
+  }
 }
 
 init();
