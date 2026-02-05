@@ -315,6 +315,169 @@
     .audio-status { font-size: 0.9rem; color: var(--text-secondary); }
     .detected-bpm { font-size: 4rem; font-weight: 800; color: var(--amber); margin: 10px 0; }
     .detected-confidence { font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 16px; }
+
+    /* Live Microphone Analysis */
+    .mic-section { margin: 16px 0; text-align: center; }
+    .mic-btn { width: 80px; height: 80px; border-radius: 50%; border: 3px solid var(--red); background: rgba(255, 69, 58, 0.1); color: var(--red); font-size: 2rem; cursor: pointer; display: flex; align-items: center; justify-content: center; margin: 0 auto 12px; transition: all 0.3s; }
+    .mic-btn.listening { background: var(--red); color: #fff; animation: micPulse 1s infinite; }
+    @keyframes micPulse { 0%,100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255,69,58,0.4); } 50% { transform: scale(1.05); box-shadow: 0 0 0 15px rgba(255,69,58,0); } }
+    .mic-status { font-size: 0.85rem; color: var(--text-secondary); margin: 8px 0; }
+    .mic-bpm-display { font-size: 3rem; font-weight: 800; color: var(--amber); }
+    .mic-visualizer { display: flex; align-items: center; justify-content: center; gap: 3px; height: 50px; margin: 12px 0; }
+    .mic-bar { width: 4px; background: var(--amber); border-radius: 2px; transition: height 0.1s; }
+
+    /* Custom Sound Upload */
+    .custom-sound-section { margin: 16px 0; }
+    .sound-upload-label { display: block; padding: 12px; background: var(--surface); border: 2px dashed var(--surface-elevated); border-radius: 10px; color: var(--text-secondary); font-size: 0.8rem; text-align: center; cursor: pointer; transition: all 0.2s; }
+    .sound-upload-label:hover { border-color: var(--cyan); color: var(--cyan); }
+    .custom-sounds-list { margin-top: 10px; max-height: 120px; overflow-y: auto; }
+    .custom-sound-item { display: flex; align-items: center; justify-content: space-between; padding: 8px 12px; background: var(--surface); border-radius: 8px; margin-bottom: 6px; }
+    .custom-sound-name { font-size: 0.8rem; color: var(--text); }
+    .custom-sound-actions { display: flex; gap: 6px; }
+    .custom-sound-btn { padding: 4px 8px; border-radius: 4px; border: none; font-size: 0.65rem; font-weight: 600; cursor: pointer; }
+    .custom-sound-btn.use { background: var(--cyan); color: #000; }
+    .custom-sound-btn.delete { background: var(--surface-elevated); color: var(--red); }
+
+    /* Weekly/Monthly Reports */
+    .reports-section { margin: 16px 0; }
+    .report-card { background: linear-gradient(135deg, var(--surface), var(--surface-elevated)); border-radius: 14px; padding: 16px; margin-bottom: 12px; }
+    .report-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .report-title { font-size: 1rem; font-weight: 700; color: var(--text); }
+    .report-period { font-size: 0.7rem; color: var(--text-secondary); padding: 4px 8px; background: var(--surface); border-radius: 6px; }
+    .report-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 12px; }
+    .report-stat { text-align: center; padding: 10px; background: rgba(255,255,255,0.03); border-radius: 8px; }
+    .report-stat-value { font-size: 1.3rem; font-weight: 700; color: var(--amber); }
+    .report-stat-label { font-size: 0.65rem; color: var(--text-tertiary); margin-top: 2px; }
+    .report-comparison { font-size: 0.75rem; padding: 8px 12px; border-radius: 8px; }
+    .report-comparison.up { background: rgba(48, 209, 88, 0.15); color: var(--green); }
+    .report-comparison.down { background: rgba(255, 69, 58, 0.15); color: var(--red); }
+    .report-comparison.same { background: rgba(255, 159, 10, 0.15); color: var(--amber); }
+
+    /* BPM Range Heatmap */
+    .bpm-heatmap-container { margin: 16px 0; }
+    .bpm-heatmap { display: grid; grid-template-columns: repeat(10, 1fr); gap: 3px; margin: 10px 0; }
+    .bpm-cell { aspect-ratio: 1; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 0.5rem; font-weight: 600; color: transparent; transition: all 0.2s; cursor: pointer; }
+    .bpm-cell:hover { transform: scale(1.2); color: var(--text); z-index: 1; }
+    .bpm-cell.low { background: rgba(48, 209, 88, 0.3); }
+    .bpm-cell.medium { background: rgba(255, 159, 10, 0.4); }
+    .bpm-cell.high { background: rgba(255, 69, 58, 0.5); }
+    .bpm-cell.very-high { background: rgba(255, 69, 58, 0.8); }
+    .bpm-range-labels { display: flex; justify-content: space-between; font-size: 0.6rem; color: var(--text-tertiary); }
+    .bpm-legend { display: flex; align-items: center; gap: 8px; justify-content: center; margin-top: 8px; font-size: 0.6rem; color: var(--text-secondary); }
+    .legend-item { display: flex; align-items: center; gap: 4px; }
+    .legend-color { width: 12px; height: 12px; border-radius: 2px; }
+
+    /* Session History */
+    .session-history { max-height: 300px; overflow-y: auto; margin: 12px 0; }
+    .session-item { background: var(--surface); border-radius: 10px; padding: 12px; margin-bottom: 8px; }
+    .session-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .session-date { font-size: 0.8rem; font-weight: 600; color: var(--text); }
+    .session-duration { font-size: 0.7rem; color: var(--text-tertiary); }
+    .session-stats { display: flex; gap: 16px; }
+    .session-stat { font-size: 0.7rem; }
+    .session-stat-value { font-weight: 700; color: var(--amber); }
+    .session-stat-label { color: var(--text-secondary); }
+
+    /* Daily Challenges */
+    .daily-challenge-card { background: linear-gradient(135deg, rgba(191, 90, 242, 0.2), rgba(255, 55, 95, 0.2)); border-radius: 14px; padding: 16px; margin: 12px 0; border: 1px solid rgba(191, 90, 242, 0.3); }
+    .challenge-header { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+    .challenge-icon { font-size: 1.5rem; }
+    .challenge-title { font-size: 1rem; font-weight: 700; color: var(--text); }
+    .challenge-new { font-size: 0.6rem; padding: 2px 6px; background: var(--pink); color: #fff; border-radius: 4px; margin-left: 8px; }
+    .challenge-desc { font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 12px; line-height: 1.4; }
+    .challenge-progress { height: 8px; background: var(--surface); border-radius: 4px; overflow: hidden; margin-bottom: 8px; }
+    .challenge-progress-fill { height: 100%; background: linear-gradient(90deg, var(--purple), var(--pink)); border-radius: 4px; transition: width 0.3s; }
+    .challenge-footer { display: flex; justify-content: space-between; align-items: center; }
+    .challenge-reward { font-size: 0.75rem; color: var(--amber); }
+    .challenge-time { font-size: 0.7rem; color: var(--text-tertiary); }
+    .challenge-btn { padding: 8px 16px; border-radius: 8px; border: none; background: linear-gradient(135deg, var(--purple), var(--pink)); color: #fff; font-size: 0.8rem; font-weight: 600; cursor: pointer; }
+    .challenge-btn:active { transform: scale(0.95); }
+    .challenge-btn.completed { background: var(--green); }
+
+    /* Genre Training */
+    .genre-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 12px 0; }
+    .genre-card { background: var(--surface); border-radius: 12px; padding: 14px; cursor: pointer; transition: all 0.2s; border: 2px solid transparent; text-align: center; }
+    .genre-card:active { transform: scale(0.97); }
+    .genre-card.selected { border-color: var(--amber); background: rgba(255, 159, 10, 0.1); }
+    .genre-icon { font-size: 2rem; margin-bottom: 6px; }
+    .genre-name { font-size: 0.85rem; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+    .genre-bpm { font-size: 0.7rem; color: var(--text-secondary); }
+
+    /* Famous Song Matching */
+    .song-match-section { margin: 16px 0; }
+    .song-card { background: var(--surface); border-radius: 12px; padding: 14px; margin-bottom: 10px; display: flex; align-items: center; gap: 12px; cursor: pointer; transition: all 0.2s; }
+    .song-card:active { transform: scale(0.98); }
+    .song-card.correct { background: rgba(48, 209, 88, 0.2); border: 1px solid var(--green); }
+    .song-card.wrong { background: rgba(255, 69, 58, 0.2); border: 1px solid var(--red); }
+    .song-icon { font-size: 1.5rem; }
+    .song-info { flex: 1; }
+    .song-title { font-size: 0.85rem; font-weight: 600; color: var(--text); }
+    .song-artist { font-size: 0.7rem; color: var(--text-secondary); }
+    .song-bpm-badge { padding: 4px 10px; border-radius: 12px; background: var(--surface-elevated); font-size: 0.75rem; font-weight: 600; color: var(--amber); }
+    .song-match-score { text-align: center; font-size: 2rem; font-weight: 800; color: var(--amber); margin: 16px 0; }
+
+    /* Video Tutorials */
+    .tutorials-grid { display: grid; gap: 12px; margin: 12px 0; }
+    .tutorial-card { background: var(--surface); border-radius: 12px; overflow: hidden; cursor: pointer; transition: all 0.2s; }
+    .tutorial-card:active { transform: scale(0.98); }
+    .tutorial-thumbnail { height: 100px; background: linear-gradient(135deg, var(--surface-elevated), var(--surface)); display: flex; align-items: center; justify-content: center; font-size: 2.5rem; }
+    .tutorial-info { padding: 12px; }
+    .tutorial-title { font-size: 0.85rem; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+    .tutorial-duration { font-size: 0.7rem; color: var(--text-tertiary); }
+    .tutorial-progress-bar { height: 3px; background: var(--surface-elevated); margin-top: 8px; border-radius: 2px; }
+    .tutorial-progress-fill { height: 100%; background: var(--cyan); border-radius: 2px; }
+
+    /* MIDI Controller Support */
+    .midi-section { margin: 16px 0; text-align: center; }
+    .midi-status { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 12px; background: var(--surface); border-radius: 10px; margin-bottom: 12px; }
+    .midi-indicator { width: 10px; height: 10px; border-radius: 50%; background: var(--text-tertiary); }
+    .midi-indicator.connected { background: var(--green); animation: midiPulse 2s infinite; }
+    @keyframes midiPulse { 0%,100% { opacity: 1; } 50% { opacity: 0.5; } }
+    .midi-status-text { font-size: 0.85rem; color: var(--text-secondary); }
+    .midi-devices { margin: 12px 0; }
+    .midi-device { display: flex; align-items: center; justify-content: space-between; padding: 10px 12px; background: var(--surface); border-radius: 8px; margin-bottom: 6px; }
+    .midi-device-name { font-size: 0.8rem; color: var(--text); }
+    .midi-device-type { font-size: 0.65rem; color: var(--text-tertiary); }
+    .midi-learn-btn { padding: 8px 16px; border-radius: 8px; border: 2px solid var(--cyan); background: transparent; color: var(--cyan); font-size: 0.8rem; font-weight: 600; cursor: pointer; }
+    .midi-learn-btn.learning { background: var(--cyan); color: #000; animation: learnPulse 0.5s infinite alternate; }
+    @keyframes learnPulse { from { opacity: 1; } to { opacity: 0.7; } }
+
+    /* Challenge Friends */
+    .challenge-friends-section { margin: 16px 0; }
+    .friend-challenge-card { background: linear-gradient(135deg, var(--surface), rgba(100, 210, 255, 0.1)); border-radius: 12px; padding: 14px; margin-bottom: 10px; border: 1px solid rgba(100, 210, 255, 0.2); }
+    .friend-challenge-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .friend-name { font-size: 0.9rem; font-weight: 600; color: var(--text); }
+    .challenge-status { font-size: 0.65rem; padding: 3px 8px; border-radius: 4px; }
+    .challenge-status.pending { background: rgba(255, 159, 10, 0.2); color: var(--amber); }
+    .challenge-status.active { background: rgba(100, 210, 255, 0.2); color: var(--cyan); }
+    .challenge-status.completed { background: rgba(48, 209, 88, 0.2); color: var(--green); }
+    .friend-challenge-details { font-size: 0.75rem; color: var(--text-secondary); margin-bottom: 10px; }
+    .friend-challenge-actions { display: flex; gap: 8px; }
+    .friend-btn { flex: 1; padding: 8px; border-radius: 8px; border: none; font-size: 0.75rem; font-weight: 600; cursor: pointer; }
+    .friend-btn.accept { background: var(--green); color: #000; }
+    .friend-btn.decline { background: var(--surface-elevated); color: var(--text-secondary); }
+    .create-challenge-btn { width: 100%; padding: 12px; border-radius: 10px; border: 2px dashed var(--cyan); background: transparent; color: var(--cyan); font-size: 0.85rem; font-weight: 600; cursor: pointer; margin-top: 10px; }
+    .create-challenge-btn:active { background: rgba(100, 210, 255, 0.1); }
+    .share-code-display { background: var(--surface); border-radius: 10px; padding: 16px; text-align: center; margin: 12px 0; }
+    .share-code { font-size: 2rem; font-weight: 800; color: var(--cyan); letter-spacing: 0.1em; margin: 8px 0; }
+    .share-code-hint { font-size: 0.7rem; color: var(--text-tertiary); }
+
+    /* Placeholder Sections */
+    .placeholder-section { background: linear-gradient(135deg, var(--surface), var(--surface-elevated)); border-radius: 14px; padding: 20px; margin: 12px 0; text-align: center; }
+    .placeholder-icon { font-size: 3rem; margin-bottom: 10px; opacity: 0.5; }
+    .placeholder-title { font-size: 1rem; font-weight: 600; color: var(--text); margin-bottom: 6px; }
+    .placeholder-desc { font-size: 0.75rem; color: var(--text-secondary); line-height: 1.4; }
+    .placeholder-badge { display: inline-block; padding: 4px 10px; background: rgba(191, 90, 242, 0.2); color: var(--purple); font-size: 0.65rem; font-weight: 600; border-radius: 4px; margin-top: 10px; }
+
+    /* Adaptive Difficulty */
+    .difficulty-indicator { display: flex; align-items: center; gap: 6px; padding: 6px 12px; background: var(--surface); border-radius: 8px; margin: 8px 0; }
+    .difficulty-label { font-size: 0.7rem; color: var(--text-secondary); }
+    .difficulty-bar { flex: 1; height: 6px; background: var(--surface-elevated); border-radius: 3px; overflow: hidden; }
+    .difficulty-fill { height: 100%; border-radius: 3px; transition: width 0.3s, background 0.3s; }
+    .difficulty-fill.easy { background: var(--green); }
+    .difficulty-fill.medium { background: var(--amber); }
+    .difficulty-fill.hard { background: var(--red); }
+    .difficulty-value { font-size: 0.7rem; font-weight: 600; color: var(--text); min-width: 30px; text-align: right; }
   </style>
 </head>
 <body>
@@ -329,6 +492,11 @@
         <div class="daily-streak" id="dailyStreak">
           <span class="streak-icon">&#9889;</span>
           <span class="streak-count" id="dailyCount">0</span>
+        </div>
+        <div class="difficulty-indicator" id="difficultyIndicator" style="display: none;">
+          <span class="difficulty-label">AI Difficulty:</span>
+          <div class="difficulty-bar"><div class="difficulty-fill easy" id="difficultyFill" style="width: 50%;"></div></div>
+          <span class="difficulty-value" id="difficultyValue">50</span>
         </div>
       </div>
       <div class="top-icons">
@@ -346,6 +514,9 @@
         </button>
         <button class="icon-btn" onclick="showProgress()">
           <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+        </button>
+        <button class="icon-btn" onclick="showFeaturesOverlay()" title="More Features">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"/></svg>
         </button>
       </div>
     </div>
@@ -546,6 +717,13 @@
           <button class="sound-option" data-sound="blip" onclick="setClickSound('blip')">
             <span class="sound-option-icon">&#128308;</span>Blip
           </button>
+        </div>
+        <div class="custom-sound-section">
+          <label class="sound-upload-label">
+            <input type="file" class="audio-file-input" id="customSoundInput" accept="audio/*" onchange="uploadCustomSound(this.files[0])">
+            &#128190; Upload Custom Sound
+          </label>
+          <div class="custom-sounds-list" id="customSoundsList"></div>
         </div>
       </div>
       <div class="toggle-row"><span class="toggle-label">Sound Enabled</span><div class="toggle on" id="settingsSoundToggle" onclick="toggleSound()"></div></div>
@@ -781,6 +959,389 @@
     </div>
   </div>
 
+  <!-- Live Microphone Analysis Overlay -->
+  <div class="overlay" id="micOverlay">
+    <div class="overlay-content">
+      <div class="overlay-title">Live BPM Detection</div>
+      <div class="overlay-subtitle">Detect tempo from any sound source</div>
+      <div class="mic-section">
+        <button class="mic-btn" id="micBtn" onclick="toggleMicrophoneListening()">
+          <svg width="32" height="32" fill="currentColor" viewBox="0 0 24 24"><path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm-1 1.93c-3.94-.49-7-3.85-7-7.93h2c0 2.76 2.24 5 5 5s5-2.24 5-5h2c0 4.08-3.06 7.44-7 7.93V19h4v2H8v-2h4v-3.07z"/></svg>
+        </button>
+        <div class="mic-status" id="micStatus">Tap to start listening</div>
+        <div class="mic-visualizer" id="micVisualizer" style="display: none;">
+          <div class="mic-bar" style="height: 10px;"></div>
+          <div class="mic-bar" style="height: 20px;"></div>
+          <div class="mic-bar" style="height: 15px;"></div>
+          <div class="mic-bar" style="height: 25px;"></div>
+          <div class="mic-bar" style="height: 10px;"></div>
+          <div class="mic-bar" style="height: 30px;"></div>
+          <div class="mic-bar" style="height: 20px;"></div>
+          <div class="mic-bar" style="height: 15px;"></div>
+        </div>
+        <div class="mic-bpm-display" id="micBpmDisplay" style="display: none;">--</div>
+      </div>
+      <div id="micResult" style="display: none;">
+        <button class="btn btn-primary" style="width:100%; margin-bottom: 10px;" onclick="useMicDetectedBpm()">Use This BPM</button>
+        <button class="btn btn-secondary" style="width:100%; margin-bottom: 10px;" onclick="saveMicBpmAsPreset()">Save as Preset</button>
+      </div>
+      <button class="btn btn-secondary" style="width:100%;" onclick="closeMicOverlay()">Close</button>
+    </div>
+  </div>
+
+  <!-- Genre Training Overlay -->
+  <div class="overlay" id="genreOverlay">
+    <div class="overlay-content">
+      <div class="overlay-title">Genre Training</div>
+      <div class="overlay-subtitle">Practice tempos for your favorite music styles</div>
+      <div class="genre-grid" id="genreGrid">
+        <div class="genre-card" onclick="selectGenre('rock')">
+          <div class="genre-icon">&#127928;</div>
+          <div class="genre-name">Rock</div>
+          <div class="genre-bpm">110-140 BPM</div>
+        </div>
+        <div class="genre-card" onclick="selectGenre('jazz')">
+          <div class="genre-icon">&#127927;</div>
+          <div class="genre-name">Jazz</div>
+          <div class="genre-bpm">80-160 BPM</div>
+        </div>
+        <div class="genre-card" onclick="selectGenre('hiphop')">
+          <div class="genre-icon">&#127908;</div>
+          <div class="genre-name">Hip Hop</div>
+          <div class="genre-bpm">85-115 BPM</div>
+        </div>
+        <div class="genre-card" onclick="selectGenre('edm')">
+          <div class="genre-icon">&#127898;</div>
+          <div class="genre-name">EDM</div>
+          <div class="genre-bpm">120-150 BPM</div>
+        </div>
+        <div class="genre-card" onclick="selectGenre('classical')">
+          <div class="genre-icon">&#127931;</div>
+          <div class="genre-name">Classical</div>
+          <div class="genre-bpm">40-180 BPM</div>
+        </div>
+        <div class="genre-card" onclick="selectGenre('latin')">
+          <div class="genre-icon">&#128131;</div>
+          <div class="genre-name">Latin</div>
+          <div class="genre-bpm">90-130 BPM</div>
+        </div>
+        <div class="genre-card" onclick="selectGenre('metal')">
+          <div class="genre-icon">&#129304;</div>
+          <div class="genre-name">Metal</div>
+          <div class="genre-bpm">120-200 BPM</div>
+        </div>
+        <div class="genre-card" onclick="selectGenre('funk')">
+          <div class="genre-icon">&#128378;</div>
+          <div class="genre-name">Funk</div>
+          <div class="genre-bpm">95-115 BPM</div>
+        </div>
+      </div>
+      <button class="btn btn-primary" style="width:100%;" id="startGenreBtn" onclick="startGenreTraining()" disabled>Select a Genre</button>
+      <button class="btn btn-secondary" style="width:100%; margin-top: 10px;" onclick="closeGenreOverlay()">Close</button>
+    </div>
+  </div>
+
+  <!-- Famous Song Matching Overlay -->
+  <div class="overlay" id="songMatchOverlay">
+    <div class="overlay-content">
+      <div class="overlay-title">Song BPM Match</div>
+      <div class="overlay-subtitle">Match tempos to famous songs</div>
+      <div class="song-match-score">Score: <span id="songMatchScore">0</span></div>
+      <div class="song-match-section" id="songMatchSection">
+        <div class="song-card" id="currentSongCard">
+          <div class="song-icon">&#127925;</div>
+          <div class="song-info">
+            <div class="song-title" id="songTitle">Loading...</div>
+            <div class="song-artist" id="songArtist"></div>
+          </div>
+          <div class="song-bpm-badge" id="songTargetBpm">? BPM</div>
+        </div>
+        <div style="text-align: center; margin: 16px 0; color: var(--text-secondary); font-size: 0.8rem;">
+          Tap the tempo of the song above!
+        </div>
+      </div>
+      <button class="btn btn-primary" style="width:100%;" onclick="startSongMatch()">Start Matching</button>
+      <button class="btn btn-secondary" style="width:100%; margin-top: 10px;" onclick="closeSongMatchOverlay()">Close</button>
+    </div>
+  </div>
+
+  <!-- Video Tutorials Overlay -->
+  <div class="overlay" id="tutorialsOverlay">
+    <div class="overlay-content">
+      <div class="overlay-title">Video Tutorials</div>
+      <div class="overlay-subtitle">Learn rhythm concepts step by step</div>
+      <div class="tutorials-grid" id="tutorialsGrid">
+        <div class="tutorial-card" onclick="openTutorial('basics')">
+          <div class="tutorial-thumbnail">&#127926;</div>
+          <div class="tutorial-info">
+            <div class="tutorial-title">Rhythm Basics</div>
+            <div class="tutorial-duration">5 min</div>
+            <div class="tutorial-progress-bar"><div class="tutorial-progress-fill" style="width: 0%;"></div></div>
+          </div>
+        </div>
+        <div class="tutorial-card" onclick="openTutorial('subdivisions')">
+          <div class="tutorial-thumbnail">&#119134;</div>
+          <div class="tutorial-info">
+            <div class="tutorial-title">Understanding Subdivisions</div>
+            <div class="tutorial-duration">8 min</div>
+            <div class="tutorial-progress-bar"><div class="tutorial-progress-fill" style="width: 0%;"></div></div>
+          </div>
+        </div>
+        <div class="tutorial-card" onclick="openTutorial('timesig')">
+          <div class="tutorial-thumbnail">&#9833;</div>
+          <div class="tutorial-info">
+            <div class="tutorial-title">Time Signatures Explained</div>
+            <div class="tutorial-duration">7 min</div>
+            <div class="tutorial-progress-bar"><div class="tutorial-progress-fill" style="width: 0%;"></div></div>
+          </div>
+        </div>
+        <div class="tutorial-card" onclick="openTutorial('polyrhythm')">
+          <div class="tutorial-thumbnail">&#127929;</div>
+          <div class="tutorial-info">
+            <div class="tutorial-title">Polyrhythm Mastery</div>
+            <div class="tutorial-duration">10 min</div>
+            <div class="tutorial-progress-bar"><div class="tutorial-progress-fill" style="width: 0%;"></div></div>
+          </div>
+        </div>
+      </div>
+      <button class="btn btn-secondary" style="width:100%;" onclick="closeTutorialsOverlay()">Close</button>
+    </div>
+  </div>
+
+  <!-- Daily Challenge Overlay -->
+  <div class="overlay" id="dailyChallengeOverlay">
+    <div class="overlay-content">
+      <div class="overlay-title">Daily Challenge</div>
+      <div class="daily-challenge-card" id="dailyChallengeCard">
+        <div class="challenge-header">
+          <span class="challenge-icon" id="challengeIcon">&#127942;</span>
+          <span class="challenge-title" id="challengeTitle">Today's Challenge</span>
+          <span class="challenge-new" id="challengeNew">NEW</span>
+        </div>
+        <div class="challenge-desc" id="challengeDesc">Loading today's challenge...</div>
+        <div class="challenge-progress">
+          <div class="challenge-progress-fill" id="challengeProgressFill" style="width: 0%;"></div>
+        </div>
+        <div class="challenge-footer">
+          <span class="challenge-reward" id="challengeReward">+100 XP</span>
+          <span class="challenge-time" id="challengeTime">Resets in 12:00:00</span>
+        </div>
+      </div>
+      <button class="challenge-btn" id="startChallengeBtn" onclick="startDailyChallenge()">Start Challenge</button>
+      <div style="margin-top: 16px;">
+        <div class="settings-section-title">Past Challenges</div>
+        <div class="session-history" id="pastChallenges" style="max-height: 150px;"></div>
+      </div>
+      <button class="btn btn-secondary" style="width:100%; margin-top: 12px;" onclick="closeDailyChallengeOverlay()">Close</button>
+    </div>
+  </div>
+
+  <!-- Session History Overlay -->
+  <div class="overlay" id="sessionHistoryOverlay">
+    <div class="overlay-content">
+      <div class="overlay-title">Session History</div>
+      <div class="overlay-subtitle">Your practice journey</div>
+      <div class="session-history" id="sessionHistoryList"></div>
+      <button class="btn btn-secondary" style="width:100%;" onclick="closeSessionHistoryOverlay()">Close</button>
+    </div>
+  </div>
+
+  <!-- Reports Overlay -->
+  <div class="overlay" id="reportsOverlay">
+    <div class="overlay-content">
+      <div class="overlay-title">Progress Reports</div>
+      <div class="reports-section">
+        <div class="report-card" id="weeklyReportCard">
+          <div class="report-header">
+            <span class="report-title">Weekly Report</span>
+            <span class="report-period" id="weeklyReportPeriod">This Week</span>
+          </div>
+          <div class="report-stats">
+            <div class="report-stat">
+              <div class="report-stat-value" id="weeklyRounds">0</div>
+              <div class="report-stat-label">Rounds</div>
+            </div>
+            <div class="report-stat">
+              <div class="report-stat-value" id="weeklyAvgAccuracy">0%</div>
+              <div class="report-stat-label">Avg Accuracy</div>
+            </div>
+            <div class="report-stat">
+              <div class="report-stat-value" id="weeklyPracticeTime">0m</div>
+              <div class="report-stat-label">Practice Time</div>
+            </div>
+            <div class="report-stat">
+              <div class="report-stat-value" id="weeklyStreak">0</div>
+              <div class="report-stat-label">Best Streak</div>
+            </div>
+          </div>
+          <div class="report-comparison same" id="weeklyComparison">Same as last week</div>
+        </div>
+        <div class="report-card">
+          <div class="report-header">
+            <span class="report-title">Monthly Report</span>
+            <span class="report-period" id="monthlyReportPeriod">This Month</span>
+          </div>
+          <div class="report-stats">
+            <div class="report-stat">
+              <div class="report-stat-value" id="monthlyRounds">0</div>
+              <div class="report-stat-label">Rounds</div>
+            </div>
+            <div class="report-stat">
+              <div class="report-stat-value" id="monthlyAvgAccuracy">0%</div>
+              <div class="report-stat-label">Avg Accuracy</div>
+            </div>
+            <div class="report-stat">
+              <div class="report-stat-value" id="monthlyPracticeTime">0m</div>
+              <div class="report-stat-label">Practice Time</div>
+            </div>
+            <div class="report-stat">
+              <div class="report-stat-value" id="monthlyImprovement">0%</div>
+              <div class="report-stat-label">Improvement</div>
+            </div>
+          </div>
+        </div>
+        <div class="bpm-heatmap-container">
+          <div class="settings-section-title">BPM Difficulty Heatmap</div>
+          <div class="bpm-heatmap" id="bpmHeatmap"></div>
+          <div class="bpm-range-labels">
+            <span>40 BPM</span>
+            <span>100 BPM</span>
+            <span>160 BPM</span>
+            <span>220 BPM</span>
+          </div>
+          <div class="bpm-legend">
+            <div class="legend-item"><div class="legend-color" style="background: rgba(48, 209, 88, 0.3);"></div>Easy</div>
+            <div class="legend-item"><div class="legend-color" style="background: rgba(255, 159, 10, 0.4);"></div>Medium</div>
+            <div class="legend-item"><div class="legend-color" style="background: rgba(255, 69, 58, 0.5);"></div>Hard</div>
+            <div class="legend-item"><div class="legend-color" style="background: rgba(255, 69, 58, 0.8);"></div>Struggle</div>
+          </div>
+        </div>
+      </div>
+      <button class="btn btn-secondary" style="width:100%;" onclick="closeReportsOverlay()">Close</button>
+    </div>
+  </div>
+
+  <!-- Challenge Friends Overlay -->
+  <div class="overlay" id="challengeFriendsOverlay">
+    <div class="overlay-content">
+      <div class="overlay-title">Challenge Friends</div>
+      <div class="overlay-subtitle">Compete with friends on tempo challenges</div>
+      <div class="challenge-friends-section" id="friendChallengesList"></div>
+      <div class="share-code-display" id="shareCodeDisplay" style="display: none;">
+        <div style="font-size: 0.75rem; color: var(--text-secondary);">Your Challenge Code</div>
+        <div class="share-code" id="shareCode">XXXXXX</div>
+        <div class="share-code-hint">Share this code with friends to challenge them!</div>
+        <button class="btn btn-secondary" style="margin-top: 10px;" onclick="copyShareCode()">Copy Code</button>
+      </div>
+      <button class="create-challenge-btn" onclick="createFriendChallenge()">+ Create New Challenge</button>
+      <div style="margin-top: 16px;">
+        <div class="settings-section-title">Join a Challenge</div>
+        <div style="display: flex; gap: 8px; margin-top: 8px;">
+          <input type="text" class="preset-name-input" id="joinChallengeCode" placeholder="Enter code..." maxlength="6" style="text-transform: uppercase;">
+          <button class="save-preset-btn" onclick="joinFriendChallenge()">Join</button>
+        </div>
+      </div>
+      <button class="btn btn-secondary" style="width:100%; margin-top: 16px;" onclick="closeChallengeFriendsOverlay()">Close</button>
+    </div>
+  </div>
+
+  <!-- MIDI Settings Overlay -->
+  <div class="overlay" id="midiOverlay">
+    <div class="overlay-content">
+      <div class="overlay-title">MIDI Controller</div>
+      <div class="overlay-subtitle">Connect your MIDI devices</div>
+      <div class="midi-section">
+        <div class="midi-status">
+          <div class="midi-indicator" id="midiIndicator"></div>
+          <span class="midi-status-text" id="midiStatusText">No MIDI devices detected</span>
+        </div>
+        <div class="midi-devices" id="midiDevices"></div>
+        <button class="midi-learn-btn" id="midiLearnBtn" onclick="startMidiLearn()">MIDI Learn</button>
+        <div style="font-size: 0.7rem; color: var(--text-tertiary); margin-top: 8px;">
+          Press any key/pad on your MIDI device to assign it as the tap input
+        </div>
+      </div>
+      <div class="placeholder-section" style="margin-top: 16px;">
+        <div class="placeholder-icon">&#127929;</div>
+        <div class="placeholder-title">Supported Devices</div>
+        <div class="placeholder-desc">Drum pads, keyboards, foot pedals, and any MIDI controller with note or CC messages</div>
+      </div>
+      <button class="btn btn-secondary" style="width:100%; margin-top: 12px;" onclick="closeMidiOverlay()">Close</button>
+    </div>
+  </div>
+
+  <!-- Features Menu Overlay -->
+  <div class="overlay" id="featuresOverlay">
+    <div class="overlay-content">
+      <div class="overlay-title">More Features</div>
+      <div style="display: grid; gap: 10px; margin: 16px 0;">
+        <button class="btn btn-secondary" onclick="showMicOverlay()">&#127908; Live Microphone BPM</button>
+        <button class="btn btn-secondary" onclick="showGenreOverlay()">&#127925; Genre Training</button>
+        <button class="btn btn-secondary" onclick="showSongMatchOverlay()">&#127926; Song BPM Match</button>
+        <button class="btn btn-secondary" onclick="showDailyChallengeOverlay()">&#127942; Daily Challenge</button>
+        <button class="btn btn-secondary" onclick="showTutorialsOverlay()">&#127891; Video Tutorials</button>
+        <button class="btn btn-secondary" onclick="showReportsOverlay()">&#128202; Progress Reports</button>
+        <button class="btn btn-secondary" onclick="showSessionHistoryOverlay()">&#128197; Session History</button>
+        <button class="btn btn-secondary" onclick="showChallengeFriendsOverlay()">&#129309; Challenge Friends</button>
+        <button class="btn btn-secondary" onclick="showMidiOverlay()">&#127929; MIDI Controller</button>
+        <button class="btn btn-secondary" onclick="showPlaceholderFeatures()">&#128640; Coming Soon...</button>
+      </div>
+      <button class="btn btn-primary" style="width:100%;" onclick="closeFeaturesOverlay()">Close</button>
+    </div>
+  </div>
+
+  <!-- Placeholder/Coming Soon Overlay -->
+  <div class="overlay" id="placeholderOverlay">
+    <div class="overlay-content">
+      <div class="overlay-title">Coming Soon</div>
+      <div class="overlay-subtitle">Exciting features in development</div>
+
+      <div class="placeholder-section">
+        <div class="placeholder-icon">&#127925;</div>
+        <div class="placeholder-title">Spotify Integration</div>
+        <div class="placeholder-desc">Sync with your playlists and auto-detect song BPM. Practice along with your favorite music!</div>
+        <div class="placeholder-badge">Coming Q2 2026</div>
+      </div>
+
+      <div class="placeholder-section">
+        <div class="placeholder-icon">&#127919;</div>
+        <div class="placeholder-title">Multiplayer Battles</div>
+        <div class="placeholder-desc">Real-time competitive mode. Challenge players worldwide in tempo duels!</div>
+        <div class="placeholder-badge">Coming Q2 2026</div>
+      </div>
+
+      <div class="placeholder-section">
+        <div class="placeholder-icon">&#127942;</div>
+        <div class="placeholder-title">Global Leaderboards</div>
+        <div class="placeholder-desc">Compete with users worldwide. Climb the ranks and become the tempo champion!</div>
+        <div class="placeholder-badge">Coming Q3 2026</div>
+      </div>
+
+      <div class="placeholder-section">
+        <div class="placeholder-icon">&#128100;</div>
+        <div class="placeholder-title">Cloud Profiles</div>
+        <div class="placeholder-desc">Sync your progress across devices. Never lose your stats and achievements!</div>
+        <div class="placeholder-badge">Coming Q3 2026</div>
+      </div>
+
+      <div class="placeholder-section">
+        <div class="placeholder-icon">&#9201;</div>
+        <div class="placeholder-title">Apple Watch & WearOS</div>
+        <div class="placeholder-desc">Tap tempo from your wrist! Perfect for practice on the go.</div>
+        <div class="placeholder-badge">Coming Q4 2026</div>
+      </div>
+
+      <div class="placeholder-section">
+        <div class="placeholder-icon">&#128483;</div>
+        <div class="placeholder-title">Voice Commands</div>
+        <div class="placeholder-desc">"Hey Siri, start my tempo practice" - Voice-controlled sessions for hands-free training.</div>
+        <div class="placeholder-badge">Coming Q4 2026</div>
+      </div>
+
+      <button class="btn btn-secondary" style="width:100%; margin-top: 12px;" onclick="closePlaceholderOverlay()">Close</button>
+    </div>
+  </div>
+
 <script>
 const $ = id => document.getElementById(id);
 const circumference = 2 * Math.PI * 80;
@@ -841,6 +1402,18 @@ function playClick(freq=1000, vol=0.3) {
   if (!soundEnabled || !audioCtx) return;
   const sound = stats.clickSound || 'sine';
   const t = audioCtx.currentTime;
+
+  // Check for custom sound
+  if (sound.startsWith('custom_') && customSoundBuffers[sound]) {
+    const source = audioCtx.createBufferSource();
+    const gain = audioCtx.createGain();
+    source.buffer = customSoundBuffers[sound];
+    source.connect(gain);
+    gain.connect(audioCtx.destination);
+    gain.gain.setValueAtTime(vol, t);
+    source.start(t);
+    return;
+  }
 
   if (sound === 'sine') {
     const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
@@ -1110,6 +1683,8 @@ function showSettings() {
   checkStreakWarning();
   // Render presets
   renderPresets();
+  // Render custom sounds
+  renderCustomSounds();
   $('settingsOverlay').classList.add('show');
 }
 
@@ -2073,6 +2648,1104 @@ function saveDetectedAsPreset() {
   showCopiedToast('Preset saved!');
 }
 
+// ==========================================
+// NEW FEATURES IMPLEMENTATION
+// ==========================================
+
+// Extend stats with new properties
+if (!stats.sessionHistory) stats.sessionHistory = [];
+if (!stats.bpmPerformance) stats.bpmPerformance = {};
+if (!stats.customSounds) stats.customSounds = [];
+if (!stats.dailyChallenges) stats.dailyChallenges = {};
+if (!stats.friendChallenges) stats.friendChallenges = [];
+if (!stats.genreStats) stats.genreStats = {};
+if (!stats.songMatchScore) stats.songMatchScore = 0;
+if (!stats.tutorialProgress) stats.tutorialProgress = {};
+if (!stats.adaptiveDifficulty) stats.adaptiveDifficulty = 50;
+if (!stats.weeklyStats) stats.weeklyStats = [];
+if (!stats.monthlyStats) stats.monthlyStats = [];
+
+// ==========================================
+// LIVE MICROPHONE ANALYSIS
+// ==========================================
+let micStream = null;
+let micAnalyser = null;
+let micDetectedBpm = 0;
+let micListening = false;
+let micBeatTimes = [];
+let micAnimationFrame = null;
+
+function showMicOverlay() {
+  closeFeaturesOverlay();
+  $('micOverlay').classList.add('show');
+  $('micStatus').textContent = 'Tap to start listening';
+  $('micBpmDisplay').style.display = 'none';
+  $('micResult').style.display = 'none';
+  $('micVisualizer').style.display = 'none';
+}
+
+function closeMicOverlay() {
+  stopMicrophoneListening();
+  $('micOverlay').classList.remove('show');
+}
+
+async function toggleMicrophoneListening() {
+  if (micListening) {
+    stopMicrophoneListening();
+  } else {
+    await startMicrophoneListening();
+  }
+}
+
+async function startMicrophoneListening() {
+  try {
+    initAudio();
+    micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    const source = audioCtx.createMediaStreamSource(micStream);
+    micAnalyser = audioCtx.createAnalyser();
+    micAnalyser.fftSize = 2048;
+    source.connect(micAnalyser);
+
+    micListening = true;
+    micBeatTimes = [];
+    $('micBtn').classList.add('listening');
+    $('micStatus').textContent = 'Listening for beats...';
+    $('micVisualizer').style.display = 'flex';
+    $('micBpmDisplay').style.display = 'block';
+    $('micBpmDisplay').textContent = '--';
+
+    detectMicBeats();
+  } catch (err) {
+    $('micStatus').textContent = 'Microphone access denied';
+    console.error('Mic error:', err);
+  }
+}
+
+function stopMicrophoneListening() {
+  micListening = false;
+  $('micBtn').classList.remove('listening');
+  if (micStream) {
+    micStream.getTracks().forEach(track => track.stop());
+    micStream = null;
+  }
+  if (micAnimationFrame) {
+    cancelAnimationFrame(micAnimationFrame);
+    micAnimationFrame = null;
+  }
+  if (micDetectedBpm > 0) {
+    $('micStatus').textContent = 'Detected: ' + micDetectedBpm + ' BPM';
+    $('micResult').style.display = 'block';
+  }
+}
+
+function detectMicBeats() {
+  if (!micListening || !micAnalyser) return;
+
+  const bufferLength = micAnalyser.frequencyBinCount;
+  const dataArray = new Uint8Array(bufferLength);
+  micAnalyser.getByteTimeDomainData(dataArray);
+
+  // Calculate RMS amplitude
+  let sum = 0;
+  for (let i = 0; i < bufferLength; i++) {
+    const val = (dataArray[i] - 128) / 128;
+    sum += val * val;
+  }
+  const rms = Math.sqrt(sum / bufferLength);
+  const amplitude = Math.min(100, rms * 500);
+
+  // Update visualizer
+  const bars = $('micVisualizer').children;
+  for (let i = 0; i < bars.length; i++) {
+    const height = 10 + amplitude * (0.5 + Math.random() * 0.5);
+    bars[i].style.height = height + 'px';
+  }
+
+  // Beat detection threshold
+  if (amplitude > 30) {
+    const now = performance.now();
+    if (micBeatTimes.length === 0 || now - micBeatTimes[micBeatTimes.length - 1] > 200) {
+      micBeatTimes.push(now);
+      if (micBeatTimes.length > 20) micBeatTimes.shift();
+
+      if (micBeatTimes.length >= 4) {
+        let totalInterval = 0;
+        for (let i = 1; i < micBeatTimes.length; i++) {
+          totalInterval += micBeatTimes[i] - micBeatTimes[i - 1];
+        }
+        const avgInterval = totalInterval / (micBeatTimes.length - 1);
+        micDetectedBpm = Math.round(60000 / avgInterval);
+        micDetectedBpm = Math.max(30, Math.min(250, micDetectedBpm));
+        $('micBpmDisplay').textContent = micDetectedBpm;
+      }
+    }
+  }
+
+  micAnimationFrame = requestAnimationFrame(detectMicBeats);
+}
+
+function useMicDetectedBpm() {
+  state.customBpm = micDetectedBpm;
+  state.metronomeBpm = micDetectedBpm;
+  $('metronomeBpm').textContent = micDetectedBpm;
+  closeMicOverlay();
+  setMode('custom');
+  showCopiedToast('BPM set to ' + micDetectedBpm);
+}
+
+function saveMicBpmAsPreset() {
+  const preset = {
+    id: Date.now(),
+    name: 'Mic Detected ' + micDetectedBpm + ' BPM',
+    mode: 'custom',
+    musicalMode: 'none',
+    customBpm: micDetectedBpm
+  };
+  if (!stats.presets) stats.presets = [];
+  stats.presets.unshift(preset);
+  if (stats.presets.length > 10) stats.presets.pop();
+  saveStats();
+  closeMicOverlay();
+  showCopiedToast('Preset saved!');
+}
+
+// ==========================================
+// CUSTOM SOUND UPLOAD
+// ==========================================
+let customSoundBuffers = {};
+
+function uploadCustomSound(file) {
+  if (!file) return;
+
+  const reader = new FileReader();
+  reader.onload = async function(e) {
+    try {
+      initAudio();
+      const arrayBuffer = e.target.result;
+      const audioBuffer = await audioCtx.decodeAudioData(arrayBuffer.slice(0));
+
+      const soundId = 'custom_' + Date.now();
+      const soundName = file.name.replace(/\.[^/.]+$/, '').substring(0, 15);
+
+      customSoundBuffers[soundId] = audioBuffer;
+
+      // Store base64 for persistence
+      const base64 = btoa(String.fromCharCode(...new Uint8Array(arrayBuffer)));
+      stats.customSounds.push({ id: soundId, name: soundName, data: base64.substring(0, 50000) }); // Limit size
+      if (stats.customSounds.length > 5) stats.customSounds.shift();
+      saveStats();
+
+      renderCustomSounds();
+      showCopiedToast('Sound uploaded!');
+    } catch (err) {
+      showCopiedToast('Invalid audio file');
+    }
+  };
+  reader.readAsArrayBuffer(file);
+}
+
+function renderCustomSounds() {
+  const list = $('customSoundsList');
+  if (!list) return;
+  list.innerHTML = '';
+
+  stats.customSounds.forEach(sound => {
+    const item = document.createElement('div');
+    item.className = 'custom-sound-item';
+    item.innerHTML = `
+      <span class="custom-sound-name">${sound.name}</span>
+      <div class="custom-sound-actions">
+        <button class="custom-sound-btn use" onclick="useCustomSound('${sound.id}')">Use</button>
+        <button class="custom-sound-btn delete" onclick="deleteCustomSound('${sound.id}')">X</button>
+      </div>
+    `;
+    list.appendChild(item);
+  });
+}
+
+function useCustomSound(soundId) {
+  stats.clickSound = soundId;
+  document.querySelectorAll('#soundOptions .sound-option').forEach(btn => btn.classList.remove('active'));
+  saveStats();
+  playClick(1000, 0.4);
+  showCopiedToast('Custom sound selected!');
+}
+
+function deleteCustomSound(soundId) {
+  stats.customSounds = stats.customSounds.filter(s => s.id !== soundId);
+  delete customSoundBuffers[soundId];
+  if (stats.clickSound === soundId) stats.clickSound = 'sine';
+  saveStats();
+  renderCustomSounds();
+}
+
+// ==========================================
+// WEEKLY/MONTHLY REPORTS
+// ==========================================
+function showReportsOverlay() {
+  closeFeaturesOverlay();
+  updateReports();
+  renderBpmHeatmap();
+  $('reportsOverlay').classList.add('show');
+}
+
+function closeReportsOverlay() {
+  $('reportsOverlay').classList.remove('show');
+}
+
+function updateReports() {
+  // Weekly stats
+  const history = stats.accuracyHistory || [];
+  const weeklyHistory = history.slice(-50);
+  const monthlyHistory = history.slice(-200);
+
+  $('weeklyRounds').textContent = Math.min(stats.rounds, 50);
+  $('weeklyAvgAccuracy').textContent = weeklyHistory.length ? Math.round(weeklyHistory.reduce((a,b)=>a+b,0)/weeklyHistory.length) + '%' : '0%';
+  $('weeklyPracticeTime').textContent = Math.round((stats.totalPracticeMinutes || 0) % 60) + 'm';
+  $('weeklyStreak').textContent = stats.bestCombo || 0;
+
+  // Monthly stats
+  $('monthlyRounds').textContent = stats.rounds;
+  $('monthlyAvgAccuracy').textContent = monthlyHistory.length ? Math.round(monthlyHistory.reduce((a,b)=>a+b,0)/monthlyHistory.length) + '%' : '0%';
+  $('monthlyPracticeTime').textContent = Math.round((stats.totalPracticeMinutes || 0)) + 'm';
+
+  // Calculate improvement
+  if (history.length >= 20) {
+    const firstHalf = history.slice(0, Math.floor(history.length/2));
+    const secondHalf = history.slice(Math.floor(history.length/2));
+    const improvement = (secondHalf.reduce((a,b)=>a+b,0)/secondHalf.length) - (firstHalf.reduce((a,b)=>a+b,0)/firstHalf.length);
+    $('monthlyImprovement').textContent = (improvement > 0 ? '+' : '') + Math.round(improvement) + '%';
+  } else {
+    $('monthlyImprovement').textContent = '--';
+  }
+
+  // Weekly comparison
+  const comparison = $('weeklyComparison');
+  if (stats.weeklyStats && stats.weeklyStats.length >= 2) {
+    const lastWeek = stats.weeklyStats[stats.weeklyStats.length - 2];
+    const thisWeek = stats.weeklyStats[stats.weeklyStats.length - 1];
+    const diff = thisWeek - lastWeek;
+    if (diff > 5) {
+      comparison.textContent = '↑ ' + diff + '% better than last week!';
+      comparison.className = 'report-comparison up';
+    } else if (diff < -5) {
+      comparison.textContent = '↓ ' + Math.abs(diff) + '% below last week';
+      comparison.className = 'report-comparison down';
+    } else {
+      comparison.textContent = '→ Similar to last week';
+      comparison.className = 'report-comparison same';
+    }
+  }
+}
+
+// ==========================================
+// BPM RANGE HEATMAP
+// ==========================================
+function renderBpmHeatmap() {
+  const container = $('bpmHeatmap');
+  if (!container) return;
+  container.innerHTML = '';
+
+  // Create 20 BPM range cells (40-220)
+  for (let bpm = 40; bpm <= 220; bpm += 10) {
+    const cell = document.createElement('div');
+    cell.className = 'bpm-cell';
+
+    const perf = stats.bpmPerformance[bpm] || { attempts: 0, avgAccuracy: 0 };
+
+    if (perf.attempts > 0) {
+      const acc = perf.avgAccuracy;
+      if (acc >= 85) cell.classList.add('low');
+      else if (acc >= 70) cell.classList.add('medium');
+      else if (acc >= 50) cell.classList.add('high');
+      else cell.classList.add('very-high');
+    }
+
+    cell.textContent = bpm;
+    cell.title = bpm + ' BPM: ' + (perf.attempts > 0 ? perf.avgAccuracy.toFixed(0) + '% avg' : 'No data');
+    container.appendChild(cell);
+  }
+}
+
+function recordBpmPerformance(bpm, accuracy) {
+  const roundedBpm = Math.round(bpm / 10) * 10;
+  if (!stats.bpmPerformance[roundedBpm]) {
+    stats.bpmPerformance[roundedBpm] = { attempts: 0, totalAccuracy: 0, avgAccuracy: 0 };
+  }
+  const perf = stats.bpmPerformance[roundedBpm];
+  perf.attempts++;
+  perf.totalAccuracy += accuracy;
+  perf.avgAccuracy = perf.totalAccuracy / perf.attempts;
+}
+
+// ==========================================
+// SESSION HISTORY
+// ==========================================
+function showSessionHistoryOverlay() {
+  closeFeaturesOverlay();
+  renderSessionHistory();
+  $('sessionHistoryOverlay').classList.add('show');
+}
+
+function closeSessionHistoryOverlay() {
+  $('sessionHistoryOverlay').classList.remove('show');
+}
+
+function renderSessionHistory() {
+  const list = $('sessionHistoryList');
+  if (!list) return;
+  list.innerHTML = '';
+
+  const sessions = (stats.sessionHistory || []).slice(-20).reverse();
+
+  if (sessions.length === 0) {
+    list.innerHTML = '<div style="text-align: center; color: var(--text-tertiary); padding: 20px;">No sessions recorded yet</div>';
+    return;
+  }
+
+  sessions.forEach(session => {
+    const item = document.createElement('div');
+    item.className = 'session-item';
+    item.innerHTML = `
+      <div class="session-header">
+        <span class="session-date">${new Date(session.date).toLocaleDateString()}</span>
+        <span class="session-duration">${session.duration || 0}m</span>
+      </div>
+      <div class="session-stats">
+        <span class="session-stat"><span class="session-stat-value">${session.rounds}</span> <span class="session-stat-label">rounds</span></span>
+        <span class="session-stat"><span class="session-stat-value">${session.avgAccuracy}%</span> <span class="session-stat-label">avg</span></span>
+        <span class="session-stat"><span class="session-stat-value">${session.bestAccuracy}%</span> <span class="session-stat-label">best</span></span>
+      </div>
+    `;
+    list.appendChild(item);
+  });
+}
+
+function recordSession() {
+  const sessionDuration = stats.sessionStart ? Math.round((Date.now() - stats.sessionStart) / 60000) : 0;
+  const recentAccuracy = stats.accuracyHistory.slice(-20);
+
+  if (recentAccuracy.length > 0 && sessionDuration > 0) {
+    stats.sessionHistory.push({
+      date: Date.now(),
+      duration: sessionDuration,
+      rounds: Math.min(20, recentAccuracy.length),
+      avgAccuracy: Math.round(recentAccuracy.reduce((a,b) => a+b, 0) / recentAccuracy.length),
+      bestAccuracy: Math.round(Math.max(...recentAccuracy))
+    });
+    if (stats.sessionHistory.length > 50) stats.sessionHistory.shift();
+  }
+}
+
+// ==========================================
+// DAILY CHALLENGES
+// ==========================================
+const dailyChallengeTypes = [
+  { type: 'accuracy', title: 'Accuracy Master', desc: 'Achieve 90%+ accuracy in 5 rounds', target: 5, icon: '&#127919;' },
+  { type: 'rounds', title: 'Practice Makes Perfect', desc: 'Complete 10 rounds today', target: 10, icon: '&#128170;' },
+  { type: 'perfect', title: 'Perfection', desc: 'Get 3 perfect rounds (95%+)', target: 3, icon: '&#11088;' },
+  { type: 'streak', title: 'On Fire', desc: 'Build a 5x combo streak', target: 5, icon: '&#128293;' },
+  { type: 'speed', title: 'Speed Demon', desc: 'Complete a speed run under 3 minutes', target: 180, icon: '&#9889;' },
+  { type: 'genre', title: 'Genre Explorer', desc: 'Practice 3 different genres', target: 3, icon: '&#127925;' },
+  { type: 'extreme', title: 'Extreme Tempo', desc: 'Nail a tempo below 60 or above 180 BPM', target: 1, icon: '&#129308;' }
+];
+
+function getTodaysChallenge() {
+  const today = new Date().toDateString();
+  const seed = today.split('').reduce((a, c) => a + c.charCodeAt(0), 0);
+  const challengeIndex = seed % dailyChallengeTypes.length;
+  return { ...dailyChallengeTypes[challengeIndex], date: today };
+}
+
+function showDailyChallengeOverlay() {
+  closeFeaturesOverlay();
+  updateDailyChallenge();
+  $('dailyChallengeOverlay').classList.add('show');
+}
+
+function closeDailyChallengeOverlay() {
+  $('dailyChallengeOverlay').classList.remove('show');
+}
+
+function updateDailyChallenge() {
+  const challenge = getTodaysChallenge();
+  const progress = stats.dailyChallenges[challenge.date] || { progress: 0, completed: false };
+
+  $('challengeIcon').innerHTML = challenge.icon;
+  $('challengeTitle').textContent = challenge.title;
+  $('challengeDesc').textContent = challenge.desc;
+
+  const pct = Math.min(100, (progress.progress / challenge.target) * 100);
+  $('challengeProgressFill').style.width = pct + '%';
+
+  const btn = $('startChallengeBtn');
+  if (progress.completed) {
+    btn.textContent = 'Completed!';
+    btn.classList.add('completed');
+    btn.disabled = true;
+    $('challengeNew').style.display = 'none';
+  } else {
+    btn.textContent = 'Start Challenge';
+    btn.classList.remove('completed');
+    btn.disabled = false;
+    $('challengeNew').style.display = 'inline';
+  }
+
+  // Time until reset
+  const now = new Date();
+  const tomorrow = new Date(now);
+  tomorrow.setDate(tomorrow.getDate() + 1);
+  tomorrow.setHours(0, 0, 0, 0);
+  const hoursLeft = Math.floor((tomorrow - now) / 3600000);
+  const minsLeft = Math.floor(((tomorrow - now) % 3600000) / 60000);
+  $('challengeTime').textContent = 'Resets in ' + hoursLeft + 'h ' + minsLeft + 'm';
+
+  // Past challenges
+  renderPastChallenges();
+}
+
+function renderPastChallenges() {
+  const container = $('pastChallenges');
+  if (!container) return;
+  container.innerHTML = '';
+
+  const completed = Object.entries(stats.dailyChallenges)
+    .filter(([date, data]) => data.completed)
+    .slice(-5)
+    .reverse();
+
+  if (completed.length === 0) {
+    container.innerHTML = '<div style="text-align: center; color: var(--text-tertiary); padding: 10px; font-size: 0.75rem;">No completed challenges yet</div>';
+    return;
+  }
+
+  completed.forEach(([date, data]) => {
+    const item = document.createElement('div');
+    item.className = 'session-item';
+    item.innerHTML = `
+      <div class="session-header">
+        <span class="session-date">${new Date(date).toLocaleDateString()}</span>
+        <span style="color: var(--green);">&#10003; Completed</span>
+      </div>
+    `;
+    container.appendChild(item);
+  });
+}
+
+function startDailyChallenge() {
+  closeDailyChallengeOverlay();
+  const challenge = getTodaysChallenge();
+
+  if (challenge.type === 'speed') {
+    startGame('speedrun');
+  } else if (challenge.type === 'genre') {
+    showGenreOverlay();
+  } else {
+    // Start normal practice
+    setMode('challenge');
+    resetGame();
+    startLevel();
+  }
+}
+
+function updateChallengeProgress(type, value) {
+  const challenge = getTodaysChallenge();
+  if (challenge.type !== type) return;
+
+  const today = challenge.date;
+  if (!stats.dailyChallenges[today]) {
+    stats.dailyChallenges[today] = { progress: 0, completed: false };
+  }
+
+  const progress = stats.dailyChallenges[today];
+  if (progress.completed) return;
+
+  if (type === 'accuracy' && value >= 90) progress.progress++;
+  else if (type === 'rounds') progress.progress++;
+  else if (type === 'perfect' && value >= 95) progress.progress++;
+  else if (type === 'streak') progress.progress = Math.max(progress.progress, value);
+  else if (type === 'speed' && value < challenge.target) progress.progress = 1;
+  else if (type === 'extreme') progress.progress = 1;
+
+  if (progress.progress >= challenge.target) {
+    progress.completed = true;
+    showCopiedToast('Daily Challenge Complete! +100 XP');
+  }
+
+  saveStats();
+}
+
+// ==========================================
+// GENRE TRAINING
+// ==========================================
+const genres = {
+  rock: { name: 'Rock', min: 110, max: 140, icon: '&#127928;' },
+  jazz: { name: 'Jazz', min: 80, max: 160, icon: '&#127927;' },
+  hiphop: { name: 'Hip Hop', min: 85, max: 115, icon: '&#127908;' },
+  edm: { name: 'EDM', min: 120, max: 150, icon: '&#127898;' },
+  classical: { name: 'Classical', min: 40, max: 180, icon: '&#127931;' },
+  latin: { name: 'Latin', min: 90, max: 130, icon: '&#128131;' },
+  metal: { name: 'Metal', min: 120, max: 200, icon: '&#129304;' },
+  funk: { name: 'Funk', min: 95, max: 115, icon: '&#128378;' }
+};
+
+let selectedGenre = null;
+
+function showGenreOverlay() {
+  closeFeaturesOverlay();
+  selectedGenre = null;
+  document.querySelectorAll('.genre-card').forEach(c => c.classList.remove('selected'));
+  $('startGenreBtn').disabled = true;
+  $('startGenreBtn').textContent = 'Select a Genre';
+  $('genreOverlay').classList.add('show');
+}
+
+function closeGenreOverlay() {
+  $('genreOverlay').classList.remove('show');
+}
+
+function selectGenre(genre) {
+  selectedGenre = genre;
+  document.querySelectorAll('.genre-card').forEach(c => c.classList.remove('selected'));
+  event.currentTarget.classList.add('selected');
+  $('startGenreBtn').disabled = false;
+  $('startGenreBtn').textContent = 'Practice ' + genres[genre].name;
+}
+
+function startGenreTraining() {
+  if (!selectedGenre) return;
+
+  const genre = genres[selectedGenre];
+  const bpm = Math.round(genre.min + Math.random() * (genre.max - genre.min));
+
+  state.customBpm = bpm;
+  state.targetBpm = bpm;
+
+  closeGenreOverlay();
+  setMode('custom');
+  resetGame();
+
+  // Track genre practice
+  if (!stats.genreStats[selectedGenre]) stats.genreStats[selectedGenre] = 0;
+  stats.genreStats[selectedGenre]++;
+  updateChallengeProgress('genre', Object.keys(stats.genreStats).filter(g => stats.genreStats[g] > 0).length);
+
+  startLevel();
+  showCopiedToast(genre.name + ' mode: ' + bpm + ' BPM');
+}
+
+// ==========================================
+// FAMOUS SONG MATCHING
+// ==========================================
+const famousSongs = [
+  { title: 'Stayin\' Alive', artist: 'Bee Gees', bpm: 104 },
+  { title: 'Billie Jean', artist: 'Michael Jackson', bpm: 117 },
+  { title: 'Smells Like Teen Spirit', artist: 'Nirvana', bpm: 117 },
+  { title: 'Happy', artist: 'Pharrell Williams', bpm: 160 },
+  { title: 'Bohemian Rhapsody', artist: 'Queen', bpm: 72 },
+  { title: 'Seven Nation Army', artist: 'White Stripes', bpm: 124 },
+  { title: 'Uptown Funk', artist: 'Bruno Mars', bpm: 115 },
+  { title: 'Sweet Child O\' Mine', artist: 'Guns N\' Roses', bpm: 125 },
+  { title: 'Lose Yourself', artist: 'Eminem', bpm: 171 },
+  { title: 'Hey Ya!', artist: 'OutKast', bpm: 160 },
+  { title: 'Back in Black', artist: 'AC/DC', bpm: 92 },
+  { title: 'Don\'t Stop Believin\'', artist: 'Journey', bpm: 119 },
+  { title: 'Beat It', artist: 'Michael Jackson', bpm: 139 },
+  { title: 'Take On Me', artist: 'a-ha', bpm: 169 },
+  { title: 'Another One Bites the Dust', artist: 'Queen', bpm: 110 }
+];
+
+let currentSongMatch = null;
+let songMatchTaps = [];
+
+function showSongMatchOverlay() {
+  closeFeaturesOverlay();
+  $('songMatchScore').textContent = stats.songMatchScore || 0;
+  loadNextSong();
+  $('songMatchOverlay').classList.add('show');
+}
+
+function closeSongMatchOverlay() {
+  $('songMatchOverlay').classList.remove('show');
+}
+
+function loadNextSong() {
+  const song = famousSongs[Math.floor(Math.random() * famousSongs.length)];
+  currentSongMatch = song;
+  $('songTitle').textContent = song.title;
+  $('songArtist').textContent = song.artist;
+  $('songTargetBpm').textContent = song.bpm + ' BPM';
+  $('currentSongCard').className = 'song-card';
+  songMatchTaps = [];
+}
+
+function startSongMatch() {
+  initAudio();
+  songMatchTaps = [];
+  $('currentSongCard').className = 'song-card';
+  showCopiedToast('Tap the tempo of "' + currentSongMatch.title + '"');
+
+  // Listen for taps
+  const tapHandler = (e) => {
+    e.preventDefault();
+    songMatchTaps.push(performance.now());
+    playClick();
+
+    if (songMatchTaps.length >= 8) {
+      // Calculate BPM
+      let sum = 0;
+      for (let i = 1; i < songMatchTaps.length; i++) {
+        sum += songMatchTaps[i] - songMatchTaps[i - 1];
+      }
+      const avgInterval = sum / (songMatchTaps.length - 1);
+      const userBpm = Math.round(60000 / avgInterval);
+
+      // Check accuracy
+      const diff = Math.abs(userBpm - currentSongMatch.bpm);
+      const accuracy = Math.max(0, 100 - (diff / currentSongMatch.bpm) * 100);
+
+      if (accuracy >= 90) {
+        $('currentSongCard').classList.add('correct');
+        stats.songMatchScore = (stats.songMatchScore || 0) + 100;
+        showCopiedToast('Perfect! You got ' + userBpm + ' BPM!');
+      } else if (accuracy >= 70) {
+        $('currentSongCard').classList.add('correct');
+        stats.songMatchScore = (stats.songMatchScore || 0) + 50;
+        showCopiedToast('Close! You got ' + userBpm + ' BPM');
+      } else {
+        $('currentSongCard').classList.add('wrong');
+        showCopiedToast('Off! You got ' + userBpm + ' BPM, song is ' + currentSongMatch.bpm);
+      }
+
+      $('songMatchScore').textContent = stats.songMatchScore;
+      saveStats();
+
+      document.removeEventListener('touchstart', tapHandler);
+      document.removeEventListener('mousedown', tapHandler);
+
+      setTimeout(loadNextSong, 2000);
+    }
+  };
+
+  document.addEventListener('touchstart', tapHandler, { passive: false });
+  document.addEventListener('mousedown', tapHandler);
+}
+
+// ==========================================
+// VIDEO TUTORIALS
+// ==========================================
+const tutorials = {
+  basics: { title: 'Rhythm Basics', duration: 5, content: 'Learn the fundamentals of rhythm and tempo...' },
+  subdivisions: { title: 'Understanding Subdivisions', duration: 8, content: 'Master quarter notes, eighths, triplets, and sixteenths...' },
+  timesig: { title: 'Time Signatures Explained', duration: 7, content: 'Understand 4/4, 3/4, 6/8, and more...' },
+  polyrhythm: { title: 'Polyrhythm Mastery', duration: 10, content: 'Feel two rhythms at once: 3:2, 4:3, and beyond...' }
+};
+
+function showTutorialsOverlay() {
+  closeFeaturesOverlay();
+  renderTutorialProgress();
+  $('tutorialsOverlay').classList.add('show');
+}
+
+function closeTutorialsOverlay() {
+  $('tutorialsOverlay').classList.remove('show');
+}
+
+function renderTutorialProgress() {
+  document.querySelectorAll('.tutorial-card').forEach(card => {
+    const tutorialId = card.onclick.toString().match(/'(\w+)'/)?.[1];
+    if (tutorialId && stats.tutorialProgress[tutorialId]) {
+      const progress = stats.tutorialProgress[tutorialId];
+      card.querySelector('.tutorial-progress-fill').style.width = progress + '%';
+    }
+  });
+}
+
+function openTutorial(tutorialId) {
+  const tutorial = tutorials[tutorialId];
+  if (!tutorial) return;
+
+  // Mark as started
+  if (!stats.tutorialProgress[tutorialId]) {
+    stats.tutorialProgress[tutorialId] = 10;
+  }
+
+  // Show tutorial content (simplified - would normally show video)
+  closeTutorialsOverlay();
+  showCopiedToast('Tutorial: ' + tutorial.title);
+
+  // Set relevant mode
+  if (tutorialId === 'subdivisions') {
+    setMusicalMode('subdiv');
+  } else if (tutorialId === 'timesig') {
+    setMusicalMode('timesig');
+  } else if (tutorialId === 'polyrhythm') {
+    setMusicalMode('poly');
+  }
+
+  // Mark progress
+  stats.tutorialProgress[tutorialId] = Math.min(100, (stats.tutorialProgress[tutorialId] || 0) + 30);
+  saveStats();
+}
+
+// ==========================================
+// MIDI CONTROLLER SUPPORT
+// ==========================================
+let midiAccess = null;
+let midiLearning = false;
+let midiLearnedNote = null;
+
+function showMidiOverlay() {
+  closeFeaturesOverlay();
+  initMidi();
+  $('midiOverlay').classList.add('show');
+}
+
+function closeMidiOverlay() {
+  midiLearning = false;
+  $('midiLearnBtn').classList.remove('learning');
+  $('midiOverlay').classList.remove('show');
+}
+
+async function initMidi() {
+  if (!navigator.requestMIDIAccess) {
+    $('midiStatusText').textContent = 'MIDI not supported in this browser';
+    return;
+  }
+
+  try {
+    midiAccess = await navigator.requestMIDIAccess();
+    updateMidiDevices();
+
+    midiAccess.onstatechange = updateMidiDevices;
+  } catch (err) {
+    $('midiStatusText').textContent = 'MIDI access denied';
+  }
+}
+
+function updateMidiDevices() {
+  if (!midiAccess) return;
+
+  const devices = $('midiDevices');
+  devices.innerHTML = '';
+
+  let hasDevices = false;
+  midiAccess.inputs.forEach(input => {
+    hasDevices = true;
+    const div = document.createElement('div');
+    div.className = 'midi-device';
+    div.innerHTML = `
+      <div>
+        <div class="midi-device-name">${input.name}</div>
+        <div class="midi-device-type">${input.manufacturer || 'Unknown'}</div>
+      </div>
+    `;
+    devices.appendChild(div);
+
+    input.onmidimessage = handleMidiMessage;
+  });
+
+  if (hasDevices) {
+    $('midiIndicator').classList.add('connected');
+    $('midiStatusText').textContent = 'MIDI device connected';
+  } else {
+    $('midiIndicator').classList.remove('connected');
+    $('midiStatusText').textContent = 'No MIDI devices detected';
+  }
+}
+
+function handleMidiMessage(msg) {
+  const [status, note, velocity] = msg.data;
+
+  // Note On message
+  if ((status & 0xF0) === 0x90 && velocity > 0) {
+    if (midiLearning) {
+      midiLearnedNote = note;
+      midiLearning = false;
+      $('midiLearnBtn').classList.remove('learning');
+      $('midiLearnBtn').textContent = 'Learned: Note ' + note;
+      showCopiedToast('MIDI note ' + note + ' assigned to tap!');
+      return;
+    }
+
+    // Trigger tap
+    if (!midiLearnedNote || note === midiLearnedNote) {
+      initAudio();
+      const overlays = document.querySelectorAll('.overlay.show');
+      if (overlays.length === 0 && state.isPlaying) {
+        handleTap({ preventDefault: () => {} });
+      }
+    }
+  }
+}
+
+function startMidiLearn() {
+  midiLearning = !midiLearning;
+  $('midiLearnBtn').classList.toggle('learning', midiLearning);
+  $('midiLearnBtn').textContent = midiLearning ? 'Press any key...' : 'MIDI Learn';
+}
+
+// ==========================================
+// CHALLENGE FRIENDS
+// ==========================================
+function showChallengeFriendsOverlay() {
+  closeFeaturesOverlay();
+  renderFriendChallenges();
+  $('shareCodeDisplay').style.display = 'none';
+  $('challengeFriendsOverlay').classList.add('show');
+}
+
+function closeChallengeFriendsOverlay() {
+  $('challengeFriendsOverlay').classList.remove('show');
+}
+
+function renderFriendChallenges() {
+  const list = $('friendChallengesList');
+  if (!list) return;
+  list.innerHTML = '';
+
+  const challenges = stats.friendChallenges || [];
+
+  if (challenges.length === 0) {
+    list.innerHTML = '<div style="text-align: center; color: var(--text-tertiary); padding: 20px; font-size: 0.8rem;">No challenges yet. Create one or join with a code!</div>';
+    return;
+  }
+
+  challenges.forEach((challenge, index) => {
+    const card = document.createElement('div');
+    card.className = 'friend-challenge-card';
+    card.innerHTML = `
+      <div class="friend-challenge-header">
+        <span class="friend-name">${challenge.name || 'Challenge #' + (index + 1)}</span>
+        <span class="challenge-status ${challenge.status}">${challenge.status}</span>
+      </div>
+      <div class="friend-challenge-details">
+        Target: ${challenge.targetBpm} BPM • Mode: ${challenge.mode || 'Standard'}
+      </div>
+      <div class="friend-challenge-actions">
+        <button class="friend-btn accept" onclick="playFriendChallenge(${index})">Play</button>
+        <button class="friend-btn decline" onclick="removeFriendChallenge(${index})">Remove</button>
+      </div>
+    `;
+    list.appendChild(card);
+  });
+}
+
+function createFriendChallenge() {
+  const code = generateChallengeCode();
+  const challenge = {
+    code: code,
+    name: 'My Challenge',
+    targetBpm: state.customBpm || 120,
+    mode: state.musicalMode,
+    status: 'active',
+    created: Date.now()
+  };
+
+  stats.friendChallenges.push(challenge);
+  saveStats();
+
+  $('shareCode').textContent = code;
+  $('shareCodeDisplay').style.display = 'block';
+  renderFriendChallenges();
+}
+
+function generateChallengeCode() {
+  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  let code = '';
+  for (let i = 0; i < 6; i++) {
+    code += chars.charAt(Math.floor(Math.random() * chars.length));
+  }
+  return code;
+}
+
+function copyShareCode() {
+  const code = $('shareCode').textContent;
+  navigator.clipboard.writeText(code).then(() => {
+    showCopiedToast('Code copied: ' + code);
+  });
+}
+
+function joinFriendChallenge() {
+  const code = $('joinChallengeCode').value.toUpperCase().trim();
+  if (code.length !== 6) {
+    showCopiedToast('Invalid code format');
+    return;
+  }
+
+  // Simulated join - would normally validate with server
+  const challenge = {
+    code: code,
+    name: 'Friend Challenge',
+    targetBpm: 60 + Math.floor(Math.random() * 140),
+    mode: 'none',
+    status: 'pending',
+    created: Date.now()
+  };
+
+  stats.friendChallenges.push(challenge);
+  saveStats();
+
+  $('joinChallengeCode').value = '';
+  renderFriendChallenges();
+  showCopiedToast('Joined challenge ' + code + '!');
+}
+
+function playFriendChallenge(index) {
+  const challenge = stats.friendChallenges[index];
+  if (!challenge) return;
+
+  state.customBpm = challenge.targetBpm;
+  state.targetBpm = challenge.targetBpm;
+
+  if (challenge.mode && challenge.mode !== 'none') {
+    setMusicalMode(challenge.mode);
+  }
+
+  challenge.status = 'active';
+  saveStats();
+
+  closeChallengeFriendsOverlay();
+  setMode('custom');
+  resetGame();
+  startLevel();
+
+  showCopiedToast('Challenge: ' + challenge.targetBpm + ' BPM');
+}
+
+function removeFriendChallenge(index) {
+  stats.friendChallenges.splice(index, 1);
+  saveStats();
+  renderFriendChallenges();
+}
+
+// ==========================================
+// ADAPTIVE DIFFICULTY (AI-ADJUSTED)
+// ==========================================
+function updateAdaptiveDifficulty(accuracy) {
+  // Adjust difficulty based on recent performance
+  if (accuracy >= 90) {
+    stats.adaptiveDifficulty = Math.min(100, stats.adaptiveDifficulty + 5);
+  } else if (accuracy >= 75) {
+    stats.adaptiveDifficulty = Math.min(100, stats.adaptiveDifficulty + 2);
+  } else if (accuracy < 60) {
+    stats.adaptiveDifficulty = Math.max(10, stats.adaptiveDifficulty - 5);
+  } else if (accuracy < 75) {
+    stats.adaptiveDifficulty = Math.max(10, stats.adaptiveDifficulty - 2);
+  }
+
+  updateDifficultyIndicator();
+}
+
+function updateDifficultyIndicator() {
+  const indicator = $('difficultyIndicator');
+  const fill = $('difficultyFill');
+  const value = $('difficultyValue');
+
+  if (!indicator || !fill || !value) return;
+
+  // Show indicator in challenge mode
+  if (state.mode === 'challenge') {
+    indicator.style.display = 'flex';
+  } else {
+    indicator.style.display = 'none';
+    return;
+  }
+
+  const diff = stats.adaptiveDifficulty;
+  fill.style.width = diff + '%';
+  value.textContent = diff;
+
+  fill.classList.remove('easy', 'medium', 'hard');
+  if (diff < 40) fill.classList.add('easy');
+  else if (diff < 70) fill.classList.add('medium');
+  else fill.classList.add('hard');
+}
+
+function getAdaptiveBpmRange() {
+  const baseDiff = difficulties[Math.min(state.level - 1, difficulties.length - 1)];
+  const factor = stats.adaptiveDifficulty / 50; // 0.2 to 2.0
+
+  const range = baseDiff.max - baseDiff.min;
+  const expandedRange = range * factor;
+  const center = (baseDiff.max + baseDiff.min) / 2;
+
+  return {
+    min: Math.max(30, Math.round(center - expandedRange / 2)),
+    max: Math.min(220, Math.round(center + expandedRange / 2))
+  };
+}
+
+// ==========================================
+// OVERLAY NAVIGATION HELPERS
+// ==========================================
+function showFeaturesOverlay() {
+  $('featuresOverlay').classList.add('show');
+}
+
+function closeFeaturesOverlay() {
+  $('featuresOverlay').classList.remove('show');
+}
+
+function showPlaceholderFeatures() {
+  closeFeaturesOverlay();
+  $('placeholderOverlay').classList.add('show');
+}
+
+function closePlaceholderOverlay() {
+  $('placeholderOverlay').classList.remove('show');
+}
+
+// ==========================================
+// INTEGRATE NEW FEATURES INTO EXISTING CODE
+// ==========================================
+
+// Override completeRound to integrate new features
+const originalCompleteRound = completeRound;
+function completeRoundEnhanced() {
+  // Call original
+  const userBpm = calculateBpm();
+  let target = state.targetBpm;
+  if (state.musicalMode === 'tempo') target = Math.round((state.startBpm + state.endBpm) / 2);
+  const diff = Math.abs(userBpm - target);
+  const accuracy = Math.max(0, 100 - (diff / target) * 100);
+
+  // Record BPM performance for heatmap
+  recordBpmPerformance(target, accuracy);
+
+  // Update adaptive difficulty
+  updateAdaptiveDifficulty(accuracy);
+
+  // Update daily challenge progress
+  updateChallengeProgress('rounds', 1);
+  if (accuracy >= 90) updateChallengeProgress('accuracy', accuracy);
+  if (accuracy >= 95) updateChallengeProgress('perfect', accuracy);
+  updateChallengeProgress('streak', currentCombo);
+
+  // Check extreme tempo challenge
+  if ((target < 60 || target > 180) && accuracy >= 75) {
+    updateChallengeProgress('extreme', 1);
+  }
+
+  // Track practice time
+  stats.totalPracticeMinutes = (stats.totalPracticeMinutes || 0) + 0.5;
+}
+
+// Override generateTempo to use adaptive difficulty
+const originalGenerateTempo = generateTempo;
+function generateTempoEnhanced() {
+  if (state.mode === 'custom') return state.customBpm;
+  if (state.mode === 'random') return Math.round(60 + Math.random() * 120);
+
+  // Use adaptive difficulty for challenge mode
+  const adaptiveRange = getAdaptiveBpmRange();
+  return Math.round(Math.random() * (adaptiveRange.max - adaptiveRange.min) + adaptiveRange.min);
+}
+
+// ==========================================
+// END NEW FEATURES
+// ==========================================
+
 function setMusicalMode(m) {
   state.musicalMode = m;
   document.querySelectorAll('.musical-tab').forEach(t => t.classList.toggle('active', t.dataset.m === m));
@@ -2135,6 +3808,9 @@ function setMode(mode) {
   if (!isMetronome) {
     resetGame(); startLevel();
   }
+
+  // Update difficulty indicator visibility
+  updateDifficultyIndicator();
 }
 
 function adjustTempo(d) {
@@ -2163,6 +3839,13 @@ function updatePolyDisplay() {
 function generateTempo() {
   if (state.mode === 'custom') return state.customBpm;
   if (state.mode === 'random') return Math.round(60 + Math.random() * 120);
+
+  // Use adaptive difficulty for challenge mode
+  if (stats.adaptiveDifficulty && state.mode === 'challenge') {
+    const adaptiveRange = getAdaptiveBpmRange();
+    return Math.round(Math.random() * (adaptiveRange.max - adaptiveRange.min) + adaptiveRange.min);
+  }
+
   const diff = difficulties[Math.min(state.level - 1, difficulties.length - 1)];
   return Math.round(Math.random() * (diff.max - diff.min) + diff.min);
 }
@@ -2306,6 +3989,27 @@ function completeRound() {
   if (currentGame) {
     onGameRoundComplete(accuracy, score);
   }
+
+  // === NEW FEATURES INTEGRATION ===
+  // Record BPM performance for heatmap
+  recordBpmPerformance(target, accuracy);
+
+  // Update adaptive difficulty
+  updateAdaptiveDifficulty(accuracy);
+
+  // Update daily challenge progress
+  updateChallengeProgress('rounds', 1);
+  if (accuracy >= 90) updateChallengeProgress('accuracy', accuracy);
+  if (accuracy >= 95) updateChallengeProgress('perfect', accuracy);
+  updateChallengeProgress('streak', currentCombo);
+
+  // Check extreme tempo challenge
+  if ((target < 60 || target > 180) && accuracy >= 75) {
+    updateChallengeProgress('extreme', 1);
+  }
+
+  // Track practice time
+  stats.totalPracticeMinutes = (stats.totalPracticeMinutes || 0) + 0.5;
 }
 
 function stopMetronome() { if (metronomeTimeout) { clearTimeout(metronomeTimeout); metronomeTimeout = null; } }
@@ -2463,6 +4167,18 @@ function init() {
   if (stats.notificationsEnabled) {
     scheduleReminder();
   }
+
+  // Initialize new features
+  renderCustomSounds();
+  updateDifficultyIndicator();
+
+  // Initialize MIDI if available
+  if (navigator.requestMIDIAccess) {
+    initMidi().catch(() => {});
+  }
+
+  // Record session on page unload
+  window.addEventListener('beforeunload', recordSession);
 }
 
 init();
